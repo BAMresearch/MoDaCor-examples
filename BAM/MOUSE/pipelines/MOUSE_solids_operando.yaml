@@ -174,28 +174,14 @@ steps:
 
   FA:
     module: ReduceDimensionality
-    short_title: "Frame averaging"
+    short_title: "Average leading sample dimensions"
     requires_steps: [TR]
     configuration:
-      axes: 0
+      axes: non_data
       use_weights: true
       nan_policy: propagate
       reduction: mean
       with_processing_keys: [sample]
-
-  # Operando sample files have one leading acquisition axis, unlike the
-  # two-axis stacked background files. A second sample reduction would consume
-  # a detector axis and is intentionally omitted.
-  # FA2:
-  #   module: ReduceDimensionality
-  #   short_title: "Second frame averaging"
-  #   requires_steps: [FA]
-  #   configuration:
-  #     axes: 0
-  #     use_weights: true
-  #     nan_policy: propagate
-  #     reduction: mean
-  #     with_processing_keys: [sample]
 
 
   # -----------------------
@@ -267,21 +253,10 @@ steps:
 
   FA_bg:
     module: ReduceDimensionality
-    short_title: "Frame averaging"
+    short_title: "Average leading background dimensions"
     requires_steps: [TR_bg]
     configuration:
-      axes: 0
-      use_weights: true
-      nan_policy: propagate
-      reduction: mean
-      with_processing_keys: [background]
-
-  FA2_bg:
-    module: ReduceDimensionality
-    short_title: "Second frame averaging"
-    requires_steps: [FA_bg]
-    configuration:
-      axes: 0
+      axes: non_data
       use_weights: true
       nan_policy: propagate
       reduction: mean
@@ -290,12 +265,12 @@ steps:
   MK_reduce_bg:
     module: ReduceMask
     short_title: "Collapse background raw-count mask"
-    requires_steps: [FA2_bg]
+    requires_steps: [FA_bg]
     configuration:
       with_processing_keys: [background]
       source_mask_key: threshold_mask_bg
       target_mask_key: threshold_mask_bg
-      axes: [0, 1]
+      axes: non_data
       reduction: any
 
   MK_reduce:
@@ -306,7 +281,7 @@ steps:
       with_processing_keys: [sample]
       source_mask_key: threshold_mask
       target_mask_key: threshold_mask
-      axes: 0
+      axes: non_data
       reduction: any
 
 
@@ -532,23 +507,46 @@ steps:
       with_processing_keys: [sample]
 
   # -----------------------
-  # averaging
+  # Preserve and visualize the corrected 2D result
   # -----------------------
+
+  CP_2D:
+    module: CopyDataBundleKeys
+    short_title: "Preserve corrected 2D data"
+    requires_steps: [TH]
+    configuration:
+      with_processing_keys: [sample_2d, sample]
+      data_keys: [signal, mask]
+      copy: true
+
+  MK_apply_2D:
+    module: ApplyMask
+    short_title: "Set masked 2D pixels to NaN"
+    requires_steps: [CP_2D]
+    configuration:
+      with_processing_keys: [sample_2d]
+      mask_key: mask
+      basedata_to_mask: [signal]
+      masked_value: nan
 
   PL_2D:
     module: Plot2DVisualization
     short_title: "Live MOUSE corrected 2D image"
-    requires_steps: [TH]
+    requires_steps: [MK_apply_2D]
     configuration:
       target: plots::mouse-2d
-      data_path: /sample/signal/signal
+      data_path: /sample_2d/signal/signal
       title: "MOUSE corrected detector image"
       colormap: Viridis
+
+  # -----------------------
+  # averaging
+  # -----------------------
 
   AV:
     module: IndexedAverager
     short_title: "Azimuthal averaging"
-    requires_steps: [PL_2D]
+    requires_steps: [TH]
     configuration: 
       averaging_direction: azimuthal
       use_signal_weights: true

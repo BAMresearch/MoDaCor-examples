@@ -15,8 +15,12 @@ configurations.
   background batch 1.
 - `pipelines/MOUSE_solids.yaml`: pipeline used by the notebook for the standard
   plate-like solid sample.
-- `pipelines/MOUSE_solids_operando.yaml`: development pipeline for operando
-  data with a separate static source; it is not used by the main notebook.
+- `pipelines/MOUSE_solids_operando.yaml`: operando pipeline with a separate
+  static source, retained corrected 2D output, NaN masking for 2D display, and
+  azimuthally averaged 1D output.
+- `MOUSE_solids_operando.ipynb`: operando-oriented copy of the main notebook.
+  It saves the corrected 2D signal and the 1D signal/Q data while exposing only
+  one live 2D plot and one live 1D plot.
 
 The files are already converted to the MoDaCor-ready stacked format. Geometry,
 masks, flat fields, correction metadata, and measurement metadata are embedded
@@ -50,6 +54,10 @@ Start Jupyter from the repository root or this directory, select the prepared
 MoDaCor kernel, and run `MOUSE_solids_modacor.ipynb` from top to bottom. The
 notebook finds `data/` and `pipelines/` automatically. Generated HDF5 results
 and the server log are written below `work/output/`.
+
+Run `MOUSE_solids_operando.ipynb` instead to exercise the static/dynamic
+operando pipeline. Its generated HDF5 files and runtime log are written below
+`work/operando_output/`.
 
 The current default processes sample batch 2. For each configuration it follows
 the background reference embedded in the sample file and verifies that the
