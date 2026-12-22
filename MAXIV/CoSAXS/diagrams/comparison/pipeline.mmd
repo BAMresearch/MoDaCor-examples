@@ -1,0 +1,348 @@
+flowchart TB
+    node_0["CAT_IQ: ConcatenateDatabundles<br/>Combine SAXS and WAXS"]
+    subgraph block_0["normalize_frames (for_each)"]
+        direction LR
+        subgraph block_0_item_0["saxs_sample"]
+            direction TB
+            node_91["normalize_frames.saxs_sample.load: AppendProcessingData<br/>Load detector frames"]
+            node_96["normalize_frames.saxs_sample.raw_mask: ThresholdMask<br/>Raw-count validity mask"]
+            node_95["normalize_frames.saxs_sample.poisson: PoissonUncertainties<br/>Poisson uncertainties"]
+            node_93["normalize_frames.saxs_sample.normalize_time: Divide<br/>Count-time normalization"]
+            node_94["normalize_frames.saxs_sample.normalize_transmission: Divide<br/>Absorption-transmission normalization"]
+            node_92["normalize_frames.saxs_sample.normalize_flux: Divide<br/>Incident i0 normalization (dark-corrected)"]
+            node_90["normalize_frames.saxs_sample.average_frames: ReduceDimensionality<br/>Average over the frame axis"]
+            node_97["normalize_frames.saxs_sample.reduce_raw_mask: ReduceMask<br/>Collapse raw-count mask"]
+        end
+        subgraph block_0_item_1["waxs_sample"]
+            direction TB
+            node_123["normalize_frames.waxs_sample.load: AppendProcessingData<br/>Load detector frames"]
+            node_128["normalize_frames.waxs_sample.raw_mask: ThresholdMask<br/>Raw-count validity mask"]
+            node_127["normalize_frames.waxs_sample.poisson: PoissonUncertainties<br/>Poisson uncertainties"]
+            node_125["normalize_frames.waxs_sample.normalize_time: Divide<br/>Count-time normalization"]
+            node_126["normalize_frames.waxs_sample.normalize_transmission: Divide<br/>Absorption-transmission normalization"]
+            node_124["normalize_frames.waxs_sample.normalize_flux: Divide<br/>Incident i0 normalization (dark-corrected)"]
+            node_122["normalize_frames.waxs_sample.average_frames: ReduceDimensionality<br/>Average over the frame axis"]
+            node_129["normalize_frames.waxs_sample.reduce_raw_mask: ReduceMask<br/>Collapse raw-count mask"]
+        end
+        subgraph block_0_item_2["saxs_background"]
+            direction TB
+            node_67["normalize_frames.saxs_background.load: AppendProcessingData<br/>Load detector frames"]
+            node_72["normalize_frames.saxs_background.raw_mask: ThresholdMask<br/>Raw-count validity mask"]
+            node_71["normalize_frames.saxs_background.poisson: PoissonUncertainties<br/>Poisson uncertainties"]
+            node_69["normalize_frames.saxs_background.normalize_time: Divide<br/>Count-time normalization"]
+            node_70["normalize_frames.saxs_background.normalize_transmission: Divide<br/>Absorption-transmission normalization"]
+            node_68["normalize_frames.saxs_background.normalize_flux: Divide<br/>Incident i0 normalization (dark-corrected)"]
+            node_66["normalize_frames.saxs_background.average_frames: ReduceDimensionality<br/>Average over the frame axis"]
+            node_73["normalize_frames.saxs_background.reduce_raw_mask: ReduceMask<br/>Collapse raw-count mask"]
+        end
+        subgraph block_0_item_3["waxs_background"]
+            direction TB
+            node_115["normalize_frames.waxs_background.load: AppendProcessingData<br/>Load detector frames"]
+            node_120["normalize_frames.waxs_background.raw_mask: ThresholdMask<br/>Raw-count validity mask"]
+            node_119["normalize_frames.waxs_background.poisson: PoissonUncertainties<br/>Poisson uncertainties"]
+            node_117["normalize_frames.waxs_background.normalize_time: Divide<br/>Count-time normalization"]
+            node_118["normalize_frames.waxs_background.normalize_transmission: Divide<br/>Absorption-transmission normalization"]
+            node_116["normalize_frames.waxs_background.normalize_flux: Divide<br/>Incident i0 normalization (dark-corrected)"]
+            node_114["normalize_frames.waxs_background.average_frames: ReduceDimensionality<br/>Average over the frame axis"]
+            node_121["normalize_frames.waxs_background.reduce_raw_mask: ReduceMask<br/>Collapse raw-count mask"]
+        end
+        subgraph block_0_item_4["saxs_srm"]
+            direction TB
+            node_99["normalize_frames.saxs_srm.load: AppendProcessingData<br/>Load detector frames"]
+            node_104["normalize_frames.saxs_srm.raw_mask: ThresholdMask<br/>Raw-count validity mask"]
+            node_103["normalize_frames.saxs_srm.poisson: PoissonUncertainties<br/>Poisson uncertainties"]
+            node_101["normalize_frames.saxs_srm.normalize_time: Divide<br/>Count-time normalization"]
+            node_102["normalize_frames.saxs_srm.normalize_transmission: Divide<br/>Absorption-transmission normalization"]
+            node_100["normalize_frames.saxs_srm.normalize_flux: Divide<br/>Incident i0 normalization (dark-corrected)"]
+            node_98["normalize_frames.saxs_srm.average_frames: ReduceDimensionality<br/>Average over the frame axis"]
+            node_105["normalize_frames.saxs_srm.reduce_raw_mask: ReduceMask<br/>Collapse raw-count mask"]
+        end
+        subgraph block_0_item_5["saxs_srm_background"]
+            direction TB
+            node_107["normalize_frames.saxs_srm_background.load: AppendProcessingData<br/>Load detector frames"]
+            node_112["normalize_frames.saxs_srm_background.raw_mask: ThresholdMask<br/>Raw-count validity mask"]
+            node_111["normalize_frames.saxs_srm_background.poisson: PoissonUncertainties<br/>Poisson uncertainties"]
+            node_109["normalize_frames.saxs_srm_background.normalize_time: Divide<br/>Count-time normalization"]
+            node_110["normalize_frames.saxs_srm_background.normalize_transmission: Divide<br/>Absorption-transmission normalization"]
+            node_108["normalize_frames.saxs_srm_background.normalize_flux: Divide<br/>Incident i0 normalization (dark-corrected)"]
+            node_106["normalize_frames.saxs_srm_background.average_frames: ReduceDimensionality<br/>Average over the frame axis"]
+            node_113["normalize_frames.saxs_srm_background.reduce_raw_mask: ReduceMask<br/>Collapse raw-count mask"]
+        end
+        subgraph block_0_item_6["saxs_gcl"]
+            direction TB
+            node_75["normalize_frames.saxs_gcl.load: AppendProcessingData<br/>Load detector frames"]
+            node_80["normalize_frames.saxs_gcl.raw_mask: ThresholdMask<br/>Raw-count validity mask"]
+            node_79["normalize_frames.saxs_gcl.poisson: PoissonUncertainties<br/>Poisson uncertainties"]
+            node_77["normalize_frames.saxs_gcl.normalize_time: Divide<br/>Count-time normalization"]
+            node_78["normalize_frames.saxs_gcl.normalize_transmission: Divide<br/>Absorption-transmission normalization"]
+            node_76["normalize_frames.saxs_gcl.normalize_flux: Divide<br/>Incident i0 normalization (dark-corrected)"]
+            node_74["normalize_frames.saxs_gcl.average_frames: ReduceDimensionality<br/>Average over the frame axis"]
+            node_81["normalize_frames.saxs_gcl.reduce_raw_mask: ReduceMask<br/>Collapse raw-count mask"]
+        end
+        subgraph block_0_item_7["saxs_gcl_background"]
+            direction TB
+            node_83["normalize_frames.saxs_gcl_background.load: AppendProcessingData<br/>Load detector frames"]
+            node_88["normalize_frames.saxs_gcl_background.raw_mask: ThresholdMask<br/>Raw-count validity mask"]
+            node_87["normalize_frames.saxs_gcl_background.poisson: PoissonUncertainties<br/>Poisson uncertainties"]
+            node_85["normalize_frames.saxs_gcl_background.normalize_time: Divide<br/>Count-time normalization"]
+            node_86["normalize_frames.saxs_gcl_background.normalize_transmission: Divide<br/>Absorption-transmission normalization"]
+            node_84["normalize_frames.saxs_gcl_background.normalize_flux: Divide<br/>Incident i0 normalization (dark-corrected)"]
+            node_82["normalize_frames.saxs_gcl_background.average_frames: ReduceDimensionality<br/>Average over the frame axis"]
+            node_89["normalize_frames.saxs_gcl_background.reduce_raw_mask: ReduceMask<br/>Collapse raw-count mask"]
+        end
+    end
+    subgraph block_1["detector_geometry (for_each)"]
+        direction LR
+        subgraph block_1_item_0["saxs_risse"]
+            direction TB
+            node_58["detector_geometry.saxs_risse.load_shape: AppendProcessingData<br/>Load detector shape (from the mask)"]
+            node_57["detector_geometry.saxs_risse.load_mask: AppendProcessingData<br/>Load static mask (beamline .edf + dark hot pixels)"]
+            node_59["detector_geometry.saxs_risse.pixel_coordinates: PixelCoordinates3D<br/>Pixel coordinates (frame values from preprocessing)"]
+            node_60["detector_geometry.saxs_risse.scattering_geometry: XSGeometryFromPixelCoordinates<br/>Scattering geometry"]
+            node_56["detector_geometry.saxs_risse.index_pixels: IndexByCoordinate<br/>Index detector pixels by Q"]
+        end
+        subgraph block_1_item_1["waxs_risse"]
+            direction TB
+            node_63["detector_geometry.waxs_risse.load_shape: AppendProcessingData<br/>Load detector shape (from the mask)"]
+            node_62["detector_geometry.waxs_risse.load_mask: AppendProcessingData<br/>Load static mask (beamline .edf + dark hot pixels)"]
+            node_64["detector_geometry.waxs_risse.pixel_coordinates: PixelCoordinates3D<br/>Pixel coordinates (frame values from preprocessing)"]
+            node_65["detector_geometry.waxs_risse.scattering_geometry: XSGeometryFromPixelCoordinates<br/>Scattering geometry"]
+            node_61["detector_geometry.waxs_risse.index_pixels: IndexByCoordinate<br/>Index detector pixels by Q"]
+        end
+        subgraph block_1_item_2["saxs_coin"]
+            direction TB
+            node_53["detector_geometry.saxs_coin.load_shape: AppendProcessingData<br/>Load detector shape (from the mask)"]
+            node_52["detector_geometry.saxs_coin.load_mask: AppendProcessingData<br/>Load static mask (beamline .edf + dark hot pixels)"]
+            node_54["detector_geometry.saxs_coin.pixel_coordinates: PixelCoordinates3D<br/>Pixel coordinates (frame values from preprocessing)"]
+            node_55["detector_geometry.saxs_coin.scattering_geometry: XSGeometryFromPixelCoordinates<br/>Scattering geometry"]
+            node_51["detector_geometry.saxs_coin.index_pixels: IndexByCoordinate<br/>Index detector pixels by Q"]
+        end
+    end
+    subgraph block_2["correct_detector (for_each)"]
+        direction LR
+        subgraph block_2_item_0["saxs"]
+            direction TB
+            node_20["correct_detector.saxs.subtract_background: SubtractDatabundles<br/>Subtract the normalized background"]
+            node_12["correct_detector.saxs.attach_maps: CopyDataBundleKeys<br/>Attach detector maps"]
+            node_17["correct_detector.saxs.dilate_mask: DilateMask<br/>Dilate the static mask"]
+            node_11["correct_detector.saxs.attach_background_mask: CopyDataBundleKeys<br/>Attach background raw mask"]
+            node_14["correct_detector.saxs.combine_masks: BitwiseOrMasks<br/>Combine masks"]
+            node_19["correct_detector.saxs.solid_angle: SolidAngleCorrection<br/>Solid-angle correction"]
+            node_16["correct_detector.saxs.detector_efficiency: DetectorEfficiencyCorrection<br/>Absolute silicon-sensor efficiency"]
+            node_18["correct_detector.saxs.polarization: PolarizationCorrection<br/>Polarization correction (provisional fraction)"]
+            node_13["correct_detector.saxs.azimuthal_average: IndexedAverager<br/>Azimuthal integration"]
+            node_15["correct_detector.saxs.combine_uncertainties: CombineUncertaintiesMax<br/>Combine Poisson and SEM"]
+        end
+        subgraph block_2_item_1["waxs"]
+            direction TB
+            node_50["correct_detector.waxs.subtract_background: SubtractDatabundles<br/>Subtract the normalized background"]
+            node_42["correct_detector.waxs.attach_maps: CopyDataBundleKeys<br/>Attach detector maps"]
+            node_47["correct_detector.waxs.dilate_mask: DilateMask<br/>Dilate the static mask"]
+            node_41["correct_detector.waxs.attach_background_mask: CopyDataBundleKeys<br/>Attach background raw mask"]
+            node_44["correct_detector.waxs.combine_masks: BitwiseOrMasks<br/>Combine masks"]
+            node_49["correct_detector.waxs.solid_angle: SolidAngleCorrection<br/>Solid-angle correction"]
+            node_46["correct_detector.waxs.detector_efficiency: DetectorEfficiencyCorrection<br/>Absolute silicon-sensor efficiency"]
+            node_48["correct_detector.waxs.polarization: PolarizationCorrection<br/>Polarization correction (provisional fraction)"]
+            node_43["correct_detector.waxs.azimuthal_average: IndexedAverager<br/>Azimuthal integration"]
+            node_45["correct_detector.waxs.combine_uncertainties: CombineUncertaintiesMax<br/>Combine Poisson and SEM"]
+        end
+        subgraph block_2_item_2["saxs_srm"]
+            direction TB
+            node_40["correct_detector.saxs_srm.subtract_background: SubtractDatabundles<br/>Subtract the normalized background"]
+            node_32["correct_detector.saxs_srm.attach_maps: CopyDataBundleKeys<br/>Attach detector maps"]
+            node_37["correct_detector.saxs_srm.dilate_mask: DilateMask<br/>Dilate the static mask"]
+            node_31["correct_detector.saxs_srm.attach_background_mask: CopyDataBundleKeys<br/>Attach background raw mask"]
+            node_34["correct_detector.saxs_srm.combine_masks: BitwiseOrMasks<br/>Combine masks"]
+            node_39["correct_detector.saxs_srm.solid_angle: SolidAngleCorrection<br/>Solid-angle correction"]
+            node_36["correct_detector.saxs_srm.detector_efficiency: DetectorEfficiencyCorrection<br/>Absolute silicon-sensor efficiency"]
+            node_38["correct_detector.saxs_srm.polarization: PolarizationCorrection<br/>Polarization correction (provisional fraction)"]
+            node_33["correct_detector.saxs_srm.azimuthal_average: IndexedAverager<br/>Azimuthal integration"]
+            node_35["correct_detector.saxs_srm.combine_uncertainties: CombineUncertaintiesMax<br/>Combine Poisson and SEM"]
+        end
+        subgraph block_2_item_3["saxs_gcl"]
+            direction TB
+            node_30["correct_detector.saxs_gcl.subtract_background: SubtractDatabundles<br/>Subtract the normalized background"]
+            node_22["correct_detector.saxs_gcl.attach_maps: CopyDataBundleKeys<br/>Attach detector maps"]
+            node_27["correct_detector.saxs_gcl.dilate_mask: DilateMask<br/>Dilate the static mask"]
+            node_21["correct_detector.saxs_gcl.attach_background_mask: CopyDataBundleKeys<br/>Attach background raw mask"]
+            node_24["correct_detector.saxs_gcl.combine_masks: BitwiseOrMasks<br/>Combine masks"]
+            node_29["correct_detector.saxs_gcl.solid_angle: SolidAngleCorrection<br/>Solid-angle correction"]
+            node_26["correct_detector.saxs_gcl.detector_efficiency: DetectorEfficiencyCorrection<br/>Absolute silicon-sensor efficiency"]
+            node_28["correct_detector.saxs_gcl.polarization: PolarizationCorrection<br/>Polarization correction (provisional fraction)"]
+            node_23["correct_detector.saxs_gcl.azimuthal_average: IndexedAverager<br/>Azimuthal integration"]
+            node_25["correct_detector.saxs_gcl.combine_uncertainties: CombineUncertaintiesMax<br/>Combine Poisson and SEM"]
+        end
+    end
+    subgraph block_3["calibrate (for_each)"]
+        direction LR
+        subgraph block_3_item_0["srm"]
+            direction TB
+            node_7["calibrate.srm.reference_intensity: AppendProcessingData<br/>Load the reference intensity"]
+            node_8["calibrate.srm.reference_q: AppendProcessingData<br/>Load the reference Q"]
+            node_10["calibrate.srm.thickness: Divide<br/>Normalize by the standard's thickness"]
+            node_6["calibrate.srm.copy_for_fit: CopyDataBundleKeys<br/>Copy the curve for the scale fit"]
+            node_9["calibrate.srm.scale_factor: FindScaleFactor1D<br/>Fit the absolute scale"]
+        end
+        subgraph block_3_item_1["gcl"]
+            direction TB
+            node_2["calibrate.gcl.reference_intensity: AppendProcessingData<br/>Load the reference intensity"]
+            node_3["calibrate.gcl.reference_q: AppendProcessingData<br/>Load the reference Q"]
+            node_5["calibrate.gcl.thickness: Divide<br/>Normalize by the standard's thickness"]
+            node_1["calibrate.gcl.copy_for_fit: CopyDataBundleKeys<br/>Copy the curve for the scale fit"]
+            node_4["calibrate.gcl.scale_factor: FindScaleFactor1D<br/>Fit the absolute scale"]
+        end
+    end
+    subgraph block_4["scale_sample (for_each)"]
+        direction LR
+        subgraph block_4_item_0["saxs"]
+            direction TB
+            node_131["scale_sample.saxs.apply_scale: MultiplyDatabundles<br/>Apply the SRM 3600 scale"]
+        end
+        subgraph block_4_item_1["waxs"]
+            direction TB
+            node_132["scale_sample.waxs.apply_scale: MultiplyDatabundles<br/>Apply the SRM 3600 scale"]
+        end
+        subgraph block_4_item_2["gcl_check"]
+            direction TB
+            node_130["scale_sample.gcl_check.apply_scale: MultiplyDatabundles<br/>Apply the SRM 3600 scale"]
+        end
+    end
+    node_132 --> node_0
+    node_131 --> node_0
+    node_91 --> node_96
+    node_96 --> node_95
+    node_95 --> node_93
+    node_93 --> node_94
+    node_94 --> node_92
+    node_92 --> node_90
+    node_90 --> node_97
+    node_123 --> node_128
+    node_128 --> node_127
+    node_127 --> node_125
+    node_125 --> node_126
+    node_126 --> node_124
+    node_124 --> node_122
+    node_122 --> node_129
+    node_67 --> node_72
+    node_72 --> node_71
+    node_71 --> node_69
+    node_69 --> node_70
+    node_70 --> node_68
+    node_68 --> node_66
+    node_66 --> node_73
+    node_115 --> node_120
+    node_120 --> node_119
+    node_119 --> node_117
+    node_117 --> node_118
+    node_118 --> node_116
+    node_116 --> node_114
+    node_114 --> node_121
+    node_99 --> node_104
+    node_104 --> node_103
+    node_103 --> node_101
+    node_101 --> node_102
+    node_102 --> node_100
+    node_100 --> node_98
+    node_98 --> node_105
+    node_107 --> node_112
+    node_112 --> node_111
+    node_111 --> node_109
+    node_109 --> node_110
+    node_110 --> node_108
+    node_108 --> node_106
+    node_106 --> node_113
+    node_75 --> node_80
+    node_80 --> node_79
+    node_79 --> node_77
+    node_77 --> node_78
+    node_78 --> node_76
+    node_76 --> node_74
+    node_74 --> node_81
+    node_83 --> node_88
+    node_88 --> node_87
+    node_87 --> node_85
+    node_85 --> node_86
+    node_86 --> node_84
+    node_84 --> node_82
+    node_82 --> node_89
+    node_58 --> node_59
+    node_59 --> node_60
+    node_60 --> node_56
+    node_63 --> node_64
+    node_64 --> node_65
+    node_65 --> node_61
+    node_53 --> node_54
+    node_54 --> node_55
+    node_55 --> node_51
+    node_97 --> node_20
+    node_73 --> node_20
+    node_57 --> node_12
+    node_20 --> node_12
+    node_56 --> node_12
+    node_12 --> node_17
+    node_20 --> node_11
+    node_11 --> node_14
+    node_17 --> node_14
+    node_14 --> node_19
+    node_19 --> node_16
+    node_16 --> node_18
+    node_18 --> node_13
+    node_13 --> node_15
+    node_129 --> node_50
+    node_121 --> node_50
+    node_61 --> node_42
+    node_50 --> node_42
+    node_62 --> node_42
+    node_42 --> node_47
+    node_50 --> node_41
+    node_47 --> node_44
+    node_41 --> node_44
+    node_44 --> node_49
+    node_49 --> node_46
+    node_46 --> node_48
+    node_48 --> node_43
+    node_43 --> node_45
+    node_105 --> node_40
+    node_113 --> node_40
+    node_51 --> node_32
+    node_40 --> node_32
+    node_52 --> node_32
+    node_32 --> node_37
+    node_40 --> node_31
+    node_37 --> node_34
+    node_31 --> node_34
+    node_34 --> node_39
+    node_39 --> node_36
+    node_36 --> node_38
+    node_38 --> node_33
+    node_33 --> node_35
+    node_89 --> node_30
+    node_81 --> node_30
+    node_57 --> node_22
+    node_30 --> node_22
+    node_56 --> node_22
+    node_22 --> node_27
+    node_30 --> node_21
+    node_21 --> node_24
+    node_27 --> node_24
+    node_24 --> node_29
+    node_29 --> node_26
+    node_26 --> node_28
+    node_28 --> node_23
+    node_23 --> node_25
+    node_7 --> node_8
+    node_35 --> node_10
+    node_10 --> node_6
+    node_8 --> node_9
+    node_6 --> node_9
+    node_2 --> node_3
+    node_25 --> node_5
+    node_5 --> node_1
+    node_1 --> node_4
+    node_3 --> node_4
+    node_9 --> node_131
+    node_15 --> node_131
+    node_45 --> node_132
+    node_9 --> node_132
+    node_1 --> node_130
+    node_9 --> node_130

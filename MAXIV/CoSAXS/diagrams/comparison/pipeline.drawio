@@ -1,0 +1,901 @@
+<mxfile host="app.diagrams.net" agent="MoDaCor pipeline draw.io exporter" compressed="false">
+  <diagram id="modacor-pipeline" name="CoSAXS combined SAXS/WAXS, Risse cells (M2 prototype, calibration comparison)">
+    <mxGraphModel dx="8002" dy="2617" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="8002" pageHeight="2617" math="1" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="block-0" value="normalize_frames (for_each)" style="rounded=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=5;fontStyle=1;fontSize=14;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="34.67" y="34.67" width="4797.33" height="930.67" />
+        </mxCell>
+        <mxCell id="block-0-item-0" value="saxs_sample" style="rounded=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=4;fontStyle=1;fontSize=12;fillColor=#ffffff;strokeColor=#999999;strokeWidth=1.2;" vertex="1" parent="block-0">
+          <mxGeometry as="geometry" x="10.67" y="43.33" width="568.00" height="876.67" />
+        </mxCell>
+        <mxCell id="block-0-item-1" value="waxs_sample" style="rounded=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=4;fontStyle=1;fontSize=12;fillColor=#ffffff;strokeColor=#999999;strokeWidth=1.2;" vertex="1" parent="block-0">
+          <mxGeometry as="geometry" x="589.33" y="43.33" width="573.33" height="876.67" />
+        </mxCell>
+        <mxCell id="block-0-item-2" value="saxs_background" style="rounded=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=4;fontStyle=1;fontSize=12;fillColor=#ffffff;strokeColor=#999999;strokeWidth=1.2;" vertex="1" parent="block-0">
+          <mxGeometry as="geometry" x="1173.33" y="43.33" width="600.00" height="876.67" />
+        </mxCell>
+        <mxCell id="block-0-item-3" value="waxs_background" style="rounded=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=4;fontStyle=1;fontSize=12;fillColor=#ffffff;strokeColor=#999999;strokeWidth=1.2;" vertex="1" parent="block-0">
+          <mxGeometry as="geometry" x="1784.00" y="43.33" width="608.00" height="876.67" />
+        </mxCell>
+        <mxCell id="block-0-item-4" value="saxs_srm" style="rounded=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=4;fontStyle=1;fontSize=12;fillColor=#ffffff;strokeColor=#999999;strokeWidth=1.2;" vertex="1" parent="block-0">
+          <mxGeometry as="geometry" x="2402.67" y="43.33" width="544.00" height="876.67" />
+        </mxCell>
+        <mxCell id="block-0-item-5" value="saxs_srm_background" style="rounded=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=4;fontStyle=1;fontSize=12;fillColor=#ffffff;strokeColor=#999999;strokeWidth=1.2;" vertex="1" parent="block-0">
+          <mxGeometry as="geometry" x="2957.33" y="43.33" width="637.33" height="876.67" />
+        </mxCell>
+        <mxCell id="block-0-item-6" value="saxs_gcl" style="rounded=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=4;fontStyle=1;fontSize=12;fillColor=#ffffff;strokeColor=#999999;strokeWidth=1.2;" vertex="1" parent="block-0">
+          <mxGeometry as="geometry" x="3605.33" y="43.33" width="538.67" height="876.67" />
+        </mxCell>
+        <mxCell id="block-0-item-7" value="saxs_gcl_background" style="rounded=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=4;fontStyle=1;fontSize=12;fillColor=#ffffff;strokeColor=#999999;strokeWidth=1.2;" vertex="1" parent="block-0">
+          <mxGeometry as="geometry" x="4154.67" y="43.33" width="632.00" height="876.67" />
+        </mxCell>
+        <mxCell id="block-1" value="detector_geometry (for_each)" style="rounded=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=5;fontStyle=1;fontSize=14;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="4842.67" y="597.33" width="3125.33" height="541.33" />
+        </mxCell>
+        <mxCell id="block-1-item-0" value="saxs_risse" style="rounded=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=4;fontStyle=1;fontSize=12;fillColor=#ffffff;strokeColor=#999999;strokeWidth=1.2;" vertex="1" parent="block-1">
+          <mxGeometry as="geometry" x="10.67" y="43.33" width="1024.00" height="487.33" />
+        </mxCell>
+        <mxCell id="block-1-item-1" value="waxs_risse" style="rounded=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=4;fontStyle=1;fontSize=12;fillColor=#ffffff;strokeColor=#999999;strokeWidth=1.2;" vertex="1" parent="block-1">
+          <mxGeometry as="geometry" x="1045.33" y="43.33" width="1037.33" height="487.33" />
+        </mxCell>
+        <mxCell id="block-1-item-2" value="saxs_coin" style="rounded=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=4;fontStyle=1;fontSize=12;fillColor=#ffffff;strokeColor=#999999;strokeWidth=1.2;" vertex="1" parent="block-1">
+          <mxGeometry as="geometry" x="2093.33" y="43.33" width="1021.33" height="487.33" />
+        </mxCell>
+        <mxCell id="block-2" value="correct_detector (for_each)" style="rounded=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=5;fontStyle=1;fontSize=14;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="861.33" y="976.00" width="3970.67" height="984.00" />
+        </mxCell>
+        <mxCell id="block-2-item-0" value="saxs" style="rounded=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=4;fontStyle=1;fontSize=12;fillColor=#ffffff;strokeColor=#999999;strokeWidth=1.2;" vertex="1" parent="block-2">
+          <mxGeometry as="geometry" x="10.67" y="43.33" width="942.67" height="930.00" />
+        </mxCell>
+        <mxCell id="block-2-item-1" value="waxs" style="rounded=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=4;fontStyle=1;fontSize=12;fillColor=#ffffff;strokeColor=#999999;strokeWidth=1.2;" vertex="1" parent="block-2">
+          <mxGeometry as="geometry" x="1978.67" y="43.33" width="954.67" height="930.00" />
+        </mxCell>
+        <mxCell id="block-2-item-2" value="saxs_srm" style="rounded=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=4;fontStyle=1;fontSize=12;fillColor=#ffffff;strokeColor=#999999;strokeWidth=1.2;" vertex="1" parent="block-2">
+          <mxGeometry as="geometry" x="2944.00" y="43.33" width="1016.00" height="930.00" />
+        </mxCell>
+        <mxCell id="block-2-item-3" value="saxs_gcl" style="rounded=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=4;fontStyle=1;fontSize=12;fillColor=#ffffff;strokeColor=#999999;strokeWidth=1.2;" vertex="1" parent="block-2">
+          <mxGeometry as="geometry" x="964.00" y="43.33" width="1004.00" height="930.00" />
+        </mxCell>
+        <mxCell id="block-3" value="calibrate (for_each)" style="rounded=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=5;fontStyle=1;fontSize=14;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1160.00" y="1970.67" width="1646.67" height="368.00" />
+        </mxCell>
+        <mxCell id="block-3-item-0" value="srm" style="rounded=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=4;fontStyle=1;fontSize=12;fillColor=#ffffff;strokeColor=#999999;strokeWidth=1.2;" vertex="1" parent="block-3">
+          <mxGeometry as="geometry" x="10.67" y="43.33" width="813.33" height="314.00" />
+        </mxCell>
+        <mxCell id="block-3-item-1" value="gcl" style="rounded=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=4;fontStyle=1;fontSize=12;fillColor=#ffffff;strokeColor=#999999;strokeWidth=1.2;" vertex="1" parent="block-3">
+          <mxGeometry as="geometry" x="834.67" y="43.33" width="801.33" height="314.00" />
+        </mxCell>
+        <mxCell id="block-4" value="scale_sample (for_each)" style="rounded=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=5;fontStyle=1;fontSize=14;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=1.5;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1638.67" y="2349.33" width="1378.67" height="162.67" />
+        </mxCell>
+        <mxCell id="block-4-item-0" value="saxs" style="rounded=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=4;fontStyle=1;fontSize=12;fillColor=#ffffff;strokeColor=#999999;strokeWidth=1.2;" vertex="1" parent="block-4">
+          <mxGeometry as="geometry" x="493.33" y="43.33" width="429.33" height="108.67" />
+        </mxCell>
+        <mxCell id="block-4-item-1" value="waxs" style="rounded=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=4;fontStyle=1;fontSize=12;fillColor=#ffffff;strokeColor=#999999;strokeWidth=1.2;" vertex="1" parent="block-4">
+          <mxGeometry as="geometry" x="933.33" y="43.33" width="434.67" height="108.67" />
+        </mxCell>
+        <mxCell id="block-4-item-2" value="gcl_check" style="rounded=1;container=1;collapsible=0;recursiveResize=0;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=4;fontStyle=1;fontSize=12;fillColor=#ffffff;strokeColor=#999999;strokeWidth=1.2;" vertex="1" parent="block-4">
+          <mxGeometry as="geometry" x="10.67" y="43.33" width="472.00" height="108.67" />
+        </mxCell>
+        <mxCell id="node-1" value="&lt;b&gt;CAT_IQ&lt;/b&gt;&lt;br&gt;ConcatenateDatabundles&lt;br&gt;&lt;i&gt;Combine SAXS and WAXS&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="1" modacorStepId="CAT_IQ" modacorModule="ConcatenateDatabundles">
+          <mxGeometry as="geometry" x="2431.83" y="2538.67" width="272.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-2" value="&lt;b&gt;calibrate.gcl.copy_for_fit&lt;/b&gt;&lt;br&gt;CopyDataBundleKeys&lt;br&gt;&lt;i&gt;Copy the curve for the scale fit&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-3-item-1" modacorStepId="calibrate.gcl.copy_for_fit" modacorModule="CopyDataBundleKeys" modacorBlock="calibrate" modacorItem="gcl">
+          <mxGeometry as="geometry" x="412.66" y="146.00" width="377.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-3" value="&lt;b&gt;calibrate.gcl.reference_intensity&lt;/b&gt;&lt;br&gt;AppendProcessingData&lt;br&gt;&lt;i&gt;Load the reference intensity&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-3-item-1" modacorStepId="calibrate.gcl.reference_intensity" modacorModule="AppendProcessingData" modacorBlock="calibrate" modacorItem="gcl">
+          <mxGeometry as="geometry" x="11.00" y="43.33" width="431.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-4" value="&lt;b&gt;calibrate.gcl.reference_q&lt;/b&gt;&lt;br&gt;AppendProcessingData&lt;br&gt;&lt;i&gt;Load the reference Q&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-3-item-1" modacorStepId="calibrate.gcl.reference_q" modacorModule="AppendProcessingData" modacorBlock="calibrate" modacorItem="gcl">
+          <mxGeometry as="geometry" x="10.83" y="146.00" width="378.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-5" value="&lt;b&gt;calibrate.gcl.scale_factor&lt;/b&gt;&lt;br&gt;FindScaleFactor1D&lt;br&gt;&lt;i&gt;Fit the absolute scale&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-3-item-1" modacorStepId="calibrate.gcl.scale_factor" modacorModule="FindScaleFactor1D" modacorBlock="calibrate" modacorItem="gcl">
+          <mxGeometry as="geometry" x="70.50" y="248.67" width="352.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-6" value="&lt;b&gt;calibrate.gcl.thickness&lt;/b&gt;&lt;br&gt;Divide&lt;br&gt;&lt;i&gt;Normalize by the standard&amp;#x27;s thickness&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-3-item-1" modacorStepId="calibrate.gcl.thickness" modacorModule="Divide" modacorBlock="calibrate" modacorItem="gcl">
+          <mxGeometry as="geometry" x="466.50" y="43.33" width="296.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-7" value="&lt;b&gt;calibrate.srm.copy_for_fit&lt;/b&gt;&lt;br&gt;CopyDataBundleKeys&lt;br&gt;&lt;i&gt;Copy the curve for the scale fit&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-3-item-0" modacorStepId="calibrate.srm.copy_for_fit" modacorModule="CopyDataBundleKeys" modacorBlock="calibrate" modacorItem="srm">
+          <mxGeometry as="geometry" x="419.00" y="146.00" width="383.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-8" value="&lt;b&gt;calibrate.srm.reference_intensity&lt;/b&gt;&lt;br&gt;AppendProcessingData&lt;br&gt;&lt;i&gt;Load the reference intensity&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-3-item-0" modacorStepId="calibrate.srm.reference_intensity" modacorModule="AppendProcessingData" modacorBlock="calibrate" modacorItem="srm">
+          <mxGeometry as="geometry" x="10.66" y="43.33" width="437.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-9" value="&lt;b&gt;calibrate.srm.reference_q&lt;/b&gt;&lt;br&gt;AppendProcessingData&lt;br&gt;&lt;i&gt;Load the reference Q&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-3-item-0" modacorStepId="calibrate.srm.reference_q" modacorModule="AppendProcessingData" modacorBlock="calibrate" modacorItem="srm">
+          <mxGeometry as="geometry" x="10.50" y="146.00" width="384.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-10" value="&lt;b&gt;calibrate.srm.scale_factor&lt;/b&gt;&lt;br&gt;FindScaleFactor1D&lt;br&gt;&lt;i&gt;Fit the absolute scale&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-3-item-0" modacorStepId="calibrate.srm.scale_factor" modacorModule="FindScaleFactor1D" modacorBlock="calibrate" modacorItem="srm">
+          <mxGeometry as="geometry" x="444.84" y="248.67" width="358.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-11" value="&lt;b&gt;calibrate.srm.thickness&lt;/b&gt;&lt;br&gt;Divide&lt;br&gt;&lt;i&gt;Normalize by the standard&amp;#x27;s thickness&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-3-item-0" modacorStepId="calibrate.srm.thickness" modacorModule="Divide" modacorBlock="calibrate" modacorItem="srm">
+          <mxGeometry as="geometry" x="489.17" y="43.33" width="296.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-12" value="&lt;b&gt;correct_detector.saxs.attach_background_mask&lt;/b&gt;&lt;br&gt;CopyDataBundleKeys&lt;br&gt;&lt;i&gt;Attach background raw mask&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-0" modacorStepId="correct_detector.saxs.attach_background_mask" modacorModule="CopyDataBundleKeys" modacorBlock="correct_detector" modacorItem="saxs">
+          <mxGeometry as="geometry" x="11.00" y="248.67" width="535.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-13" value="&lt;b&gt;correct_detector.saxs.attach_maps&lt;/b&gt;&lt;br&gt;CopyDataBundleKeys&lt;br&gt;&lt;i&gt;Attach detector maps&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-0" modacorStepId="correct_detector.saxs.attach_maps" modacorModule="CopyDataBundleKeys" modacorBlock="correct_detector" modacorItem="saxs">
+          <mxGeometry as="geometry" x="490.00" y="146.00" width="441.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-14" value="&lt;b&gt;correct_detector.saxs.azimuthal_average&lt;/b&gt;&lt;br&gt;IndexedAverager&lt;br&gt;&lt;i&gt;Azimuthal integration&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-0" modacorStepId="correct_detector.saxs.azimuthal_average" modacorModule="IndexedAverager" modacorBlock="correct_detector" modacorItem="saxs">
+          <mxGeometry as="geometry" x="432.17" y="762.00" width="450.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-15" value="&lt;b&gt;correct_detector.saxs.combine_masks&lt;/b&gt;&lt;br&gt;BitwiseOrMasks&lt;br&gt;&lt;i&gt;Combine masks&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-0" modacorStepId="correct_detector.saxs.combine_masks" modacorModule="BitwiseOrMasks" modacorBlock="correct_detector" modacorItem="saxs">
+          <mxGeometry as="geometry" x="443.17" y="351.33" width="428.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-16" value="&lt;b&gt;correct_detector.saxs.combine_uncertainties&lt;/b&gt;&lt;br&gt;CombineUncertaintiesMax&lt;br&gt;&lt;i&gt;Combine Poisson and SEM&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-0" modacorStepId="correct_detector.saxs.combine_uncertainties" modacorModule="CombineUncertaintiesMax" modacorBlock="correct_detector" modacorItem="saxs">
+          <mxGeometry as="geometry" x="382.67" y="864.67" width="549.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-17" value="&lt;b&gt;correct_detector.saxs.detector_efficiency&lt;/b&gt;&lt;br&gt;DetectorEfficiencyCorrection&lt;br&gt;&lt;i&gt;Absolute silicon-sensor efficiency&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-0" modacorStepId="correct_detector.saxs.detector_efficiency" modacorModule="DetectorEfficiencyCorrection" modacorBlock="correct_detector" modacorItem="saxs">
+          <mxGeometry as="geometry" x="386.67" y="556.67" width="541.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-18" value="&lt;b&gt;correct_detector.saxs.dilate_mask&lt;/b&gt;&lt;br&gt;DilateMask&lt;br&gt;&lt;i&gt;Dilate the static mask&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-0" modacorStepId="correct_detector.saxs.dilate_mask" modacorModule="DilateMask" modacorBlock="correct_detector" modacorItem="saxs">
+          <mxGeometry as="geometry" x="570.00" y="248.67" width="361.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-19" value="&lt;b&gt;correct_detector.saxs.polarization&lt;/b&gt;&lt;br&gt;PolarizationCorrection&lt;br&gt;&lt;i&gt;Polarization correction (provisional fraction)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-0" modacorStepId="correct_detector.saxs.polarization" modacorModule="PolarizationCorrection" modacorBlock="correct_detector" modacorItem="saxs">
+          <mxGeometry as="geometry" x="438.17" y="659.33" width="438.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-20" value="&lt;b&gt;correct_detector.saxs.solid_angle&lt;/b&gt;&lt;br&gt;SolidAngleCorrection&lt;br&gt;&lt;i&gt;Solid-angle correction&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-0" modacorStepId="correct_detector.saxs.solid_angle" modacorModule="SolidAngleCorrection" modacorBlock="correct_detector" modacorItem="saxs">
+          <mxGeometry as="geometry" x="442.17" y="454.00" width="430.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-21" value="&lt;b&gt;correct_detector.saxs.subtract_background&lt;/b&gt;&lt;br&gt;SubtractDatabundles&lt;br&gt;&lt;i&gt;Subtract the normalized background&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-0" modacorStepId="correct_detector.saxs.subtract_background" modacorModule="SubtractDatabundles" modacorBlock="correct_detector" modacorItem="saxs">
+          <mxGeometry as="geometry" x="199.33" y="43.33" width="489.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-22" value="&lt;b&gt;correct_detector.saxs_gcl.attach_background_mask&lt;/b&gt;&lt;br&gt;CopyDataBundleKeys&lt;br&gt;&lt;i&gt;Attach background raw mask&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-3" modacorStepId="correct_detector.saxs_gcl.attach_background_mask" modacorModule="CopyDataBundleKeys" modacorBlock="correct_detector" modacorItem="saxs_gcl">
+          <mxGeometry as="geometry" x="10.17" y="248.67" width="566.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-23" value="&lt;b&gt;correct_detector.saxs_gcl.attach_maps&lt;/b&gt;&lt;br&gt;CopyDataBundleKeys&lt;br&gt;&lt;i&gt;Attach detector maps&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-3" modacorStepId="correct_detector.saxs_gcl.attach_maps" modacorModule="CopyDataBundleKeys" modacorBlock="correct_detector" modacorItem="saxs_gcl">
+          <mxGeometry as="geometry" x="521.17" y="146.00" width="472.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-24" value="&lt;b&gt;correct_detector.saxs_gcl.azimuthal_average&lt;/b&gt;&lt;br&gt;IndexedAverager&lt;br&gt;&lt;i&gt;Azimuthal integration&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-3" modacorStepId="correct_detector.saxs_gcl.azimuthal_average" modacorModule="IndexedAverager" modacorBlock="correct_detector" modacorItem="saxs_gcl">
+          <mxGeometry as="geometry" x="462.00" y="762.00" width="481.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-25" value="&lt;b&gt;correct_detector.saxs_gcl.combine_masks&lt;/b&gt;&lt;br&gt;BitwiseOrMasks&lt;br&gt;&lt;i&gt;Combine masks&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-3" modacorStepId="correct_detector.saxs_gcl.combine_masks" modacorModule="BitwiseOrMasks" modacorBlock="correct_detector" modacorItem="saxs_gcl">
+          <mxGeometry as="geometry" x="473.00" y="351.33" width="459.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-26" value="&lt;b&gt;correct_detector.saxs_gcl.combine_uncertainties&lt;/b&gt;&lt;br&gt;CombineUncertaintiesMax&lt;br&gt;&lt;i&gt;Combine Poisson and SEM&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-3" modacorStepId="correct_detector.saxs_gcl.combine_uncertainties" modacorModule="CombineUncertaintiesMax" modacorBlock="correct_detector" modacorItem="saxs_gcl">
+          <mxGeometry as="geometry" x="412.50" y="864.67" width="580.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-27" value="&lt;b&gt;correct_detector.saxs_gcl.detector_efficiency&lt;/b&gt;&lt;br&gt;DetectorEfficiencyCorrection&lt;br&gt;&lt;i&gt;Absolute silicon-sensor efficiency&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-3" modacorStepId="correct_detector.saxs_gcl.detector_efficiency" modacorModule="DetectorEfficiencyCorrection" modacorBlock="correct_detector" modacorItem="saxs_gcl">
+          <mxGeometry as="geometry" x="416.50" y="556.67" width="572.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-28" value="&lt;b&gt;correct_detector.saxs_gcl.dilate_mask&lt;/b&gt;&lt;br&gt;DilateMask&lt;br&gt;&lt;i&gt;Dilate the static mask&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-3" modacorStepId="correct_detector.saxs_gcl.dilate_mask" modacorModule="DilateMask" modacorBlock="correct_detector" modacorItem="saxs_gcl">
+          <mxGeometry as="geometry" x="601.17" y="248.67" width="392.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-29" value="&lt;b&gt;correct_detector.saxs_gcl.polarization&lt;/b&gt;&lt;br&gt;PolarizationCorrection&lt;br&gt;&lt;i&gt;Polarization correction (provisional fraction)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-3" modacorStepId="correct_detector.saxs_gcl.polarization" modacorModule="PolarizationCorrection" modacorBlock="correct_detector" modacorItem="saxs_gcl">
+          <mxGeometry as="geometry" x="468.00" y="659.33" width="469.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-30" value="&lt;b&gt;correct_detector.saxs_gcl.solid_angle&lt;/b&gt;&lt;br&gt;SolidAngleCorrection&lt;br&gt;&lt;i&gt;Solid-angle correction&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-3" modacorStepId="correct_detector.saxs_gcl.solid_angle" modacorModule="SolidAngleCorrection" modacorBlock="correct_detector" modacorItem="saxs_gcl">
+          <mxGeometry as="geometry" x="472.00" y="454.00" width="461.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-31" value="&lt;b&gt;correct_detector.saxs_gcl.subtract_background&lt;/b&gt;&lt;br&gt;SubtractDatabundles&lt;br&gt;&lt;i&gt;Subtract the normalized background&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-3" modacorStepId="correct_detector.saxs_gcl.subtract_background" modacorModule="SubtractDatabundles" modacorBlock="correct_detector" modacorItem="saxs_gcl">
+          <mxGeometry as="geometry" x="473.17" y="43.33" width="520.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-32" value="&lt;b&gt;correct_detector.saxs_srm.attach_background_mask&lt;/b&gt;&lt;br&gt;CopyDataBundleKeys&lt;br&gt;&lt;i&gt;Attach background raw mask&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-2" modacorStepId="correct_detector.saxs_srm.attach_background_mask" modacorModule="CopyDataBundleKeys" modacorBlock="correct_detector" modacorItem="saxs_srm">
+          <mxGeometry as="geometry" x="11.17" y="248.67" width="572.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-33" value="&lt;b&gt;correct_detector.saxs_srm.attach_maps&lt;/b&gt;&lt;br&gt;CopyDataBundleKeys&lt;br&gt;&lt;i&gt;Attach detector maps&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-2" modacorStepId="correct_detector.saxs_srm.attach_maps" modacorModule="CopyDataBundleKeys" modacorBlock="correct_detector" modacorItem="saxs_srm">
+          <mxGeometry as="geometry" x="527.50" y="146.00" width="478.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-34" value="&lt;b&gt;correct_detector.saxs_srm.azimuthal_average&lt;/b&gt;&lt;br&gt;IndexedAverager&lt;br&gt;&lt;i&gt;Azimuthal integration&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-2" modacorStepId="correct_detector.saxs_srm.azimuthal_average" modacorModule="IndexedAverager" modacorBlock="correct_detector" modacorItem="saxs_srm">
+          <mxGeometry as="geometry" x="60.33" y="762.00" width="487.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-35" value="&lt;b&gt;correct_detector.saxs_srm.combine_masks&lt;/b&gt;&lt;br&gt;BitwiseOrMasks&lt;br&gt;&lt;i&gt;Combine masks&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-2" modacorStepId="correct_detector.saxs_srm.combine_masks" modacorModule="BitwiseOrMasks" modacorBlock="correct_detector" modacorItem="saxs_srm">
+          <mxGeometry as="geometry" x="71.33" y="351.33" width="465.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-36" value="&lt;b&gt;correct_detector.saxs_srm.combine_uncertainties&lt;/b&gt;&lt;br&gt;CombineUncertaintiesMax&lt;br&gt;&lt;i&gt;Combine Poisson and SEM&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-2" modacorStepId="correct_detector.saxs_srm.combine_uncertainties" modacorModule="CombineUncertaintiesMax" modacorBlock="correct_detector" modacorItem="saxs_srm">
+          <mxGeometry as="geometry" x="10.84" y="864.67" width="586.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-37" value="&lt;b&gt;correct_detector.saxs_srm.detector_efficiency&lt;/b&gt;&lt;br&gt;DetectorEfficiencyCorrection&lt;br&gt;&lt;i&gt;Absolute silicon-sensor efficiency&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-2" modacorStepId="correct_detector.saxs_srm.detector_efficiency" modacorModule="DetectorEfficiencyCorrection" modacorBlock="correct_detector" modacorItem="saxs_srm">
+          <mxGeometry as="geometry" x="14.83" y="556.67" width="578.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-38" value="&lt;b&gt;correct_detector.saxs_srm.dilate_mask&lt;/b&gt;&lt;br&gt;DilateMask&lt;br&gt;&lt;i&gt;Dilate the static mask&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-2" modacorStepId="correct_detector.saxs_srm.dilate_mask" modacorModule="DilateMask" modacorBlock="correct_detector" modacorItem="saxs_srm">
+          <mxGeometry as="geometry" x="607.50" y="248.67" width="398.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-39" value="&lt;b&gt;correct_detector.saxs_srm.polarization&lt;/b&gt;&lt;br&gt;PolarizationCorrection&lt;br&gt;&lt;i&gt;Polarization correction (provisional fraction)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-2" modacorStepId="correct_detector.saxs_srm.polarization" modacorModule="PolarizationCorrection" modacorBlock="correct_detector" modacorItem="saxs_srm">
+          <mxGeometry as="geometry" x="66.33" y="659.33" width="475.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-40" value="&lt;b&gt;correct_detector.saxs_srm.solid_angle&lt;/b&gt;&lt;br&gt;SolidAngleCorrection&lt;br&gt;&lt;i&gt;Solid-angle correction&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-2" modacorStepId="correct_detector.saxs_srm.solid_angle" modacorModule="SolidAngleCorrection" modacorBlock="correct_detector" modacorItem="saxs_srm">
+          <mxGeometry as="geometry" x="70.33" y="454.00" width="467.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-41" value="&lt;b&gt;correct_detector.saxs_srm.subtract_background&lt;/b&gt;&lt;br&gt;SubtractDatabundles&lt;br&gt;&lt;i&gt;Subtract the normalized background&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-2" modacorStepId="correct_detector.saxs_srm.subtract_background" modacorModule="SubtractDatabundles" modacorBlock="correct_detector" modacorItem="saxs_srm">
+          <mxGeometry as="geometry" x="22.17" y="43.33" width="526.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-42" value="&lt;b&gt;correct_detector.waxs.attach_background_mask&lt;/b&gt;&lt;br&gt;CopyDataBundleKeys&lt;br&gt;&lt;i&gt;Attach background raw mask&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-1" modacorStepId="correct_detector.waxs.attach_background_mask" modacorModule="CopyDataBundleKeys" modacorBlock="correct_detector" modacorItem="waxs">
+          <mxGeometry as="geometry" x="10.67" y="248.67" width="541.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-43" value="&lt;b&gt;correct_detector.waxs.attach_maps&lt;/b&gt;&lt;br&gt;CopyDataBundleKeys&lt;br&gt;&lt;i&gt;Attach detector maps&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-1" modacorStepId="correct_detector.waxs.attach_maps" modacorModule="CopyDataBundleKeys" modacorBlock="correct_detector" modacorItem="waxs">
+          <mxGeometry as="geometry" x="496.33" y="146.00" width="447.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-44" value="&lt;b&gt;correct_detector.waxs.azimuthal_average&lt;/b&gt;&lt;br&gt;IndexedAverager&lt;br&gt;&lt;i&gt;Azimuthal integration&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-1" modacorStepId="correct_detector.waxs.azimuthal_average" modacorModule="IndexedAverager" modacorBlock="correct_detector" modacorItem="waxs">
+          <mxGeometry as="geometry" x="59.83" y="762.00" width="456.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-45" value="&lt;b&gt;correct_detector.waxs.combine_masks&lt;/b&gt;&lt;br&gt;BitwiseOrMasks&lt;br&gt;&lt;i&gt;Combine masks&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-1" modacorStepId="correct_detector.waxs.combine_masks" modacorModule="BitwiseOrMasks" modacorBlock="correct_detector" modacorItem="waxs">
+          <mxGeometry as="geometry" x="70.83" y="351.33" width="434.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-46" value="&lt;b&gt;correct_detector.waxs.combine_uncertainties&lt;/b&gt;&lt;br&gt;CombineUncertaintiesMax&lt;br&gt;&lt;i&gt;Combine Poisson and SEM&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-1" modacorStepId="correct_detector.waxs.combine_uncertainties" modacorModule="CombineUncertaintiesMax" modacorBlock="correct_detector" modacorItem="waxs">
+          <mxGeometry as="geometry" x="10.33" y="864.67" width="555.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-47" value="&lt;b&gt;correct_detector.waxs.detector_efficiency&lt;/b&gt;&lt;br&gt;DetectorEfficiencyCorrection&lt;br&gt;&lt;i&gt;Absolute silicon-sensor efficiency&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-1" modacorStepId="correct_detector.waxs.detector_efficiency" modacorModule="DetectorEfficiencyCorrection" modacorBlock="correct_detector" modacorItem="waxs">
+          <mxGeometry as="geometry" x="14.33" y="556.67" width="547.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-48" value="&lt;b&gt;correct_detector.waxs.dilate_mask&lt;/b&gt;&lt;br&gt;DilateMask&lt;br&gt;&lt;i&gt;Dilate the static mask&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-1" modacorStepId="correct_detector.waxs.dilate_mask" modacorModule="DilateMask" modacorBlock="correct_detector" modacorItem="waxs">
+          <mxGeometry as="geometry" x="576.33" y="248.67" width="367.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-49" value="&lt;b&gt;correct_detector.waxs.polarization&lt;/b&gt;&lt;br&gt;PolarizationCorrection&lt;br&gt;&lt;i&gt;Polarization correction (provisional fraction)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-1" modacorStepId="correct_detector.waxs.polarization" modacorModule="PolarizationCorrection" modacorBlock="correct_detector" modacorItem="waxs">
+          <mxGeometry as="geometry" x="65.83" y="659.33" width="444.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-50" value="&lt;b&gt;correct_detector.waxs.solid_angle&lt;/b&gt;&lt;br&gt;SolidAngleCorrection&lt;br&gt;&lt;i&gt;Solid-angle correction&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-1" modacorStepId="correct_detector.waxs.solid_angle" modacorModule="SolidAngleCorrection" modacorBlock="correct_detector" modacorItem="waxs">
+          <mxGeometry as="geometry" x="69.84" y="454.00" width="436.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-51" value="&lt;b&gt;correct_detector.waxs.subtract_background&lt;/b&gt;&lt;br&gt;SubtractDatabundles&lt;br&gt;&lt;i&gt;Subtract the normalized background&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-2-item-1" modacorStepId="correct_detector.waxs.subtract_background" modacorModule="SubtractDatabundles" modacorBlock="correct_detector" modacorItem="waxs">
+          <mxGeometry as="geometry" x="21.67" y="43.33" width="495.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-52" value="&lt;b&gt;detector_geometry.saxs_coin.index_pixels&lt;/b&gt;&lt;br&gt;IndexByCoordinate&lt;br&gt;&lt;i&gt;Index detector pixels by Q&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-1-item-2" modacorStepId="detector_geometry.saxs_coin.index_pixels" modacorModule="IndexByCoordinate" modacorBlock="detector_geometry" modacorItem="saxs_coin">
+          <mxGeometry as="geometry" x="11.33" y="422.00" width="481.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-53" value="&lt;b&gt;detector_geometry.saxs_coin.load_mask&lt;/b&gt;&lt;br&gt;AppendProcessingData&lt;br&gt;&lt;i&gt;Load static mask (beamline .edf + dark hot pixels)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-1-item-2" modacorStepId="detector_geometry.saxs_coin.load_mask" modacorModule="AppendProcessingData" modacorBlock="detector_geometry" modacorItem="saxs_coin">
+          <mxGeometry as="geometry" x="516.83" y="422.00" width="494.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-54" value="&lt;b&gt;detector_geometry.saxs_coin.load_shape&lt;/b&gt;&lt;br&gt;AppendProcessingData&lt;br&gt;&lt;i&gt;Load detector shape (from the mask)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-1-item-2" modacorStepId="detector_geometry.saxs_coin.load_shape" modacorModule="AppendProcessingData" modacorBlock="detector_geometry" modacorItem="saxs_coin">
+          <mxGeometry as="geometry" x="90.50" y="43.33" width="496.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-55" value="&lt;b&gt;detector_geometry.saxs_coin.pixel_coordinates&lt;/b&gt;&lt;br&gt;PixelCoordinates3D&lt;br&gt;&lt;i&gt;Pixel coordinates (frame values from preprocessing)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-1-item-2" modacorStepId="detector_geometry.saxs_coin.pixel_coordinates" modacorModule="PixelCoordinates3D" modacorBlock="detector_geometry" modacorItem="saxs_coin">
+          <mxGeometry as="geometry" x="78.00" y="146.00" width="521.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-56" value="&lt;b&gt;detector_geometry.saxs_coin.scattering_geometry&lt;/b&gt;&lt;br&gt;XSGeometryFromPixelCoordinates&lt;br&gt;&lt;i&gt;Scattering geometry&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-1-item-2" modacorStepId="detector_geometry.saxs_coin.scattering_geometry" modacorModule="XSGeometryFromPixelCoordinates" modacorBlock="detector_geometry" modacorItem="saxs_coin">
+          <mxGeometry as="geometry" x="11.00" y="248.67" width="655.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-57" value="&lt;b&gt;detector_geometry.saxs_risse.index_pixels&lt;/b&gt;&lt;br&gt;IndexByCoordinate&lt;br&gt;&lt;i&gt;Index detector pixels by Q&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-1-item-0" modacorStepId="detector_geometry.saxs_risse.index_pixels" modacorModule="IndexByCoordinate" modacorBlock="detector_geometry" modacorItem="saxs_risse">
+          <mxGeometry as="geometry" x="10.33" y="422.00" width="483.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-58" value="&lt;b&gt;detector_geometry.saxs_risse.load_mask&lt;/b&gt;&lt;br&gt;AppendProcessingData&lt;br&gt;&lt;i&gt;Load static mask (beamline .edf + dark hot pixels)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-1-item-0" modacorStepId="detector_geometry.saxs_risse.load_mask" modacorModule="AppendProcessingData" modacorBlock="detector_geometry" modacorItem="saxs_risse">
+          <mxGeometry as="geometry" x="517.17" y="422.00" width="496.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-59" value="&lt;b&gt;detector_geometry.saxs_risse.load_shape&lt;/b&gt;&lt;br&gt;AppendProcessingData&lt;br&gt;&lt;i&gt;Load detector shape (from the mask)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-1-item-0" modacorStepId="detector_geometry.saxs_risse.load_shape" modacorModule="AppendProcessingData" modacorBlock="detector_geometry" modacorItem="saxs_risse">
+          <mxGeometry as="geometry" x="90.83" y="43.33" width="498.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-60" value="&lt;b&gt;detector_geometry.saxs_risse.pixel_coordinates&lt;/b&gt;&lt;br&gt;PixelCoordinates3D&lt;br&gt;&lt;i&gt;Pixel coordinates (frame values from preprocessing)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-1-item-0" modacorStepId="detector_geometry.saxs_risse.pixel_coordinates" modacorModule="PixelCoordinates3D" modacorBlock="detector_geometry" modacorItem="saxs_risse">
+          <mxGeometry as="geometry" x="78.33" y="146.00" width="523.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-61" value="&lt;b&gt;detector_geometry.saxs_risse.scattering_geometry&lt;/b&gt;&lt;br&gt;XSGeometryFromPixelCoordinates&lt;br&gt;&lt;i&gt;Scattering geometry&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-1-item-0" modacorStepId="detector_geometry.saxs_risse.scattering_geometry" modacorModule="XSGeometryFromPixelCoordinates" modacorBlock="detector_geometry" modacorItem="saxs_risse">
+          <mxGeometry as="geometry" x="11.33" y="248.67" width="657.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-62" value="&lt;b&gt;detector_geometry.waxs_risse.index_pixels&lt;/b&gt;&lt;br&gt;IndexByCoordinate&lt;br&gt;&lt;i&gt;Index detector pixels by Q&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-1-item-1" modacorStepId="detector_geometry.waxs_risse.index_pixels" modacorModule="IndexByCoordinate" modacorBlock="detector_geometry" modacorItem="waxs_risse">
+          <mxGeometry as="geometry" x="11.33" y="422.00" width="489.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-63" value="&lt;b&gt;detector_geometry.waxs_risse.load_mask&lt;/b&gt;&lt;br&gt;AppendProcessingData&lt;br&gt;&lt;i&gt;Load static mask (beamline .edf + dark hot pixels)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-1-item-1" modacorStepId="detector_geometry.waxs_risse.load_mask" modacorModule="AppendProcessingData" modacorBlock="detector_geometry" modacorItem="waxs_risse">
+          <mxGeometry as="geometry" x="524.84" y="422.00" width="502.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-64" value="&lt;b&gt;detector_geometry.waxs_risse.load_shape&lt;/b&gt;&lt;br&gt;AppendProcessingData&lt;br&gt;&lt;i&gt;Load detector shape (from the mask)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-1-item-1" modacorStepId="detector_geometry.waxs_risse.load_shape" modacorModule="AppendProcessingData" modacorBlock="detector_geometry" modacorItem="waxs_risse">
+          <mxGeometry as="geometry" x="90.50" y="43.33" width="504.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-65" value="&lt;b&gt;detector_geometry.waxs_risse.pixel_coordinates&lt;/b&gt;&lt;br&gt;PixelCoordinates3D&lt;br&gt;&lt;i&gt;Pixel coordinates (frame values from preprocessing)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-1-item-1" modacorStepId="detector_geometry.waxs_risse.pixel_coordinates" modacorModule="PixelCoordinates3D" modacorBlock="detector_geometry" modacorItem="waxs_risse">
+          <mxGeometry as="geometry" x="78.00" y="146.00" width="529.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-66" value="&lt;b&gt;detector_geometry.waxs_risse.scattering_geometry&lt;/b&gt;&lt;br&gt;XSGeometryFromPixelCoordinates&lt;br&gt;&lt;i&gt;Scattering geometry&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-1-item-1" modacorStepId="detector_geometry.waxs_risse.scattering_geometry" modacorModule="XSGeometryFromPixelCoordinates" modacorBlock="detector_geometry" modacorItem="waxs_risse">
+          <mxGeometry as="geometry" x="11.00" y="248.67" width="663.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-67" value="&lt;b&gt;normalize_frames.saxs_background.average_frames&lt;/b&gt;&lt;br&gt;ReduceDimensionality&lt;br&gt;&lt;i&gt;Average over the frame axis&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-2" modacorStepId="normalize_frames.saxs_background.average_frames" modacorModule="ReduceDimensionality" modacorBlock="normalize_frames" modacorItem="saxs_background">
+          <mxGeometry as="geometry" x="10.33" y="708.67" width="579.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-68" value="&lt;b&gt;normalize_frames.saxs_background.load&lt;/b&gt;&lt;br&gt;AppendProcessingData&lt;br&gt;&lt;i&gt;Load detector frames&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-2" modacorStepId="normalize_frames.saxs_background.load" modacorModule="AppendProcessingData" modacorBlock="normalize_frames" modacorItem="saxs_background">
+          <mxGeometry as="geometry" x="51.33" y="43.33" width="497.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-69" value="&lt;b&gt;normalize_frames.saxs_background.normalize_flux&lt;/b&gt;&lt;br&gt;Divide&lt;br&gt;&lt;i&gt;Incident i0 normalization (dark-corrected)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-2" modacorStepId="normalize_frames.saxs_background.normalize_flux" modacorModule="Divide" modacorBlock="normalize_frames" modacorItem="saxs_background">
+          <mxGeometry as="geometry" x="70.83" y="606.00" width="458.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-70" value="&lt;b&gt;normalize_frames.saxs_background.normalize_time&lt;/b&gt;&lt;br&gt;Divide&lt;br&gt;&lt;i&gt;Count-time normalization&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-2" modacorStepId="normalize_frames.saxs_background.normalize_time" modacorModule="Divide" modacorBlock="normalize_frames" modacorItem="saxs_background">
+          <mxGeometry as="geometry" x="68.83" y="351.33" width="462.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-71" value="&lt;b&gt;normalize_frames.saxs_background.normalize_transmission&lt;/b&gt;&lt;br&gt;Divide&lt;br&gt;&lt;i&gt;Absorption-transmission normalization&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-2" modacorStepId="normalize_frames.saxs_background.normalize_transmission" modacorModule="Divide" modacorBlock="normalize_frames" modacorItem="saxs_background">
+          <mxGeometry as="geometry" x="39.33" y="454.00" width="521.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-72" value="&lt;b&gt;normalize_frames.saxs_background.poisson&lt;/b&gt;&lt;br&gt;PoissonUncertainties&lt;br&gt;&lt;i&gt;Poisson uncertainties&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-2" modacorStepId="normalize_frames.saxs_background.poisson" modacorModule="PoissonUncertainties" modacorBlock="normalize_frames" modacorItem="saxs_background">
+          <mxGeometry as="geometry" x="47.33" y="248.67" width="505.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-73" value="&lt;b&gt;normalize_frames.saxs_background.raw_mask&lt;/b&gt;&lt;br&gt;ThresholdMask&lt;br&gt;&lt;i&gt;Raw-count validity mask&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-2" modacorStepId="normalize_frames.saxs_background.raw_mask" modacorModule="ThresholdMask" modacorBlock="normalize_frames" modacorItem="saxs_background">
+          <mxGeometry as="geometry" x="56.83" y="146.00" width="486.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-74" value="&lt;b&gt;normalize_frames.saxs_background.reduce_raw_mask&lt;/b&gt;&lt;br&gt;ReduceMask&lt;br&gt;&lt;i&gt;Collapse raw-count mask&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-2" modacorStepId="normalize_frames.saxs_background.reduce_raw_mask" modacorModule="ReduceMask" modacorBlock="normalize_frames" modacorItem="saxs_background">
+          <mxGeometry as="geometry" x="24.00" y="811.33" width="525.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-75" value="&lt;b&gt;normalize_frames.saxs_gcl.average_frames&lt;/b&gt;&lt;br&gt;ReduceDimensionality&lt;br&gt;&lt;i&gt;Average over the frame axis&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-6" modacorStepId="normalize_frames.saxs_gcl.average_frames" modacorModule="ReduceDimensionality" modacorBlock="normalize_frames" modacorItem="saxs_gcl">
+          <mxGeometry as="geometry" x="11.17" y="708.67" width="516.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-76" value="&lt;b&gt;normalize_frames.saxs_gcl.load&lt;/b&gt;&lt;br&gt;AppendProcessingData&lt;br&gt;&lt;i&gt;Load detector frames&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-6" modacorStepId="normalize_frames.saxs_gcl.load" modacorModule="AppendProcessingData" modacorBlock="normalize_frames" modacorItem="saxs_gcl">
+          <mxGeometry as="geometry" x="52.17" y="43.33" width="434.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-77" value="&lt;b&gt;normalize_frames.saxs_gcl.normalize_flux&lt;/b&gt;&lt;br&gt;Divide&lt;br&gt;&lt;i&gt;Incident i0 normalization (dark-corrected)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-6" modacorStepId="normalize_frames.saxs_gcl.normalize_flux" modacorModule="Divide" modacorBlock="normalize_frames" modacorItem="saxs_gcl">
+          <mxGeometry as="geometry" x="71.66" y="606.00" width="395.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-78" value="&lt;b&gt;normalize_frames.saxs_gcl.normalize_time&lt;/b&gt;&lt;br&gt;Divide&lt;br&gt;&lt;i&gt;Count-time normalization&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-6" modacorStepId="normalize_frames.saxs_gcl.normalize_time" modacorModule="Divide" modacorBlock="normalize_frames" modacorItem="saxs_gcl">
+          <mxGeometry as="geometry" x="69.67" y="351.33" width="399.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-79" value="&lt;b&gt;normalize_frames.saxs_gcl.normalize_transmission&lt;/b&gt;&lt;br&gt;Divide&lt;br&gt;&lt;i&gt;Absorption-transmission normalization&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-6" modacorStepId="normalize_frames.saxs_gcl.normalize_transmission" modacorModule="Divide" modacorBlock="normalize_frames" modacorItem="saxs_gcl">
+          <mxGeometry as="geometry" x="40.17" y="454.00" width="458.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-80" value="&lt;b&gt;normalize_frames.saxs_gcl.poisson&lt;/b&gt;&lt;br&gt;PoissonUncertainties&lt;br&gt;&lt;i&gt;Poisson uncertainties&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-6" modacorStepId="normalize_frames.saxs_gcl.poisson" modacorModule="PoissonUncertainties" modacorBlock="normalize_frames" modacorItem="saxs_gcl">
+          <mxGeometry as="geometry" x="48.17" y="248.67" width="442.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-81" value="&lt;b&gt;normalize_frames.saxs_gcl.raw_mask&lt;/b&gt;&lt;br&gt;ThresholdMask&lt;br&gt;&lt;i&gt;Raw-count validity mask&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-6" modacorStepId="normalize_frames.saxs_gcl.raw_mask" modacorModule="ThresholdMask" modacorBlock="normalize_frames" modacorItem="saxs_gcl">
+          <mxGeometry as="geometry" x="57.67" y="146.00" width="423.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-82" value="&lt;b&gt;normalize_frames.saxs_gcl.reduce_raw_mask&lt;/b&gt;&lt;br&gt;ReduceMask&lt;br&gt;&lt;i&gt;Collapse raw-count mask&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-6" modacorStepId="normalize_frames.saxs_gcl.reduce_raw_mask" modacorModule="ReduceMask" modacorBlock="normalize_frames" modacorItem="saxs_gcl">
+          <mxGeometry as="geometry" x="23.50" y="811.33" width="462.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-83" value="&lt;b&gt;normalize_frames.saxs_gcl_background.average_frames&lt;/b&gt;&lt;br&gt;ReduceDimensionality&lt;br&gt;&lt;i&gt;Average over the frame axis&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-7" modacorStepId="normalize_frames.saxs_gcl_background.average_frames" modacorModule="ReduceDimensionality" modacorBlock="normalize_frames" modacorItem="saxs_gcl_background">
+          <mxGeometry as="geometry" x="10.84" y="708.67" width="610.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-84" value="&lt;b&gt;normalize_frames.saxs_gcl_background.load&lt;/b&gt;&lt;br&gt;AppendProcessingData&lt;br&gt;&lt;i&gt;Load detector frames&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-7" modacorStepId="normalize_frames.saxs_gcl_background.load" modacorModule="AppendProcessingData" modacorBlock="normalize_frames" modacorItem="saxs_gcl_background">
+          <mxGeometry as="geometry" x="51.83" y="43.33" width="528.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-85" value="&lt;b&gt;normalize_frames.saxs_gcl_background.normalize_flux&lt;/b&gt;&lt;br&gt;Divide&lt;br&gt;&lt;i&gt;Incident i0 normalization (dark-corrected)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-7" modacorStepId="normalize_frames.saxs_gcl_background.normalize_flux" modacorModule="Divide" modacorBlock="normalize_frames" modacorItem="saxs_gcl_background">
+          <mxGeometry as="geometry" x="71.33" y="606.00" width="489.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-86" value="&lt;b&gt;normalize_frames.saxs_gcl_background.normalize_time&lt;/b&gt;&lt;br&gt;Divide&lt;br&gt;&lt;i&gt;Count-time normalization&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-7" modacorStepId="normalize_frames.saxs_gcl_background.normalize_time" modacorModule="Divide" modacorBlock="normalize_frames" modacorItem="saxs_gcl_background">
+          <mxGeometry as="geometry" x="69.33" y="351.33" width="493.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-87" value="&lt;b&gt;normalize_frames.saxs_gcl_background.normalize_transmission&lt;/b&gt;&lt;br&gt;Divide&lt;br&gt;&lt;i&gt;Absorption-transmission normalization&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-7" modacorStepId="normalize_frames.saxs_gcl_background.normalize_transmission" modacorModule="Divide" modacorBlock="normalize_frames" modacorItem="saxs_gcl_background">
+          <mxGeometry as="geometry" x="39.83" y="454.00" width="552.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-88" value="&lt;b&gt;normalize_frames.saxs_gcl_background.poisson&lt;/b&gt;&lt;br&gt;PoissonUncertainties&lt;br&gt;&lt;i&gt;Poisson uncertainties&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-7" modacorStepId="normalize_frames.saxs_gcl_background.poisson" modacorModule="PoissonUncertainties" modacorBlock="normalize_frames" modacorItem="saxs_gcl_background">
+          <mxGeometry as="geometry" x="47.83" y="248.67" width="536.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-89" value="&lt;b&gt;normalize_frames.saxs_gcl_background.raw_mask&lt;/b&gt;&lt;br&gt;ThresholdMask&lt;br&gt;&lt;i&gt;Raw-count validity mask&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-7" modacorStepId="normalize_frames.saxs_gcl_background.raw_mask" modacorModule="ThresholdMask" modacorBlock="normalize_frames" modacorItem="saxs_gcl_background">
+          <mxGeometry as="geometry" x="57.33" y="146.00" width="517.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-90" value="&lt;b&gt;normalize_frames.saxs_gcl_background.reduce_raw_mask&lt;/b&gt;&lt;br&gt;ReduceMask&lt;br&gt;&lt;i&gt;Collapse raw-count mask&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-7" modacorStepId="normalize_frames.saxs_gcl_background.reduce_raw_mask" modacorModule="ReduceMask" modacorBlock="normalize_frames" modacorItem="saxs_gcl_background">
+          <mxGeometry as="geometry" x="24.50" y="811.33" width="556.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-91" value="&lt;b&gt;normalize_frames.saxs_sample.average_frames&lt;/b&gt;&lt;br&gt;ReduceDimensionality&lt;br&gt;&lt;i&gt;Average over the frame axis&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-0" modacorStepId="normalize_frames.saxs_sample.average_frames" modacorModule="ReduceDimensionality" modacorBlock="normalize_frames" modacorItem="saxs_sample">
+          <mxGeometry as="geometry" x="10.83" y="708.67" width="546.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-92" value="&lt;b&gt;normalize_frames.saxs_sample.load&lt;/b&gt;&lt;br&gt;AppendProcessingData&lt;br&gt;&lt;i&gt;Load detector frames&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-0" modacorStepId="normalize_frames.saxs_sample.load" modacorModule="AppendProcessingData" modacorBlock="normalize_frames" modacorItem="saxs_sample">
+          <mxGeometry as="geometry" x="51.83" y="43.33" width="464.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-93" value="&lt;b&gt;normalize_frames.saxs_sample.normalize_flux&lt;/b&gt;&lt;br&gt;Divide&lt;br&gt;&lt;i&gt;Incident i0 normalization (dark-corrected)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-0" modacorStepId="normalize_frames.saxs_sample.normalize_flux" modacorModule="Divide" modacorBlock="normalize_frames" modacorItem="saxs_sample">
+          <mxGeometry as="geometry" x="71.33" y="606.00" width="425.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-94" value="&lt;b&gt;normalize_frames.saxs_sample.normalize_time&lt;/b&gt;&lt;br&gt;Divide&lt;br&gt;&lt;i&gt;Count-time normalization&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-0" modacorStepId="normalize_frames.saxs_sample.normalize_time" modacorModule="Divide" modacorBlock="normalize_frames" modacorItem="saxs_sample">
+          <mxGeometry as="geometry" x="69.33" y="351.33" width="429.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-95" value="&lt;b&gt;normalize_frames.saxs_sample.normalize_transmission&lt;/b&gt;&lt;br&gt;Divide&lt;br&gt;&lt;i&gt;Absorption-transmission normalization&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-0" modacorStepId="normalize_frames.saxs_sample.normalize_transmission" modacorModule="Divide" modacorBlock="normalize_frames" modacorItem="saxs_sample">
+          <mxGeometry as="geometry" x="39.83" y="454.00" width="488.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-96" value="&lt;b&gt;normalize_frames.saxs_sample.poisson&lt;/b&gt;&lt;br&gt;PoissonUncertainties&lt;br&gt;&lt;i&gt;Poisson uncertainties&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-0" modacorStepId="normalize_frames.saxs_sample.poisson" modacorModule="PoissonUncertainties" modacorBlock="normalize_frames" modacorItem="saxs_sample">
+          <mxGeometry as="geometry" x="47.84" y="248.67" width="472.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-97" value="&lt;b&gt;normalize_frames.saxs_sample.raw_mask&lt;/b&gt;&lt;br&gt;ThresholdMask&lt;br&gt;&lt;i&gt;Raw-count validity mask&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-0" modacorStepId="normalize_frames.saxs_sample.raw_mask" modacorModule="ThresholdMask" modacorBlock="normalize_frames" modacorItem="saxs_sample">
+          <mxGeometry as="geometry" x="57.33" y="146.00" width="453.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-98" value="&lt;b&gt;normalize_frames.saxs_sample.reduce_raw_mask&lt;/b&gt;&lt;br&gt;ReduceMask&lt;br&gt;&lt;i&gt;Collapse raw-count mask&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-0" modacorStepId="normalize_frames.saxs_sample.reduce_raw_mask" modacorModule="ReduceMask" modacorBlock="normalize_frames" modacorItem="saxs_sample">
+          <mxGeometry as="geometry" x="51.17" y="811.33" width="492.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-99" value="&lt;b&gt;normalize_frames.saxs_srm.average_frames&lt;/b&gt;&lt;br&gt;ReduceDimensionality&lt;br&gt;&lt;i&gt;Average over the frame axis&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-4" modacorStepId="normalize_frames.saxs_srm.average_frames" modacorModule="ReduceDimensionality" modacorBlock="normalize_frames" modacorItem="saxs_srm">
+          <mxGeometry as="geometry" x="10.83" y="708.67" width="522.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-100" value="&lt;b&gt;normalize_frames.saxs_srm.load&lt;/b&gt;&lt;br&gt;AppendProcessingData&lt;br&gt;&lt;i&gt;Load detector frames&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-4" modacorStepId="normalize_frames.saxs_srm.load" modacorModule="AppendProcessingData" modacorBlock="normalize_frames" modacorItem="saxs_srm">
+          <mxGeometry as="geometry" x="51.83" y="43.33" width="440.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-101" value="&lt;b&gt;normalize_frames.saxs_srm.normalize_flux&lt;/b&gt;&lt;br&gt;Divide&lt;br&gt;&lt;i&gt;Incident i0 normalization (dark-corrected)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-4" modacorStepId="normalize_frames.saxs_srm.normalize_flux" modacorModule="Divide" modacorBlock="normalize_frames" modacorItem="saxs_srm">
+          <mxGeometry as="geometry" x="71.33" y="606.00" width="401.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-102" value="&lt;b&gt;normalize_frames.saxs_srm.normalize_time&lt;/b&gt;&lt;br&gt;Divide&lt;br&gt;&lt;i&gt;Count-time normalization&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-4" modacorStepId="normalize_frames.saxs_srm.normalize_time" modacorModule="Divide" modacorBlock="normalize_frames" modacorItem="saxs_srm">
+          <mxGeometry as="geometry" x="69.33" y="351.33" width="405.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-103" value="&lt;b&gt;normalize_frames.saxs_srm.normalize_transmission&lt;/b&gt;&lt;br&gt;Divide&lt;br&gt;&lt;i&gt;Absorption-transmission normalization&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-4" modacorStepId="normalize_frames.saxs_srm.normalize_transmission" modacorModule="Divide" modacorBlock="normalize_frames" modacorItem="saxs_srm">
+          <mxGeometry as="geometry" x="39.83" y="454.00" width="464.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-104" value="&lt;b&gt;normalize_frames.saxs_srm.poisson&lt;/b&gt;&lt;br&gt;PoissonUncertainties&lt;br&gt;&lt;i&gt;Poisson uncertainties&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-4" modacorStepId="normalize_frames.saxs_srm.poisson" modacorModule="PoissonUncertainties" modacorBlock="normalize_frames" modacorItem="saxs_srm">
+          <mxGeometry as="geometry" x="47.84" y="248.67" width="448.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-105" value="&lt;b&gt;normalize_frames.saxs_srm.raw_mask&lt;/b&gt;&lt;br&gt;ThresholdMask&lt;br&gt;&lt;i&gt;Raw-count validity mask&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-4" modacorStepId="normalize_frames.saxs_srm.raw_mask" modacorModule="ThresholdMask" modacorBlock="normalize_frames" modacorItem="saxs_srm">
+          <mxGeometry as="geometry" x="57.33" y="146.00" width="429.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-106" value="&lt;b&gt;normalize_frames.saxs_srm.reduce_raw_mask&lt;/b&gt;&lt;br&gt;ReduceMask&lt;br&gt;&lt;i&gt;Collapse raw-count mask&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-4" modacorStepId="normalize_frames.saxs_srm.reduce_raw_mask" modacorModule="ReduceMask" modacorBlock="normalize_frames" modacorItem="saxs_srm">
+          <mxGeometry as="geometry" x="51.17" y="811.33" width="468.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-107" value="&lt;b&gt;normalize_frames.saxs_srm_background.average_frames&lt;/b&gt;&lt;br&gt;ReduceDimensionality&lt;br&gt;&lt;i&gt;Average over the frame axis&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-5" modacorStepId="normalize_frames.saxs_srm_background.average_frames" modacorModule="ReduceDimensionality" modacorBlock="normalize_frames" modacorItem="saxs_srm_background">
+          <mxGeometry as="geometry" x="10.50" y="708.67" width="616.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-108" value="&lt;b&gt;normalize_frames.saxs_srm_background.load&lt;/b&gt;&lt;br&gt;AppendProcessingData&lt;br&gt;&lt;i&gt;Load detector frames&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-5" modacorStepId="normalize_frames.saxs_srm_background.load" modacorModule="AppendProcessingData" modacorBlock="normalize_frames" modacorItem="saxs_srm_background">
+          <mxGeometry as="geometry" x="51.50" y="43.33" width="534.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-109" value="&lt;b&gt;normalize_frames.saxs_srm_background.normalize_flux&lt;/b&gt;&lt;br&gt;Divide&lt;br&gt;&lt;i&gt;Incident i0 normalization (dark-corrected)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-5" modacorStepId="normalize_frames.saxs_srm_background.normalize_flux" modacorModule="Divide" modacorBlock="normalize_frames" modacorItem="saxs_srm_background">
+          <mxGeometry as="geometry" x="71.00" y="606.00" width="495.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-110" value="&lt;b&gt;normalize_frames.saxs_srm_background.normalize_time&lt;/b&gt;&lt;br&gt;Divide&lt;br&gt;&lt;i&gt;Count-time normalization&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-5" modacorStepId="normalize_frames.saxs_srm_background.normalize_time" modacorModule="Divide" modacorBlock="normalize_frames" modacorItem="saxs_srm_background">
+          <mxGeometry as="geometry" x="69.00" y="351.33" width="499.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-111" value="&lt;b&gt;normalize_frames.saxs_srm_background.normalize_transmission&lt;/b&gt;&lt;br&gt;Divide&lt;br&gt;&lt;i&gt;Absorption-transmission normalization&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-5" modacorStepId="normalize_frames.saxs_srm_background.normalize_transmission" modacorModule="Divide" modacorBlock="normalize_frames" modacorItem="saxs_srm_background">
+          <mxGeometry as="geometry" x="39.50" y="454.00" width="558.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-112" value="&lt;b&gt;normalize_frames.saxs_srm_background.poisson&lt;/b&gt;&lt;br&gt;PoissonUncertainties&lt;br&gt;&lt;i&gt;Poisson uncertainties&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-5" modacorStepId="normalize_frames.saxs_srm_background.poisson" modacorModule="PoissonUncertainties" modacorBlock="normalize_frames" modacorItem="saxs_srm_background">
+          <mxGeometry as="geometry" x="47.50" y="248.67" width="542.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-113" value="&lt;b&gt;normalize_frames.saxs_srm_background.raw_mask&lt;/b&gt;&lt;br&gt;ThresholdMask&lt;br&gt;&lt;i&gt;Raw-count validity mask&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-5" modacorStepId="normalize_frames.saxs_srm_background.raw_mask" modacorModule="ThresholdMask" modacorBlock="normalize_frames" modacorItem="saxs_srm_background">
+          <mxGeometry as="geometry" x="57.00" y="146.00" width="523.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-114" value="&lt;b&gt;normalize_frames.saxs_srm_background.reduce_raw_mask&lt;/b&gt;&lt;br&gt;ReduceMask&lt;br&gt;&lt;i&gt;Collapse raw-count mask&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-5" modacorStepId="normalize_frames.saxs_srm_background.reduce_raw_mask" modacorModule="ReduceMask" modacorBlock="normalize_frames" modacorItem="saxs_srm_background">
+          <mxGeometry as="geometry" x="50.84" y="811.33" width="562.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-115" value="&lt;b&gt;normalize_frames.waxs_background.average_frames&lt;/b&gt;&lt;br&gt;ReduceDimensionality&lt;br&gt;&lt;i&gt;Average over the frame axis&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-3" modacorStepId="normalize_frames.waxs_background.average_frames" modacorModule="ReduceDimensionality" modacorBlock="normalize_frames" modacorItem="waxs_background">
+          <mxGeometry as="geometry" x="11.33" y="708.67" width="585.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-116" value="&lt;b&gt;normalize_frames.waxs_background.load&lt;/b&gt;&lt;br&gt;AppendProcessingData&lt;br&gt;&lt;i&gt;Load detector frames&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-3" modacorStepId="normalize_frames.waxs_background.load" modacorModule="AppendProcessingData" modacorBlock="normalize_frames" modacorItem="waxs_background">
+          <mxGeometry as="geometry" x="52.33" y="43.33" width="503.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-117" value="&lt;b&gt;normalize_frames.waxs_background.normalize_flux&lt;/b&gt;&lt;br&gt;Divide&lt;br&gt;&lt;i&gt;Incident i0 normalization (dark-corrected)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-3" modacorStepId="normalize_frames.waxs_background.normalize_flux" modacorModule="Divide" modacorBlock="normalize_frames" modacorItem="waxs_background">
+          <mxGeometry as="geometry" x="71.83" y="606.00" width="464.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-118" value="&lt;b&gt;normalize_frames.waxs_background.normalize_time&lt;/b&gt;&lt;br&gt;Divide&lt;br&gt;&lt;i&gt;Count-time normalization&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-3" modacorStepId="normalize_frames.waxs_background.normalize_time" modacorModule="Divide" modacorBlock="normalize_frames" modacorItem="waxs_background">
+          <mxGeometry as="geometry" x="69.83" y="351.33" width="468.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-119" value="&lt;b&gt;normalize_frames.waxs_background.normalize_transmission&lt;/b&gt;&lt;br&gt;Divide&lt;br&gt;&lt;i&gt;Absorption-transmission normalization&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-3" modacorStepId="normalize_frames.waxs_background.normalize_transmission" modacorModule="Divide" modacorBlock="normalize_frames" modacorItem="waxs_background">
+          <mxGeometry as="geometry" x="40.33" y="454.00" width="527.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-120" value="&lt;b&gt;normalize_frames.waxs_background.poisson&lt;/b&gt;&lt;br&gt;PoissonUncertainties&lt;br&gt;&lt;i&gt;Poisson uncertainties&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-3" modacorStepId="normalize_frames.waxs_background.poisson" modacorModule="PoissonUncertainties" modacorBlock="normalize_frames" modacorItem="waxs_background">
+          <mxGeometry as="geometry" x="48.33" y="248.67" width="511.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-121" value="&lt;b&gt;normalize_frames.waxs_background.raw_mask&lt;/b&gt;&lt;br&gt;ThresholdMask&lt;br&gt;&lt;i&gt;Raw-count validity mask&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-3" modacorStepId="normalize_frames.waxs_background.raw_mask" modacorModule="ThresholdMask" modacorBlock="normalize_frames" modacorItem="waxs_background">
+          <mxGeometry as="geometry" x="57.83" y="146.00" width="492.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-122" value="&lt;b&gt;normalize_frames.waxs_background.reduce_raw_mask&lt;/b&gt;&lt;br&gt;ReduceMask&lt;br&gt;&lt;i&gt;Collapse raw-count mask&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-3" modacorStepId="normalize_frames.waxs_background.reduce_raw_mask" modacorModule="ReduceMask" modacorBlock="normalize_frames" modacorItem="waxs_background">
+          <mxGeometry as="geometry" x="51.67" y="811.33" width="531.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-123" value="&lt;b&gt;normalize_frames.waxs_sample.average_frames&lt;/b&gt;&lt;br&gt;ReduceDimensionality&lt;br&gt;&lt;i&gt;Average over the frame axis&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-1" modacorStepId="normalize_frames.waxs_sample.average_frames" modacorModule="ReduceDimensionality" modacorBlock="normalize_frames" modacorItem="waxs_sample">
+          <mxGeometry as="geometry" x="10.50" y="708.67" width="552.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-124" value="&lt;b&gt;normalize_frames.waxs_sample.load&lt;/b&gt;&lt;br&gt;AppendProcessingData&lt;br&gt;&lt;i&gt;Load detector frames&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-1" modacorStepId="normalize_frames.waxs_sample.load" modacorModule="AppendProcessingData" modacorBlock="normalize_frames" modacorItem="waxs_sample">
+          <mxGeometry as="geometry" x="51.50" y="43.33" width="470.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-125" value="&lt;b&gt;normalize_frames.waxs_sample.normalize_flux&lt;/b&gt;&lt;br&gt;Divide&lt;br&gt;&lt;i&gt;Incident i0 normalization (dark-corrected)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-1" modacorStepId="normalize_frames.waxs_sample.normalize_flux" modacorModule="Divide" modacorBlock="normalize_frames" modacorItem="waxs_sample">
+          <mxGeometry as="geometry" x="71.00" y="606.00" width="431.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-126" value="&lt;b&gt;normalize_frames.waxs_sample.normalize_time&lt;/b&gt;&lt;br&gt;Divide&lt;br&gt;&lt;i&gt;Count-time normalization&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-1" modacorStepId="normalize_frames.waxs_sample.normalize_time" modacorModule="Divide" modacorBlock="normalize_frames" modacorItem="waxs_sample">
+          <mxGeometry as="geometry" x="69.00" y="351.33" width="435.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-127" value="&lt;b&gt;normalize_frames.waxs_sample.normalize_transmission&lt;/b&gt;&lt;br&gt;Divide&lt;br&gt;&lt;i&gt;Absorption-transmission normalization&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-1" modacorStepId="normalize_frames.waxs_sample.normalize_transmission" modacorModule="Divide" modacorBlock="normalize_frames" modacorItem="waxs_sample">
+          <mxGeometry as="geometry" x="39.50" y="454.00" width="494.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-128" value="&lt;b&gt;normalize_frames.waxs_sample.poisson&lt;/b&gt;&lt;br&gt;PoissonUncertainties&lt;br&gt;&lt;i&gt;Poisson uncertainties&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-1" modacorStepId="normalize_frames.waxs_sample.poisson" modacorModule="PoissonUncertainties" modacorBlock="normalize_frames" modacorItem="waxs_sample">
+          <mxGeometry as="geometry" x="47.50" y="248.67" width="478.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-129" value="&lt;b&gt;normalize_frames.waxs_sample.raw_mask&lt;/b&gt;&lt;br&gt;ThresholdMask&lt;br&gt;&lt;i&gt;Raw-count validity mask&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-1" modacorStepId="normalize_frames.waxs_sample.raw_mask" modacorModule="ThresholdMask" modacorBlock="normalize_frames" modacorItem="waxs_sample">
+          <mxGeometry as="geometry" x="57.00" y="146.00" width="459.33" height="54.67" />
+        </mxCell>
+        <mxCell id="node-130" value="&lt;b&gt;normalize_frames.waxs_sample.reduce_raw_mask&lt;/b&gt;&lt;br&gt;ReduceMask&lt;br&gt;&lt;i&gt;Collapse raw-count mask&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-0-item-1" modacorStepId="normalize_frames.waxs_sample.reduce_raw_mask" modacorModule="ReduceMask" modacorBlock="normalize_frames" modacorItem="waxs_sample">
+          <mxGeometry as="geometry" x="50.83" y="811.33" width="498.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-131" value="&lt;b&gt;scale_sample.gcl_check.apply_scale&lt;/b&gt;&lt;br&gt;MultiplyDatabundles&lt;br&gt;&lt;i&gt;Apply the SRM 3600 scale&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-4-item-2" modacorStepId="scale_sample.gcl_check.apply_scale" modacorModule="MultiplyDatabundles" modacorBlock="scale_sample" modacorItem="gcl_check">
+          <mxGeometry as="geometry" x="10.83" y="43.33" width="450.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-132" value="&lt;b&gt;scale_sample.saxs.apply_scale&lt;/b&gt;&lt;br&gt;MultiplyDatabundles&lt;br&gt;&lt;i&gt;Apply the SRM 3600 scale&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-4-item-0" modacorStepId="scale_sample.saxs.apply_scale" modacorModule="MultiplyDatabundles" modacorBlock="scale_sample" modacorItem="saxs">
+          <mxGeometry as="geometry" x="10.50" y="43.33" width="408.34" height="54.67" />
+        </mxCell>
+        <mxCell id="node-133" value="&lt;b&gt;scale_sample.waxs.apply_scale&lt;/b&gt;&lt;br&gt;MultiplyDatabundles&lt;br&gt;&lt;i&gt;Apply the SRM 3600 scale&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;fillColor=#ffffff;strokeColor=#333333;strokeWidth=1.3;fontFamily=Helvetica;fontSize=12;align=center;verticalAlign=middle;" vertex="1" parent="block-4-item-1" modacorStepId="scale_sample.waxs.apply_scale" modacorModule="MultiplyDatabundles" modacorBlock="scale_sample" modacorItem="waxs">
+          <mxGeometry as="geometry" x="10.17" y="43.33" width="414.34" height="54.67" />
+        </mxCell>
+        <mxCell id="edge-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-133" target="node-1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-132" target="node-1">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-92" target="node-97">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-97" target="node-96">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-96" target="node-94">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-94" target="node-95">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-95" target="node-93">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-93" target="node-91">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-91" target="node-98">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-124" target="node-129">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-129" target="node-128">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-128" target="node-126">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-126" target="node-127">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-127" target="node-125">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-125" target="node-123">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-123" target="node-130">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-68" target="node-73">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-73" target="node-72">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-72" target="node-70">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-70" target="node-71">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-71" target="node-69">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-69" target="node-67">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-23" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-67" target="node-74">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-116" target="node-121">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-121" target="node-120">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-26" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-120" target="node-118">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-118" target="node-119">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-119" target="node-117">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-29" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-117" target="node-115">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-30" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-115" target="node-122">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-100" target="node-105">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-105" target="node-104">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-104" target="node-102">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-34" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-102" target="node-103">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-35" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-103" target="node-101">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-101" target="node-99">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-37" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-99" target="node-106">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-38" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-108" target="node-113">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-39" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-113" target="node-112">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-112" target="node-110">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-41" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-110" target="node-111">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-42" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-111" target="node-109">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-43" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-109" target="node-107">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-44" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-107" target="node-114">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-45" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-76" target="node-81">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-46" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-81" target="node-80">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-47" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-80" target="node-78">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-48" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-78" target="node-79">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-49" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-79" target="node-77">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-50" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-77" target="node-75">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-51" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-75" target="node-82">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-52" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-84" target="node-89">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-53" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-89" target="node-88">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-54" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-88" target="node-86">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-55" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-86" target="node-87">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-56" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-87" target="node-85">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-57" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-85" target="node-83">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-58" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-83" target="node-90">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-59" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-59" target="node-60">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-60" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-60" target="node-61">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-61" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-61" target="node-57">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-62" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-64" target="node-65">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-63" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-65" target="node-66">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-64" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-66" target="node-62">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-65" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-54" target="node-55">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-66" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-55" target="node-56">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-67" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-56" target="node-52">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-68" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-98" target="node-21">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-69" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-74" target="node-21">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-70" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-58" target="node-13">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-71" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-21" target="node-13">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-72" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-57" target="node-13">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-73" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-13" target="node-18">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-74" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-21" target="node-12">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-75" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-12" target="node-15">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-76" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-18" target="node-15">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-77" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-15" target="node-20">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-78" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-20" target="node-17">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-79" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-17" target="node-19">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-80" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-19" target="node-14">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-81" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-14" target="node-16">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-82" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-130" target="node-51">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-83" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-122" target="node-51">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-84" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-62" target="node-43">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-85" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-51" target="node-43">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-86" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-63" target="node-43">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-87" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-43" target="node-48">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-88" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-51" target="node-42">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-89" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-48" target="node-45">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-90" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-42" target="node-45">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-91" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-45" target="node-50">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-92" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-50" target="node-47">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-93" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-47" target="node-49">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-94" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-49" target="node-44">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-95" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-44" target="node-46">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-96" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-106" target="node-41">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-97" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-114" target="node-41">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-98" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-52" target="node-33">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-99" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-41" target="node-33">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-100" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-53" target="node-33">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-101" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-33" target="node-38">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-102" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-41" target="node-32">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-103" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-38" target="node-35">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-104" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-32" target="node-35">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-105" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-35" target="node-40">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-106" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-40" target="node-37">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-107" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-37" target="node-39">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-108" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-39" target="node-34">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-109" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-34" target="node-36">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-110" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-90" target="node-31">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-111" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-82" target="node-31">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-112" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-58" target="node-23">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-113" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-31" target="node-23">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-114" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-57" target="node-23">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-115" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-23" target="node-28">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-116" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-31" target="node-22">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-117" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-22" target="node-25">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-118" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-28" target="node-25">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-119" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-25" target="node-30">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-120" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-30" target="node-27">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-121" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-27" target="node-29">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-122" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-29" target="node-24">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-123" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-24" target="node-26">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-124" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-8" target="node-9">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-125" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-36" target="node-11">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-126" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-11" target="node-7">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-127" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-9" target="node-10">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-128" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-7" target="node-10">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-129" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-3" target="node-4">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-130" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-26" target="node-6">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-131" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-6" target="node-2">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-132" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-2" target="node-5">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-133" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-4" target="node-5">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-134" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-10" target="node-132">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-135" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-16" target="node-132">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-136" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-46" target="node-133">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-137" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-10" target="node-133">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-138" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-2" target="node-131">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="edge-139" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#666666;strokeWidth=1.2;endArrow=block;endFill=1;" edge="1" parent="1" source="node-10" target="node-131">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

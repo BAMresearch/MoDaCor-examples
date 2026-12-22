@@ -1,0 +1,58 @@
+// Overview of the CoSAXS M2 prototype correction pipeline (hand-drawn summary of the generated graph).
+// The full, exact graph is pipeline_grouped.svg / pipeline_flat.svg / pipeline.mmd, written by run_prototype.py.
+digraph cosaxs_overview {
+  graph [rankdir=TB, fontname="Helvetica", fontsize=11, nodesep=0.35, ranksep=0.45, newrank=true];
+  node [shape=box, style="rounded,filled", fillcolor="#ffffff", color="#666666", fontname="Helvetica", fontsize=10];
+  edge [color="#666666", arrowsize=0.7];
+
+  subgraph cluster_prep {
+    label="Preparation (cosaxs_helpers.py): select and reshape, no corrections"; style="rounded,filled"; fillcolor="#f4f4f4"; color="#bbbbbb";
+    raw [label="Raw scans\n_eiger, _pilatus, _pcap"];
+    mon [label="Monitors per frame\ni0, i_t minus period dark\n→ (N,1,1)"];
+    tr  [label="Transmission per frame\nT_d = (i_t/i0) / (i_t/i0)_empty beam\nT_a = c · T_d (scattered photons, provisional)"];
+    geo [label=".poni → detector frame (beam centre)\ndistance per detector and position\nfrom the calibrant rings"];
+    msk [label="Mask\nbeamline .edf ∪ dark hot pixels"];
+    raw -> mon -> tr;
+  }
+
+  subgraph cluster_norm {
+    label="normalize_frames: every measurement, SAXS and WAXS lanes"; style="rounded,filled"; fillcolor="#eef4fc"; color="#257de0";
+    n1 [label="Raw-count mask\nPoisson σ"];
+    n2 [label="÷ count time"];
+    n3 [label="÷ T_a\n(monitor noise, reference, transfer,\nscattered-photon σ kept apart)"];
+    n4 [label="÷ i0 (dark-corrected)"];
+    n5 [label="Mean over the frame axis\n(one sample frame per run)"];
+    n1 -> n2 -> n3 -> n4 -> n5;
+  }
+
+  subgraph cluster_geo {
+    label="detector_geometry: SAXS Risse, WAXS Risse, SAXS coin-cell (SRM 3600)"; style="rounded,filled"; fillcolor="#f0f7f2"; color="#2a9d63";
+    g1 [label="Pixel coordinates\n→ Q, ψ, 2θ, solid angle"];
+    g2 [label="Index pixels by Q\n(SAXS log, WAXS linear bins)"];
+    g1 -> g2;
+  }
+
+  subgraph cluster_corr {
+    label="correct_detector: cell (SAXS, WAXS) and the standard(s)"; style="rounded,filled"; fillcolor="#fdf1ea"; color="#f47230";
+    c1 [label="Subtract background\ncell − dry empty cell\nGC L − empty beam P3\nSRM 3600 − empty beam P3"];
+    c2 [label="Masks: static (dilated) ∪ raw ∪ background raw"];
+    c3 [label="÷ solid angle\n÷ absolute Si efficiency\n÷ polarisation"];
+    c4 [label="Azimuthal average\nPoisson / SEM → combined"];
+    c1 -> c2 -> c3 -> c4;
+  }
+
+  subgraph cluster_cal {
+    label="calibrate: one standard in production (CALIBRANT); both in the comparison pipeline"; style="rounded,filled"; fillcolor="#f6f0fb"; color="#8a5cc2";
+    k1 [label="SRM 3600 ÷ 1.055 mm\nfit to certified curve\n0.2–2.0 nm⁻¹ → K (production, for now)"];
+    k2 [label="GC L ÷ 1.0 mm\nfit to APS curve\n0.12–2.0 nm⁻¹ → K_GC\n(comparison pipeline; or production)"];
+  }
+
+  out1 [label="Cell 6, SAXS + WAXS\n× K → (dΣ/dΩ)·d in 1/sr\nper frame, concatenated", fillcolor="#fff7d6"];
+  out2 [label="Comparison pipeline only:\nGC L on the SRM scale, K_GC / K", fillcolor="#fff7d6"];
+
+  tr -> n3; mon -> n4; raw -> n1;
+  geo -> g1; msk -> c2; g2 -> c2;
+  n5 -> c1;
+  c4 -> k1; c4 -> k2; c4 -> out1;
+  k1 -> out1; k1 -> out2; k2 -> out2;
+}

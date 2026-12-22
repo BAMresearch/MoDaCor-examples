@@ -1,0 +1,136 @@
+# MAX IV CoSAXS operando electrochemistry: M2 prototype
+
+A first working MoDaCor correction of the CoSAXS operando beamtime (proposal 20260898, 8–10 December 2026,
+18 keV), adapted from the [DLS I22 example](../../DLS/I22/README.md). It corrects a few frames of Cell 6 in SAXS and
+WAXS against the dry empty Risse cell, and puts them on an absolute scale from one glassy-carbon standard. It is
+milestone M2 of the project plan, as a prototype: it runs correctly, but its calibration is not yet accepted.
+
+**Draft.** This is work in progress, shared early. Settings marked provisional below are not final.
+
+## Data and references
+
+None of the inputs are in this repository. Set three environment variables:
+
+| Variable | What | Default |
+|---|---|---|
+| `COSAXS_DATA` | The beamtime folder as the beamline wrote it, with `raw/` (`day_one/`, `day_two/`, `scan-*.h5`) and `process/` (the `.poni` and `.edf` files) | `/Volumes/ExFAT/CoSAXS_beamtime/2026120808` |
+| `COSAXS_GCL_REFERENCE` | GC L reference curve: the APS USAXS average the I22 example uses (tab-separated, 42 header lines, Q in 1/Å, I and σ in 1/(cm sr)) | `../../DLS/I22/data/Glassy Carbon L average.dat` |
+| `COSAXS_SRM3600_REFERENCE` | NIST SRM 3600 certified curve, Table 1 of the certificate (tab-separated, no header, Q in 1/Å, I in 1/(m sr), i.e. the certified values × 100, and a σ column; here a flat 5 %) | `data/SRM3600_table1.dat` |
+
+## Running
+
+From the MoDaCor development environment (Python 3.12 or later, with `hdf5plugin` and `xraylib`):
+
+```bash
+python make_pipeline.py          # writes both pipeline YAMLs (production and comparison)
+python run_prototype.py --frames 5   # production pipeline; add --full-output for frame 0's detector maps (about 2 GB)
+python run_prototype.py --frames 3 --comparison   # both standards: work/output_comparison/
+python identity_check.py         # sample = empty cell must give exactly zero
+python plot_prototype.py         # calibration check (from the comparison run) and Cell 6 curves
+python ring_check.py             # real-ring residuals against the .poni geometry
+python agbeh_waxs_check.py       # silver behenate d-spacings on WAXS
+python q_scale_fits.py           # both glassy-carbon fits: .poni geometry, ring distances, nominal d (about 3 min)
+python srm_shape.py              # the SRM 3600 shape against its table and against GC L
+python diagnostics.py            # one-change variants around the baseline (about 7 min)
+python i22_gcl_check/run_gc.py baseline   # GC L in the I22 example (about 1 min, ~30 GB); see the folder
+python i22_gcl_check/compare_cosaxs.py    # GC L at CoSAXS and I22 against the same reference
+python -m pytest tests
+```
+
+`run_prototype.py` prepares the inputs once (in `work/`, about 150 MB), runs the whole pipeline for frame 0
+(production 101 steps, about 35 s; comparison 133 steps, about 55 s), then reruns only the 39 sample steps for each
+further frame (about 2 s each), so every frame keeps its identity while the references are corrected once. Peak
+memory is about 30 GB, set by frame 0's reference lanes, which hold whole frame stacks at full detector size with
+their uncertainties; the per-frame reruns do not add to it. Per frame, only the 1D result is written (about 1 MB).
+
+Every prepared file (geometry, mask, preprocessed measurement) is named by a fingerprint of its inputs and settings
+(`cosaxs_helpers.fingerprint`), so a diagnostic variant never overwrites the baseline's files, and `summary.json`
+lists the exact files a result came from.
+
+## Two pipelines
+
+- `pipelines/CoSAXS_SAXS_WAXS_risse_operando.yaml`, **production**: one intensity calibration,
+  `make_pipeline.CALIBRANT`, applied to SAXS and WAXS. Now `"srm"` (NIST SRM 3600: certified curve and thickness);
+  `"gcl"` switches to GC L.
+- `pipelines/CoSAXS_calibration_comparison.yaml`, **comparison**: both standards fitted; the first one's scale is
+  applied, the other is put on that scale as a check. The diagnostics and the shape studies use it.
+
+Which standard stays in production is still open: GC L fits its reference flat at CoSAXS and at I22, but its
+thickness is not yet confirmed; the SRM 3600 is certified, but this coupon's curve deviates by ±3 % in shape from
+its certified table (inside the certified 6.25 %).
+
+## What is where
+
+| File | Content |
+|---|---|
+| `cosaxs_helpers.py` | Manifest of the measurements; detector distances (`RING_DISTANCE_M`); `.poni` → MoDaCor detector frame; masks (beamline `.edf` ∪ hot pixels from the dark 140550); preprocessing: frames copied unchanged, count times, dark-corrected monitors as `(N,1,1)`, transmissions with their uncertainty sources kept apart |
+| `make_pipeline.py` | Writes both pipeline YAMLs. Step blocks substitute whole values only, so every lane's paths are spelled out by this script; edit it, not the YAML |
+| `run_prototype.py` | `run(variant, comparison=...)`: runs a pipeline, writes `work/output/` or `work/output_comparison/` (1D curves, calibration fits, a geometry check of MoDaCor's maps against independent formulas, the systematic budget) and the diagrams |
+| `identity_check.py`, `plot_prototype.py` | The empty-cell identity test; the calibration and Cell 6 plots |
+| `ring_check.py` | Real-ring residuals of AgBh, LaB6 (day one) and CeO2, AgBeh (day two) against the `.poni` geometry: `work/ring_check/` |
+| `agbeh_waxs_check.py` | The silver behenates' d001 measured on WAXS (q scale from LaB6 and CeO2): day one 5.949 nm, day two 5.846 nm: `work/agbeh_waxs_check/` |
+| `q_scale_fits.py` | Both glassy-carbon fits with the `.poni` geometry, the ring distances (`q_rings`, now the default) and nominal d-spacings; checks that `RING_DISTANCE_M` is up to date: `work/q_scale_fits/` |
+| `srm_shape.py` | The SRM 3600 against its certified table (log-log and ratios), against GC L, and with the certificate's flat background: `work/srm_shape/` |
+| `diagnostics.py` | One-change variants around the baseline (geometry, SRM background, c, coin-cell distance): `work/diagnostics/` |
+| `i22_gcl_check/` | Cross-check: reruns the I22 example's combined pipeline with the I22 helpers of the checked-out commit (nothing written in `DLS/I22`), and compares GC L with CoSAXS against the same reference file: `work/i22_gcl_check/`. The numbers in the project report were made with the I22 helpers before the R18 merge |
+| `diagrams/overview.svg` | Hand-drawn overview of the correction pipeline |
+| `diagrams/pipeline_*.svg`, `pipeline.mmd`, `pipeline.drawio` | The exact expanded graph of the production pipeline, rendered by MoDaCor; `diagrams/comparison/` the same for the comparison pipeline |
+
+## Measurements
+
+| Role | Scans | Period | Position |
+|---|---|---|---|
+| Sample: Cell 6, run "4-sod-800" | 138261, frames 0–4 (0.1 s) | P3 | Risse |
+| Background: dry empty Risse cell | 140549, frames 0–19 | P3 | Risse |
+| Empty beam: transmission reference, background of both standards | 138048 (100 frames for the ratio, 20 for the detector) | P3 | Risse |
+| GC L (1.0 mm assumed) | 138040, 11 × 1 s | P3 | Risse |
+| SRM 3600 (1.055 mm) | 133767–133769, 15 × 0.1 s | P2a | coin cell |
+| Empty beam P1: P2a transmission reference | 133743–133749 (monitors) | P1 | coin cell |
+
+## Results (22 December 2026)
+
+- **Identity test passes:** with the empty cell as the sample, SAXS and WAXS are exactly zero.
+- **Units:** the cell result is (dΣ/dΩ)·d in 1/sr, the scattering probability per solid angle, because the
+  content thickness comes only in milestone M3.
+- **Geometry.** The day-one silver behenate (behind the beamline's SAXS `.poni`) shows d001 = 5.949 nm on the
+  LaB6-calibrated WAXS, 1.9 % above 5.838 nm; the day-two batch 5.846 nm. Each detector at each position therefore
+  takes its distance from its own calibrant: SAXS 3.4932 / 3.5056 m, WAXS 0.4391 / 0.4557 m (coin cell / Risse).
+  The two offsets (12.4 and 16.6 mm) agree to 0.12 % of the SAXS distance.
+- **Scales** (frame 0): SRM 3600 1.867 × 10⁻¹² (fit 0.2–2.0 nm⁻¹), GC L 1.970 × 10⁻¹² (0.12–2.0 nm⁻¹);
+  **GC L / SRM 3600 = 1.055**, outside the 2.58 % SRM budget. With the first prototype's `.poni` geometry and P1
+  background it was 1.064.
+- **Shapes.** GC L fits its reference flat (0.62 % rms), as at I22. The SRM 3600 rises smoothly from 0.96 to 1.01
+  of its certified curve over 0.08–2 nm⁻¹; the certificate's flat-background step does not remove that, and the
+  measured SRM 3600 / GC L ratio is flat where the reference ratio is not, so the difference lies between this
+  coupon and its table, not in the instrument.
+- **Diagnostics** (GC L / SRM 3600): without c 1.059; SRM 3600 on the P1 background 1.055 (but it falls to 0.71 of
+  its curve below 0.15 nm⁻¹), without background 1.057; coin-cell distance ±1 % 1.066 / 1.044.
+- SAXS and WAXS of Cell 6 join without an adjustable factor near 4 nm⁻¹; the electrolyte's liquid peak is near
+  15 nm⁻¹.
+
+## Provisional choices
+
+All are written into every output file (`provenance` attributes) and listed in `cosaxs_helpers.PROVISIONAL`:
+
+- PandA monitors are mean analogue levels, declared as count/s so the units close as at I22; the absolute scale
+  absorbs the gain.
+- Monitor darks subtracted per period; P2a uses the P1 empty-beam ratio with a 0.5 % transfer uncertainty.
+- Absorption transmission T_a = c T_d, with c = T_d^−(1 − μ_photo/μ_total) from xraylib, assuming the 2 mm
+  beamstop diode catches no scattered photons; 30 % of c − 1 as uncertainty. Cells: c of the content only; empty
+  cell and empty beam c = 1.
+- Geometry: beam centres and pixel pitch from the day-one `.poni` files, untilted; distances from the calibrant
+  rings (above). `.poni` support in MoDaCor itself: BAMresearch/MoDaCor#169.
+- Detector basis: fast axis horizontal. Eiger 450 µm Si; Pilatus 450 µm Si **unconfirmed**; absolute efficiency.
+  Polarisation fraction 0.99 **unconfirmed**.
+- GC L thickness 1.0 mm **unconfirmed**.
+- Stage 0 uncertainties only. The shared monitor sources (the Cell 5 event, the P2 transfer) are kept as separate
+  keys, not propagated as shared sources. The full source table, per segment, is written to `summary.json`
+  (`systematic_budget`); its rows are not combined into one number.
+- The scattered-photon factor c is computed per frame, from that frame's transmission, so a frame's result does not
+  depend on which other frames are processed with it.
+
+## Not yet done
+
+The choice of the production standard; a ring-calibration module with one detector frame and the offset Δz
+(M4–M6); content thickness (M3); frame → electrochemistry matching and chunked production (M1, M7); the
+self-absorption bound for WAXS; augmenting T_d from the detectors' scattered photons.

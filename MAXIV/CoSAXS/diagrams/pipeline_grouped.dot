@@ -1,0 +1,293 @@
+digraph "CoSAXS combined SAXS/WAXS, Risse cells (M2 prototype, SRM 3600 calibration)" {
+  rankdir=TB;
+  newrank=true;
+  "CAT_IQ" [label="CAT_IQ: ConcatenateDatabundles\nCombine SAXS and WAXS"];
+  subgraph "cluster_block_0" {
+    label="normalize_frames (for_each)";
+    subgraph "cluster_block_0_item_0" {
+      label="saxs_sample";
+      "normalize_frames.saxs_sample.load" [label="normalize_frames.saxs_sample.load: AppendProcessingData\nLoad detector frames"];
+      "normalize_frames.saxs_sample.raw_mask" [label="normalize_frames.saxs_sample.raw_mask: ThresholdMask\nRaw-count validity mask"];
+      "normalize_frames.saxs_sample.poisson" [label="normalize_frames.saxs_sample.poisson: PoissonUncertainties\nPoisson uncertainties"];
+      "normalize_frames.saxs_sample.normalize_time" [label="normalize_frames.saxs_sample.normalize_time: Divide\nCount-time normalization"];
+      "normalize_frames.saxs_sample.normalize_transmission" [label="normalize_frames.saxs_sample.normalize_transmission: Divide\nAbsorption-transmission normalization"];
+      "normalize_frames.saxs_sample.normalize_flux" [label="normalize_frames.saxs_sample.normalize_flux: Divide\nIncident i0 normalization (dark-corrected)"];
+      "normalize_frames.saxs_sample.average_frames" [label="normalize_frames.saxs_sample.average_frames: ReduceDimensionality\nAverage over the frame axis"];
+      "normalize_frames.saxs_sample.reduce_raw_mask" [label="normalize_frames.saxs_sample.reduce_raw_mask: ReduceMask\nCollapse raw-count mask"];
+    }
+    subgraph "cluster_block_0_item_1" {
+      label="waxs_sample";
+      "normalize_frames.waxs_sample.load" [label="normalize_frames.waxs_sample.load: AppendProcessingData\nLoad detector frames"];
+      "normalize_frames.waxs_sample.raw_mask" [label="normalize_frames.waxs_sample.raw_mask: ThresholdMask\nRaw-count validity mask"];
+      "normalize_frames.waxs_sample.poisson" [label="normalize_frames.waxs_sample.poisson: PoissonUncertainties\nPoisson uncertainties"];
+      "normalize_frames.waxs_sample.normalize_time" [label="normalize_frames.waxs_sample.normalize_time: Divide\nCount-time normalization"];
+      "normalize_frames.waxs_sample.normalize_transmission" [label="normalize_frames.waxs_sample.normalize_transmission: Divide\nAbsorption-transmission normalization"];
+      "normalize_frames.waxs_sample.normalize_flux" [label="normalize_frames.waxs_sample.normalize_flux: Divide\nIncident i0 normalization (dark-corrected)"];
+      "normalize_frames.waxs_sample.average_frames" [label="normalize_frames.waxs_sample.average_frames: ReduceDimensionality\nAverage over the frame axis"];
+      "normalize_frames.waxs_sample.reduce_raw_mask" [label="normalize_frames.waxs_sample.reduce_raw_mask: ReduceMask\nCollapse raw-count mask"];
+    }
+    subgraph "cluster_block_0_item_2" {
+      label="saxs_background";
+      "normalize_frames.saxs_background.load" [label="normalize_frames.saxs_background.load: AppendProcessingData\nLoad detector frames"];
+      "normalize_frames.saxs_background.raw_mask" [label="normalize_frames.saxs_background.raw_mask: ThresholdMask\nRaw-count validity mask"];
+      "normalize_frames.saxs_background.poisson" [label="normalize_frames.saxs_background.poisson: PoissonUncertainties\nPoisson uncertainties"];
+      "normalize_frames.saxs_background.normalize_time" [label="normalize_frames.saxs_background.normalize_time: Divide\nCount-time normalization"];
+      "normalize_frames.saxs_background.normalize_transmission" [label="normalize_frames.saxs_background.normalize_transmission: Divide\nAbsorption-transmission normalization"];
+      "normalize_frames.saxs_background.normalize_flux" [label="normalize_frames.saxs_background.normalize_flux: Divide\nIncident i0 normalization (dark-corrected)"];
+      "normalize_frames.saxs_background.average_frames" [label="normalize_frames.saxs_background.average_frames: ReduceDimensionality\nAverage over the frame axis"];
+      "normalize_frames.saxs_background.reduce_raw_mask" [label="normalize_frames.saxs_background.reduce_raw_mask: ReduceMask\nCollapse raw-count mask"];
+    }
+    subgraph "cluster_block_0_item_3" {
+      label="waxs_background";
+      "normalize_frames.waxs_background.load" [label="normalize_frames.waxs_background.load: AppendProcessingData\nLoad detector frames"];
+      "normalize_frames.waxs_background.raw_mask" [label="normalize_frames.waxs_background.raw_mask: ThresholdMask\nRaw-count validity mask"];
+      "normalize_frames.waxs_background.poisson" [label="normalize_frames.waxs_background.poisson: PoissonUncertainties\nPoisson uncertainties"];
+      "normalize_frames.waxs_background.normalize_time" [label="normalize_frames.waxs_background.normalize_time: Divide\nCount-time normalization"];
+      "normalize_frames.waxs_background.normalize_transmission" [label="normalize_frames.waxs_background.normalize_transmission: Divide\nAbsorption-transmission normalization"];
+      "normalize_frames.waxs_background.normalize_flux" [label="normalize_frames.waxs_background.normalize_flux: Divide\nIncident i0 normalization (dark-corrected)"];
+      "normalize_frames.waxs_background.average_frames" [label="normalize_frames.waxs_background.average_frames: ReduceDimensionality\nAverage over the frame axis"];
+      "normalize_frames.waxs_background.reduce_raw_mask" [label="normalize_frames.waxs_background.reduce_raw_mask: ReduceMask\nCollapse raw-count mask"];
+    }
+    subgraph "cluster_block_0_item_4" {
+      label="saxs_srm";
+      "normalize_frames.saxs_srm.load" [label="normalize_frames.saxs_srm.load: AppendProcessingData\nLoad detector frames"];
+      "normalize_frames.saxs_srm.raw_mask" [label="normalize_frames.saxs_srm.raw_mask: ThresholdMask\nRaw-count validity mask"];
+      "normalize_frames.saxs_srm.poisson" [label="normalize_frames.saxs_srm.poisson: PoissonUncertainties\nPoisson uncertainties"];
+      "normalize_frames.saxs_srm.normalize_time" [label="normalize_frames.saxs_srm.normalize_time: Divide\nCount-time normalization"];
+      "normalize_frames.saxs_srm.normalize_transmission" [label="normalize_frames.saxs_srm.normalize_transmission: Divide\nAbsorption-transmission normalization"];
+      "normalize_frames.saxs_srm.normalize_flux" [label="normalize_frames.saxs_srm.normalize_flux: Divide\nIncident i0 normalization (dark-corrected)"];
+      "normalize_frames.saxs_srm.average_frames" [label="normalize_frames.saxs_srm.average_frames: ReduceDimensionality\nAverage over the frame axis"];
+      "normalize_frames.saxs_srm.reduce_raw_mask" [label="normalize_frames.saxs_srm.reduce_raw_mask: ReduceMask\nCollapse raw-count mask"];
+    }
+    subgraph "cluster_block_0_item_5" {
+      label="saxs_srm_background";
+      "normalize_frames.saxs_srm_background.load" [label="normalize_frames.saxs_srm_background.load: AppendProcessingData\nLoad detector frames"];
+      "normalize_frames.saxs_srm_background.raw_mask" [label="normalize_frames.saxs_srm_background.raw_mask: ThresholdMask\nRaw-count validity mask"];
+      "normalize_frames.saxs_srm_background.poisson" [label="normalize_frames.saxs_srm_background.poisson: PoissonUncertainties\nPoisson uncertainties"];
+      "normalize_frames.saxs_srm_background.normalize_time" [label="normalize_frames.saxs_srm_background.normalize_time: Divide\nCount-time normalization"];
+      "normalize_frames.saxs_srm_background.normalize_transmission" [label="normalize_frames.saxs_srm_background.normalize_transmission: Divide\nAbsorption-transmission normalization"];
+      "normalize_frames.saxs_srm_background.normalize_flux" [label="normalize_frames.saxs_srm_background.normalize_flux: Divide\nIncident i0 normalization (dark-corrected)"];
+      "normalize_frames.saxs_srm_background.average_frames" [label="normalize_frames.saxs_srm_background.average_frames: ReduceDimensionality\nAverage over the frame axis"];
+      "normalize_frames.saxs_srm_background.reduce_raw_mask" [label="normalize_frames.saxs_srm_background.reduce_raw_mask: ReduceMask\nCollapse raw-count mask"];
+    }
+    { rank=same; "normalize_frames.saxs_sample.load"; "normalize_frames.waxs_sample.load"; "normalize_frames.saxs_background.load"; "normalize_frames.waxs_background.load"; "normalize_frames.saxs_srm.load"; "normalize_frames.saxs_srm_background.load"; }
+    { rank=same; "normalize_frames.saxs_sample.raw_mask"; "normalize_frames.waxs_sample.raw_mask"; "normalize_frames.saxs_background.raw_mask"; "normalize_frames.waxs_background.raw_mask"; "normalize_frames.saxs_srm.raw_mask"; "normalize_frames.saxs_srm_background.raw_mask"; }
+    { rank=same; "normalize_frames.saxs_sample.poisson"; "normalize_frames.waxs_sample.poisson"; "normalize_frames.saxs_background.poisson"; "normalize_frames.waxs_background.poisson"; "normalize_frames.saxs_srm.poisson"; "normalize_frames.saxs_srm_background.poisson"; }
+    { rank=same; "normalize_frames.saxs_sample.normalize_time"; "normalize_frames.waxs_sample.normalize_time"; "normalize_frames.saxs_background.normalize_time"; "normalize_frames.waxs_background.normalize_time"; "normalize_frames.saxs_srm.normalize_time"; "normalize_frames.saxs_srm_background.normalize_time"; }
+    { rank=same; "normalize_frames.saxs_sample.normalize_transmission"; "normalize_frames.waxs_sample.normalize_transmission"; "normalize_frames.saxs_background.normalize_transmission"; "normalize_frames.waxs_background.normalize_transmission"; "normalize_frames.saxs_srm.normalize_transmission"; "normalize_frames.saxs_srm_background.normalize_transmission"; }
+    { rank=same; "normalize_frames.saxs_sample.normalize_flux"; "normalize_frames.waxs_sample.normalize_flux"; "normalize_frames.saxs_background.normalize_flux"; "normalize_frames.waxs_background.normalize_flux"; "normalize_frames.saxs_srm.normalize_flux"; "normalize_frames.saxs_srm_background.normalize_flux"; }
+    { rank=same; "normalize_frames.saxs_sample.average_frames"; "normalize_frames.waxs_sample.average_frames"; "normalize_frames.saxs_background.average_frames"; "normalize_frames.waxs_background.average_frames"; "normalize_frames.saxs_srm.average_frames"; "normalize_frames.saxs_srm_background.average_frames"; }
+    { rank=same; "normalize_frames.saxs_sample.reduce_raw_mask"; "normalize_frames.waxs_sample.reduce_raw_mask"; "normalize_frames.saxs_background.reduce_raw_mask"; "normalize_frames.waxs_background.reduce_raw_mask"; "normalize_frames.saxs_srm.reduce_raw_mask"; "normalize_frames.saxs_srm_background.reduce_raw_mask"; }
+  }
+  subgraph "cluster_block_1" {
+    label="detector_geometry (for_each)";
+    subgraph "cluster_block_1_item_0" {
+      label="saxs_risse";
+      "detector_geometry.saxs_risse.load_shape" [label="detector_geometry.saxs_risse.load_shape: AppendProcessingData\nLoad detector shape (from the mask)"];
+      "detector_geometry.saxs_risse.load_mask" [label="detector_geometry.saxs_risse.load_mask: AppendProcessingData\nLoad static mask (beamline .edf + dark hot pixels)"];
+      "detector_geometry.saxs_risse.pixel_coordinates" [label="detector_geometry.saxs_risse.pixel_coordinates: PixelCoordinates3D\nPixel coordinates (frame values from preprocessing)"];
+      "detector_geometry.saxs_risse.scattering_geometry" [label="detector_geometry.saxs_risse.scattering_geometry: XSGeometryFromPixelCoordinates\nScattering geometry"];
+      "detector_geometry.saxs_risse.index_pixels" [label="detector_geometry.saxs_risse.index_pixels: IndexByCoordinate\nIndex detector pixels by Q"];
+    }
+    subgraph "cluster_block_1_item_1" {
+      label="waxs_risse";
+      "detector_geometry.waxs_risse.load_shape" [label="detector_geometry.waxs_risse.load_shape: AppendProcessingData\nLoad detector shape (from the mask)"];
+      "detector_geometry.waxs_risse.load_mask" [label="detector_geometry.waxs_risse.load_mask: AppendProcessingData\nLoad static mask (beamline .edf + dark hot pixels)"];
+      "detector_geometry.waxs_risse.pixel_coordinates" [label="detector_geometry.waxs_risse.pixel_coordinates: PixelCoordinates3D\nPixel coordinates (frame values from preprocessing)"];
+      "detector_geometry.waxs_risse.scattering_geometry" [label="detector_geometry.waxs_risse.scattering_geometry: XSGeometryFromPixelCoordinates\nScattering geometry"];
+      "detector_geometry.waxs_risse.index_pixels" [label="detector_geometry.waxs_risse.index_pixels: IndexByCoordinate\nIndex detector pixels by Q"];
+    }
+    subgraph "cluster_block_1_item_2" {
+      label="saxs_coin";
+      "detector_geometry.saxs_coin.load_shape" [label="detector_geometry.saxs_coin.load_shape: AppendProcessingData\nLoad detector shape (from the mask)"];
+      "detector_geometry.saxs_coin.load_mask" [label="detector_geometry.saxs_coin.load_mask: AppendProcessingData\nLoad static mask (beamline .edf + dark hot pixels)"];
+      "detector_geometry.saxs_coin.pixel_coordinates" [label="detector_geometry.saxs_coin.pixel_coordinates: PixelCoordinates3D\nPixel coordinates (frame values from preprocessing)"];
+      "detector_geometry.saxs_coin.scattering_geometry" [label="detector_geometry.saxs_coin.scattering_geometry: XSGeometryFromPixelCoordinates\nScattering geometry"];
+      "detector_geometry.saxs_coin.index_pixels" [label="detector_geometry.saxs_coin.index_pixels: IndexByCoordinate\nIndex detector pixels by Q"];
+    }
+    { rank=same; "detector_geometry.saxs_risse.load_shape"; "detector_geometry.waxs_risse.load_shape"; "detector_geometry.saxs_coin.load_shape"; }
+    { rank=same; "detector_geometry.saxs_risse.load_mask"; "detector_geometry.waxs_risse.load_mask"; "detector_geometry.saxs_coin.load_mask"; }
+    { rank=same; "detector_geometry.saxs_risse.pixel_coordinates"; "detector_geometry.waxs_risse.pixel_coordinates"; "detector_geometry.saxs_coin.pixel_coordinates"; }
+    { rank=same; "detector_geometry.saxs_risse.scattering_geometry"; "detector_geometry.waxs_risse.scattering_geometry"; "detector_geometry.saxs_coin.scattering_geometry"; }
+    { rank=same; "detector_geometry.saxs_risse.index_pixels"; "detector_geometry.waxs_risse.index_pixels"; "detector_geometry.saxs_coin.index_pixels"; }
+  }
+  subgraph "cluster_block_2" {
+    label="correct_detector (for_each)";
+    subgraph "cluster_block_2_item_0" {
+      label="saxs";
+      "correct_detector.saxs.subtract_background" [label="correct_detector.saxs.subtract_background: SubtractDatabundles\nSubtract the normalized background"];
+      "correct_detector.saxs.attach_maps" [label="correct_detector.saxs.attach_maps: CopyDataBundleKeys\nAttach detector maps"];
+      "correct_detector.saxs.dilate_mask" [label="correct_detector.saxs.dilate_mask: DilateMask\nDilate the static mask"];
+      "correct_detector.saxs.attach_background_mask" [label="correct_detector.saxs.attach_background_mask: CopyDataBundleKeys\nAttach background raw mask"];
+      "correct_detector.saxs.combine_masks" [label="correct_detector.saxs.combine_masks: BitwiseOrMasks\nCombine masks"];
+      "correct_detector.saxs.solid_angle" [label="correct_detector.saxs.solid_angle: SolidAngleCorrection\nSolid-angle correction"];
+      "correct_detector.saxs.detector_efficiency" [label="correct_detector.saxs.detector_efficiency: DetectorEfficiencyCorrection\nAbsolute silicon-sensor efficiency"];
+      "correct_detector.saxs.polarization" [label="correct_detector.saxs.polarization: PolarizationCorrection\nPolarization correction (provisional fraction)"];
+      "correct_detector.saxs.azimuthal_average" [label="correct_detector.saxs.azimuthal_average: IndexedAverager\nAzimuthal integration"];
+      "correct_detector.saxs.combine_uncertainties" [label="correct_detector.saxs.combine_uncertainties: CombineUncertaintiesMax\nCombine Poisson and SEM"];
+    }
+    subgraph "cluster_block_2_item_1" {
+      label="waxs";
+      "correct_detector.waxs.subtract_background" [label="correct_detector.waxs.subtract_background: SubtractDatabundles\nSubtract the normalized background"];
+      "correct_detector.waxs.attach_maps" [label="correct_detector.waxs.attach_maps: CopyDataBundleKeys\nAttach detector maps"];
+      "correct_detector.waxs.dilate_mask" [label="correct_detector.waxs.dilate_mask: DilateMask\nDilate the static mask"];
+      "correct_detector.waxs.attach_background_mask" [label="correct_detector.waxs.attach_background_mask: CopyDataBundleKeys\nAttach background raw mask"];
+      "correct_detector.waxs.combine_masks" [label="correct_detector.waxs.combine_masks: BitwiseOrMasks\nCombine masks"];
+      "correct_detector.waxs.solid_angle" [label="correct_detector.waxs.solid_angle: SolidAngleCorrection\nSolid-angle correction"];
+      "correct_detector.waxs.detector_efficiency" [label="correct_detector.waxs.detector_efficiency: DetectorEfficiencyCorrection\nAbsolute silicon-sensor efficiency"];
+      "correct_detector.waxs.polarization" [label="correct_detector.waxs.polarization: PolarizationCorrection\nPolarization correction (provisional fraction)"];
+      "correct_detector.waxs.azimuthal_average" [label="correct_detector.waxs.azimuthal_average: IndexedAverager\nAzimuthal integration"];
+      "correct_detector.waxs.combine_uncertainties" [label="correct_detector.waxs.combine_uncertainties: CombineUncertaintiesMax\nCombine Poisson and SEM"];
+    }
+    subgraph "cluster_block_2_item_2" {
+      label="saxs_srm";
+      "correct_detector.saxs_srm.subtract_background" [label="correct_detector.saxs_srm.subtract_background: SubtractDatabundles\nSubtract the normalized background"];
+      "correct_detector.saxs_srm.attach_maps" [label="correct_detector.saxs_srm.attach_maps: CopyDataBundleKeys\nAttach detector maps"];
+      "correct_detector.saxs_srm.dilate_mask" [label="correct_detector.saxs_srm.dilate_mask: DilateMask\nDilate the static mask"];
+      "correct_detector.saxs_srm.attach_background_mask" [label="correct_detector.saxs_srm.attach_background_mask: CopyDataBundleKeys\nAttach background raw mask"];
+      "correct_detector.saxs_srm.combine_masks" [label="correct_detector.saxs_srm.combine_masks: BitwiseOrMasks\nCombine masks"];
+      "correct_detector.saxs_srm.solid_angle" [label="correct_detector.saxs_srm.solid_angle: SolidAngleCorrection\nSolid-angle correction"];
+      "correct_detector.saxs_srm.detector_efficiency" [label="correct_detector.saxs_srm.detector_efficiency: DetectorEfficiencyCorrection\nAbsolute silicon-sensor efficiency"];
+      "correct_detector.saxs_srm.polarization" [label="correct_detector.saxs_srm.polarization: PolarizationCorrection\nPolarization correction (provisional fraction)"];
+      "correct_detector.saxs_srm.azimuthal_average" [label="correct_detector.saxs_srm.azimuthal_average: IndexedAverager\nAzimuthal integration"];
+      "correct_detector.saxs_srm.combine_uncertainties" [label="correct_detector.saxs_srm.combine_uncertainties: CombineUncertaintiesMax\nCombine Poisson and SEM"];
+    }
+    { rank=same; "correct_detector.saxs.subtract_background"; "correct_detector.waxs.subtract_background"; "correct_detector.saxs_srm.subtract_background"; }
+    { rank=same; "correct_detector.saxs.attach_maps"; "correct_detector.waxs.attach_maps"; "correct_detector.saxs_srm.attach_maps"; }
+    { rank=same; "correct_detector.saxs.dilate_mask"; "correct_detector.waxs.dilate_mask"; "correct_detector.saxs_srm.dilate_mask"; }
+    { rank=same; "correct_detector.saxs.attach_background_mask"; "correct_detector.waxs.attach_background_mask"; "correct_detector.saxs_srm.attach_background_mask"; }
+    { rank=same; "correct_detector.saxs.combine_masks"; "correct_detector.waxs.combine_masks"; "correct_detector.saxs_srm.combine_masks"; }
+    { rank=same; "correct_detector.saxs.solid_angle"; "correct_detector.waxs.solid_angle"; "correct_detector.saxs_srm.solid_angle"; }
+    { rank=same; "correct_detector.saxs.detector_efficiency"; "correct_detector.waxs.detector_efficiency"; "correct_detector.saxs_srm.detector_efficiency"; }
+    { rank=same; "correct_detector.saxs.polarization"; "correct_detector.waxs.polarization"; "correct_detector.saxs_srm.polarization"; }
+    { rank=same; "correct_detector.saxs.azimuthal_average"; "correct_detector.waxs.azimuthal_average"; "correct_detector.saxs_srm.azimuthal_average"; }
+    { rank=same; "correct_detector.saxs.combine_uncertainties"; "correct_detector.waxs.combine_uncertainties"; "correct_detector.saxs_srm.combine_uncertainties"; }
+  }
+  subgraph "cluster_block_3" {
+    label="calibrate (for_each)";
+    subgraph "cluster_block_3_item_0" {
+      label="srm";
+      "calibrate.srm.reference_intensity" [label="calibrate.srm.reference_intensity: AppendProcessingData\nLoad the reference intensity"];
+      "calibrate.srm.reference_q" [label="calibrate.srm.reference_q: AppendProcessingData\nLoad the reference Q"];
+      "calibrate.srm.thickness" [label="calibrate.srm.thickness: Divide\nNormalize by the standard's thickness"];
+      "calibrate.srm.copy_for_fit" [label="calibrate.srm.copy_for_fit: CopyDataBundleKeys\nCopy the curve for the scale fit"];
+      "calibrate.srm.scale_factor" [label="calibrate.srm.scale_factor: FindScaleFactor1D\nFit the absolute scale"];
+    }
+  }
+  subgraph "cluster_block_4" {
+    label="scale_sample (for_each)";
+    subgraph "cluster_block_4_item_0" {
+      label="saxs";
+      "scale_sample.saxs.apply_scale" [label="scale_sample.saxs.apply_scale: MultiplyDatabundles\nApply the SRM 3600 scale"];
+    }
+    subgraph "cluster_block_4_item_1" {
+      label="waxs";
+      "scale_sample.waxs.apply_scale" [label="scale_sample.waxs.apply_scale: MultiplyDatabundles\nApply the SRM 3600 scale"];
+    }
+    { rank=same; "scale_sample.saxs.apply_scale"; "scale_sample.waxs.apply_scale"; }
+  }
+  "scale_sample.waxs.apply_scale" -> "CAT_IQ";
+  "scale_sample.saxs.apply_scale" -> "CAT_IQ";
+  "normalize_frames.saxs_sample.load" -> "normalize_frames.saxs_sample.raw_mask";
+  "normalize_frames.saxs_sample.raw_mask" -> "normalize_frames.saxs_sample.poisson";
+  "normalize_frames.saxs_sample.poisson" -> "normalize_frames.saxs_sample.normalize_time";
+  "normalize_frames.saxs_sample.normalize_time" -> "normalize_frames.saxs_sample.normalize_transmission";
+  "normalize_frames.saxs_sample.normalize_transmission" -> "normalize_frames.saxs_sample.normalize_flux";
+  "normalize_frames.saxs_sample.normalize_flux" -> "normalize_frames.saxs_sample.average_frames";
+  "normalize_frames.saxs_sample.average_frames" -> "normalize_frames.saxs_sample.reduce_raw_mask";
+  "normalize_frames.waxs_sample.load" -> "normalize_frames.waxs_sample.raw_mask";
+  "normalize_frames.waxs_sample.raw_mask" -> "normalize_frames.waxs_sample.poisson";
+  "normalize_frames.waxs_sample.poisson" -> "normalize_frames.waxs_sample.normalize_time";
+  "normalize_frames.waxs_sample.normalize_time" -> "normalize_frames.waxs_sample.normalize_transmission";
+  "normalize_frames.waxs_sample.normalize_transmission" -> "normalize_frames.waxs_sample.normalize_flux";
+  "normalize_frames.waxs_sample.normalize_flux" -> "normalize_frames.waxs_sample.average_frames";
+  "normalize_frames.waxs_sample.average_frames" -> "normalize_frames.waxs_sample.reduce_raw_mask";
+  "normalize_frames.saxs_background.load" -> "normalize_frames.saxs_background.raw_mask";
+  "normalize_frames.saxs_background.raw_mask" -> "normalize_frames.saxs_background.poisson";
+  "normalize_frames.saxs_background.poisson" -> "normalize_frames.saxs_background.normalize_time";
+  "normalize_frames.saxs_background.normalize_time" -> "normalize_frames.saxs_background.normalize_transmission";
+  "normalize_frames.saxs_background.normalize_transmission" -> "normalize_frames.saxs_background.normalize_flux";
+  "normalize_frames.saxs_background.normalize_flux" -> "normalize_frames.saxs_background.average_frames";
+  "normalize_frames.saxs_background.average_frames" -> "normalize_frames.saxs_background.reduce_raw_mask";
+  "normalize_frames.waxs_background.load" -> "normalize_frames.waxs_background.raw_mask";
+  "normalize_frames.waxs_background.raw_mask" -> "normalize_frames.waxs_background.poisson";
+  "normalize_frames.waxs_background.poisson" -> "normalize_frames.waxs_background.normalize_time";
+  "normalize_frames.waxs_background.normalize_time" -> "normalize_frames.waxs_background.normalize_transmission";
+  "normalize_frames.waxs_background.normalize_transmission" -> "normalize_frames.waxs_background.normalize_flux";
+  "normalize_frames.waxs_background.normalize_flux" -> "normalize_frames.waxs_background.average_frames";
+  "normalize_frames.waxs_background.average_frames" -> "normalize_frames.waxs_background.reduce_raw_mask";
+  "normalize_frames.saxs_srm.load" -> "normalize_frames.saxs_srm.raw_mask";
+  "normalize_frames.saxs_srm.raw_mask" -> "normalize_frames.saxs_srm.poisson";
+  "normalize_frames.saxs_srm.poisson" -> "normalize_frames.saxs_srm.normalize_time";
+  "normalize_frames.saxs_srm.normalize_time" -> "normalize_frames.saxs_srm.normalize_transmission";
+  "normalize_frames.saxs_srm.normalize_transmission" -> "normalize_frames.saxs_srm.normalize_flux";
+  "normalize_frames.saxs_srm.normalize_flux" -> "normalize_frames.saxs_srm.average_frames";
+  "normalize_frames.saxs_srm.average_frames" -> "normalize_frames.saxs_srm.reduce_raw_mask";
+  "normalize_frames.saxs_srm_background.load" -> "normalize_frames.saxs_srm_background.raw_mask";
+  "normalize_frames.saxs_srm_background.raw_mask" -> "normalize_frames.saxs_srm_background.poisson";
+  "normalize_frames.saxs_srm_background.poisson" -> "normalize_frames.saxs_srm_background.normalize_time";
+  "normalize_frames.saxs_srm_background.normalize_time" -> "normalize_frames.saxs_srm_background.normalize_transmission";
+  "normalize_frames.saxs_srm_background.normalize_transmission" -> "normalize_frames.saxs_srm_background.normalize_flux";
+  "normalize_frames.saxs_srm_background.normalize_flux" -> "normalize_frames.saxs_srm_background.average_frames";
+  "normalize_frames.saxs_srm_background.average_frames" -> "normalize_frames.saxs_srm_background.reduce_raw_mask";
+  "detector_geometry.saxs_risse.load_shape" -> "detector_geometry.saxs_risse.pixel_coordinates";
+  "detector_geometry.saxs_risse.pixel_coordinates" -> "detector_geometry.saxs_risse.scattering_geometry";
+  "detector_geometry.saxs_risse.scattering_geometry" -> "detector_geometry.saxs_risse.index_pixels";
+  "detector_geometry.waxs_risse.load_shape" -> "detector_geometry.waxs_risse.pixel_coordinates";
+  "detector_geometry.waxs_risse.pixel_coordinates" -> "detector_geometry.waxs_risse.scattering_geometry";
+  "detector_geometry.waxs_risse.scattering_geometry" -> "detector_geometry.waxs_risse.index_pixels";
+  "detector_geometry.saxs_coin.load_shape" -> "detector_geometry.saxs_coin.pixel_coordinates";
+  "detector_geometry.saxs_coin.pixel_coordinates" -> "detector_geometry.saxs_coin.scattering_geometry";
+  "detector_geometry.saxs_coin.scattering_geometry" -> "detector_geometry.saxs_coin.index_pixels";
+  "normalize_frames.saxs_sample.reduce_raw_mask" -> "correct_detector.saxs.subtract_background";
+  "normalize_frames.saxs_background.reduce_raw_mask" -> "correct_detector.saxs.subtract_background";
+  "detector_geometry.saxs_risse.load_mask" -> "correct_detector.saxs.attach_maps";
+  "correct_detector.saxs.subtract_background" -> "correct_detector.saxs.attach_maps";
+  "detector_geometry.saxs_risse.index_pixels" -> "correct_detector.saxs.attach_maps";
+  "correct_detector.saxs.attach_maps" -> "correct_detector.saxs.dilate_mask";
+  "correct_detector.saxs.subtract_background" -> "correct_detector.saxs.attach_background_mask";
+  "correct_detector.saxs.dilate_mask" -> "correct_detector.saxs.combine_masks";
+  "correct_detector.saxs.attach_background_mask" -> "correct_detector.saxs.combine_masks";
+  "correct_detector.saxs.combine_masks" -> "correct_detector.saxs.solid_angle";
+  "correct_detector.saxs.solid_angle" -> "correct_detector.saxs.detector_efficiency";
+  "correct_detector.saxs.detector_efficiency" -> "correct_detector.saxs.polarization";
+  "correct_detector.saxs.polarization" -> "correct_detector.saxs.azimuthal_average";
+  "correct_detector.saxs.azimuthal_average" -> "correct_detector.saxs.combine_uncertainties";
+  "normalize_frames.waxs_sample.reduce_raw_mask" -> "correct_detector.waxs.subtract_background";
+  "normalize_frames.waxs_background.reduce_raw_mask" -> "correct_detector.waxs.subtract_background";
+  "detector_geometry.waxs_risse.load_mask" -> "correct_detector.waxs.attach_maps";
+  "correct_detector.waxs.subtract_background" -> "correct_detector.waxs.attach_maps";
+  "detector_geometry.waxs_risse.index_pixels" -> "correct_detector.waxs.attach_maps";
+  "correct_detector.waxs.attach_maps" -> "correct_detector.waxs.dilate_mask";
+  "correct_detector.waxs.subtract_background" -> "correct_detector.waxs.attach_background_mask";
+  "correct_detector.waxs.dilate_mask" -> "correct_detector.waxs.combine_masks";
+  "correct_detector.waxs.attach_background_mask" -> "correct_detector.waxs.combine_masks";
+  "correct_detector.waxs.combine_masks" -> "correct_detector.waxs.solid_angle";
+  "correct_detector.waxs.solid_angle" -> "correct_detector.waxs.detector_efficiency";
+  "correct_detector.waxs.detector_efficiency" -> "correct_detector.waxs.polarization";
+  "correct_detector.waxs.polarization" -> "correct_detector.waxs.azimuthal_average";
+  "correct_detector.waxs.azimuthal_average" -> "correct_detector.waxs.combine_uncertainties";
+  "normalize_frames.saxs_srm.reduce_raw_mask" -> "correct_detector.saxs_srm.subtract_background";
+  "normalize_frames.saxs_srm_background.reduce_raw_mask" -> "correct_detector.saxs_srm.subtract_background";
+  "detector_geometry.saxs_coin.index_pixels" -> "correct_detector.saxs_srm.attach_maps";
+  "correct_detector.saxs_srm.subtract_background" -> "correct_detector.saxs_srm.attach_maps";
+  "detector_geometry.saxs_coin.load_mask" -> "correct_detector.saxs_srm.attach_maps";
+  "correct_detector.saxs_srm.attach_maps" -> "correct_detector.saxs_srm.dilate_mask";
+  "correct_detector.saxs_srm.subtract_background" -> "correct_detector.saxs_srm.attach_background_mask";
+  "correct_detector.saxs_srm.dilate_mask" -> "correct_detector.saxs_srm.combine_masks";
+  "correct_detector.saxs_srm.attach_background_mask" -> "correct_detector.saxs_srm.combine_masks";
+  "correct_detector.saxs_srm.combine_masks" -> "correct_detector.saxs_srm.solid_angle";
+  "correct_detector.saxs_srm.solid_angle" -> "correct_detector.saxs_srm.detector_efficiency";
+  "correct_detector.saxs_srm.detector_efficiency" -> "correct_detector.saxs_srm.polarization";
+  "correct_detector.saxs_srm.polarization" -> "correct_detector.saxs_srm.azimuthal_average";
+  "correct_detector.saxs_srm.azimuthal_average" -> "correct_detector.saxs_srm.combine_uncertainties";
+  "calibrate.srm.reference_intensity" -> "calibrate.srm.reference_q";
+  "correct_detector.saxs_srm.combine_uncertainties" -> "calibrate.srm.thickness";
+  "calibrate.srm.thickness" -> "calibrate.srm.copy_for_fit";
+  "calibrate.srm.reference_q" -> "calibrate.srm.scale_factor";
+  "calibrate.srm.copy_for_fit" -> "calibrate.srm.scale_factor";
+  "correct_detector.saxs.combine_uncertainties" -> "scale_sample.saxs.apply_scale";
+  "calibrate.srm.scale_factor" -> "scale_sample.saxs.apply_scale";
+  "correct_detector.waxs.combine_uncertainties" -> "scale_sample.waxs.apply_scale";
+  "calibrate.srm.scale_factor" -> "scale_sample.waxs.apply_scale";
+}
