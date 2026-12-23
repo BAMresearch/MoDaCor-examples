@@ -21,7 +21,7 @@ wide 2θ range: it works for LaB6 (9.5-19°), barely for CeO2 (two rings), and n
 Temporary: these ring scripts go once MoDaCor fits rings itself.
 
 Lattice values as in ring_check.py (silver behenate d001 = 5.8380 nm, Huang et al. 1993,
-https://doi.org/10.1107/S0021889893004868; LaB6 a = 0.4156826 nm, NIST SRM 660c; CeO2 a = 0.5411651 nm, NIST
+https://doi.org/10.1107/S0021889892009762; LaB6 a = 0.4156826 nm, NIST SRM 660c; CeO2 a = 0.5411651 nm, NIST
 SRM 674b). None of the specimens measured is a certified SRM, so these values are nominal. For the silver
 behenates the expected q comes from each specimen's own d001 measured on WAXS (agbeh_waxs_check.py), as for the
 distances; the residual against the nominal d001 is given alongside.

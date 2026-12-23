@@ -7,7 +7,7 @@ detector distance it implies if the beam centre and the absence of tilt are righ
 L' = L tan(2θ_measured) / tan(2θ_expected). This is a check, not a calibration: tilts, the beam centre and the
 lattice values of the uncertified day-two specimens all enter the residual.
 
-Lattice values: silver behenate d001 = 5.8380 nm (Huang et al. 1993, https://doi.org/10.1107/S0021889893004868);
+Lattice values: silver behenate d001 = 5.8380 nm (Huang et al. 1993, https://doi.org/10.1107/S0021889892009762);
 LaB6 a = 0.4156826 nm (NIST SRM 660c certificate); CeO2 a = 0.5411651 nm (NIST SRM 674b certificate). The day-two
 CeO2 and AgBeh are not certified specimens; their values are nominal.
 """

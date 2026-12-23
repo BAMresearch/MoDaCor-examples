@@ -127,8 +127,9 @@ its certified table (inside the certified 6.25 %).
   background it was 1.064.
 - **Shapes.** GC L fits its reference flat (0.62 % rms), as at I22. The SRM 3600 rises smoothly from 0.96 to 1.01
   of its certified curve over 0.08–2 nm⁻¹; the certificate's flat-background step does not remove that, and the
-  measured SRM 3600 / GC L ratio is flat where the reference ratio is not, so the difference lies between this
-  coupon and its table, not in the instrument.
+  measured SRM 3600 / GC L ratio is flat where the reference ratio is not, so the difference most likely lies
+  between this coupon and its table (the ratio argues against a shared instrument response, though the two
+  standards sat at different positions on different days).
 - **Diagnostics** (GC L / SRM 3600): without c 1.059; SRM 3600 on the P1 background 1.055 (but it falls to 0.71 of
   its curve below 0.15 nm⁻¹), without background 1.057; coin-cell distance ±1 % 1.066 / 1.044.
 - SAXS and WAXS of Cell 6 join without an adjustable factor near 4 nm⁻¹; the electrolyte's liquid peak is near
