@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "instrument": "MAXIV/CoSAXS",
-  "data_version": "development",
+  "data_version": "1.0.0",
   "data_license": {
     "spdx_id": "CC-BY-4.0",
     "name": "Creative Commons Attribution 4.0 International",
@@ -12,15 +12,15 @@
     "attribution": "Please cite the version-specific Zenodo record for the MAX IV CoSAXS example data, retain the creator and DOI metadata supplied there, and indicate whether changes were made."
   },
   "zenodo": {
-    "record_id": null,
-    "doi": null,
-    "concept_doi": null
+    "record_id": 25565999,
+    "doi": "10.5281/zenodo.25565999",
+    "concept_doi": "10.5281/zenodo.25565998"
   },
   "archive": {
     "filename": "MAXIV-CoSAXS-data.zip",
-    "url": null,
-    "size_bytes": null,
-    "sha256": null
+    "url": "https://zenodo.org/records/25565999/files/MAXIV-CoSAXS-data.zip?download=1",
+    "size_bytes": 1137091059,
+    "sha256": "4329d667a755d0d495efc86eb11362276609faec0494d49e1f541f920c61a4e2"
   },
   "files": [
     {

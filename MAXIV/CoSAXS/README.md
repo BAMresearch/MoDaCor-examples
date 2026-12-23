@@ -1,5 +1,7 @@
 # MAX IV CoSAXS operando electrochemistry: M2 prototype
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25565999.svg)](https://doi.org/10.5281/zenodo.25565999)
+
 A first working MoDaCor correction of the CoSAXS operando beamtime (proposal 20260898, 8–10 December 2026,
 18 keV), adapted from the [DLS I22 example](../../DLS/I22/README.md). It corrects a few frames of Cell 6 in SAXS and
 WAXS against the dry empty Risse cell, and puts them on an absolute scale from one glassy-carbon standard. It is
@@ -24,8 +26,16 @@ The collection holds exactly what the scripts here read, about 1.1 GB in 83 file
 - `Glassy Carbon L average.dat`: the GC L reference curve, the APS USAXS average the I22 example uses (tab-separated,
   42 header lines, Q in 1/Å, I and σ in 1/(cm sr)); the same file as in the I22 data.
 
-The data are licensed CC BY 4.0 (`DATA_LICENSE.txt`); the collection is not yet on Zenodo, and until then it is
-shared on request. To use other copies, set these environment variables:
+The collection is archived on Zenodo as version 1.0.0, under the version-specific DOI
+[10.5281/zenodo.25565999](https://doi.org/10.5281/zenodo.25565999), and licensed CC BY 4.0 (`DATA_LICENSE.txt`).
+If `data/` is absent, run `python tools/data_repository.py download MAXIV/CoSAXS` from the repository root: it
+downloads the archive, checks its size and SHA-256 against `data-manifest.json`, and unpacks it here. Please cite:
+
+> Pauw, Brian Richard, Cerny, Alain Thomas, Smith, Andrew, Doutch, James, Snow, Tim, & Plivelic, Tomás S. (2026).
+> *MAX IV CoSAXS SAXS/WAXS operando battery-cell example data for MoDaCor* (Version 1.0.0) [Data set]. Zenodo.
+> https://doi.org/10.5281/zenodo.25565999
+
+To use other copies, set these environment variables:
 
 | Variable | What | Default |
 |---|---|---|
@@ -84,6 +94,7 @@ its certified table (inside the certified 6.25 %).
 | `make_pipeline.py` | Writes both pipeline YAMLs. Step blocks substitute whole values only, so every lane's paths are spelled out by this script; edit it, not the YAML |
 | `run_prototype.py` | `run(variant, comparison=...)`: runs a pipeline, writes `work/output/` or `work/output_comparison/` (1D curves, calibration fits, a geometry check of MoDaCor's maps against independent formulas, the systematic budget) and the diagrams |
 | `identity_check.py`, `plot_prototype.py` | The empty-cell identity test; the calibration and Cell 6 plots |
+| `plot_cell_saxs_waxs.py` | Cell 6's corrected SAXS and WAXS on one log-log plot, one frame or the mean of several, with the overlap ratio: `work/output/` |
 | `ring_check.py` | The distance each ring of AgBh, LaB6 (day one) and CeO2, AgBeh (day two) implies, independent of the starting distance; `q_scale_fits.py` turns these into `RING_DISTANCE_M`: `work/ring_check/` |
 | `ring_residuals.py` | Every reflection inside each detector's coverage on the adopted geometry, with ring radii in four azimuthal sectors (beam centre, ellipticity) and a joint fit of distance and λ/a: `work/ring_residuals/` |
 | `data-manifest.json` | The data collection's files, sizes and SHA-256 (`tools/data_repository.py update-manifests MAXIV/CoSAXS`) |
