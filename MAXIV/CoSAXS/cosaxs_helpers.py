@@ -25,11 +25,13 @@ import h5py
 import hdf5plugin  # noqa: F401  (registers the bitshuffle filter the Eiger files need)
 import numpy as np
 
-# The beamtime folder (with raw/ and process/ as the beamline wrote them); set COSAXS_DATA to where it is mounted.
-DATA = Path(os.environ.get("COSAXS_DATA", "/Volumes/ExFAT/CoSAXS_beamtime/2026120808"))
+HERE = Path(__file__).resolve().parent
+# The data folder, laid out as the beamline wrote it (raw/, raw/day_one/, process/). By default the example's own
+# collection in data/ (the scans this example reads; see data-manifest.json); set COSAXS_DATA to use the full
+# beamtime folder instead.
+DATA = Path(os.environ.get("COSAXS_DATA", HERE / "data"))
 RAW = DATA / "raw"
 PROCESS = DATA / "process"
-HERE = Path(__file__).resolve().parent
 
 DETECTORS = {
     "saxs": {"file_suffix": "_eiger", "data": "entry/instrument/eiger/data", "count_time": "entry/instrument/eiger/count_time"},

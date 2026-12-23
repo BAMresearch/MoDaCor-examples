@@ -9,13 +9,29 @@ milestone M2 of the project plan, as a prototype: it runs correctly, but its cal
 
 ## Data and references
 
-None of the inputs are in this repository. Set three environment variables:
+As in the other examples, the data live in `data/` next to this file: Git ignores that folder and tracks only
+`data-manifest.json`, which lists every file with its size and SHA-256 (see [DATA_POLICY.md](../../DATA_POLICY.md)).
+The collection holds exactly what the scripts here read, about 1.1 GB in 83 files, laid out as the beamline wrote it:
+
+- `raw/` and `raw/day_one/`: 20 scans, namely those in the table under [Measurements](#measurements), the four
+  calibrants (LaB6 133760, AgBh 133766, CeO2 138039, AgBeh 138044) and the darks 133770, 138045 and 140550. Per
+  scan: the master file, `_eiger.h5` (SAXS), `_pilatus.h5` (WAXS) and `_pcap.h5` (monitors), unchanged. The
+  beamline's `_scientific_metadata.h5` files are left out: nothing here reads them, and their free-text scan
+  descriptions name a person.
+- `process/`: the beamline's `.poni` files and `.edf` masks (day-one LaB6 on WAXS, AgBh on SAXS).
+- `SRM3600_table1.dat`: NIST SRM 3600, Table 1 of the certificate (tab-separated, no header, Q in 1/Å, I in
+  1/(m sr), i.e. the certified values × 100, and a σ column; here a flat 5 %).
+- `Glassy Carbon L average.dat`: the GC L reference curve, the APS USAXS average the I22 example uses (tab-separated,
+  42 header lines, Q in 1/Å, I and σ in 1/(cm sr)); the same file as in the I22 data.
+
+The data are licensed CC BY 4.0 (`DATA_LICENSE.txt`); the collection is not yet on Zenodo, and until then it is
+shared on request. To use other copies, set these environment variables:
 
 | Variable | What | Default |
 |---|---|---|
-| `COSAXS_DATA` | The beamtime folder as the beamline wrote it, with `raw/` (`day_one/`, `day_two/`, `scan-*.h5`) and `process/` (the `.poni` and `.edf` files) | `/Volumes/ExFAT/CoSAXS_beamtime/2026120808` |
-| `COSAXS_GCL_REFERENCE` | GC L reference curve: the APS USAXS average the I22 example uses (tab-separated, 42 header lines, Q in 1/Å, I and σ in 1/(cm sr)) | `../../DLS/I22/data/Glassy Carbon L average.dat` |
-| `COSAXS_SRM3600_REFERENCE` | NIST SRM 3600 certified curve, Table 1 of the certificate (tab-separated, no header, Q in 1/Å, I in 1/(m sr), i.e. the certified values × 100, and a σ column; here a flat 5 %) | `data/SRM3600_table1.dat` |
+| `COSAXS_DATA` | A folder with `raw/` and `process/` as above, for example the whole beamtime folder | `data` |
+| `COSAXS_GCL_REFERENCE` | The GC L reference curve | `data/Glassy Carbon L average.dat` |
+| `COSAXS_SRM3600_REFERENCE` | The SRM 3600 table | `data/SRM3600_table1.dat` |
 
 ## Running
 
@@ -27,7 +43,8 @@ python run_prototype.py --frames 5   # production pipeline; add --full-output fo
 python run_prototype.py --frames 3 --comparison   # both standards: work/output_comparison/
 python identity_check.py         # sample = empty cell must give exactly zero
 python plot_prototype.py         # calibration check (from the comparison run) and Cell 6 curves
-python ring_check.py             # real-ring residuals against the .poni geometry
+python ring_check.py             # implied distance per calibrant ring (source of RING_DISTANCE_M)
+python ring_residuals.py         # every ring on the adopted geometry, per reflection and azimuthal sector
 python agbeh_waxs_check.py       # silver behenate d-spacings on WAXS
 python q_scale_fits.py           # both glassy-carbon fits: .poni geometry, ring distances, nominal d (about 3 min)
 python srm_shape.py              # the SRM 3600 shape against its table and against GC L
@@ -67,7 +84,9 @@ its certified table (inside the certified 6.25 %).
 | `make_pipeline.py` | Writes both pipeline YAMLs. Step blocks substitute whole values only, so every lane's paths are spelled out by this script; edit it, not the YAML |
 | `run_prototype.py` | `run(variant, comparison=...)`: runs a pipeline, writes `work/output/` or `work/output_comparison/` (1D curves, calibration fits, a geometry check of MoDaCor's maps against independent formulas, the systematic budget) and the diagrams |
 | `identity_check.py`, `plot_prototype.py` | The empty-cell identity test; the calibration and Cell 6 plots |
-| `ring_check.py` | Real-ring residuals of AgBh, LaB6 (day one) and CeO2, AgBeh (day two) against the `.poni` geometry: `work/ring_check/` |
+| `ring_check.py` | The distance each ring of AgBh, LaB6 (day one) and CeO2, AgBeh (day two) implies, independent of the starting distance; `q_scale_fits.py` turns these into `RING_DISTANCE_M`: `work/ring_check/` |
+| `ring_residuals.py` | Every reflection inside each detector's coverage on the adopted geometry, with ring radii in four azimuthal sectors (beam centre, ellipticity) and a joint fit of distance and λ/a: `work/ring_residuals/` |
+| `data-manifest.json` | The data collection's files, sizes and SHA-256 (`tools/data_repository.py update-manifests MAXIV/CoSAXS`) |
 | `agbeh_waxs_check.py` | The silver behenates' d001 measured on WAXS (q scale from LaB6 and CeO2): day one 5.949 nm, day two 5.846 nm: `work/agbeh_waxs_check/` |
 | `q_scale_fits.py` | Both glassy-carbon fits with the `.poni` geometry, the ring distances (`q_rings`, now the default) and nominal d-spacings; checks that `RING_DISTANCE_M` is up to date: `work/q_scale_fits/` |
 | `srm_shape.py` | The SRM 3600 against its certified table (log-log and ratios), against GC L, and with the certificate's flat background: `work/srm_shape/` |
@@ -96,6 +115,13 @@ its certified table (inside the certified 6.25 %).
   LaB6-calibrated WAXS, 1.9 % above 5.838 nm; the day-two batch 5.846 nm. Each detector at each position therefore
   takes its distance from its own calibrant: SAXS 3.4932 / 3.5056 m, WAXS 0.4391 / 0.4557 m (coin cell / Risse).
   The two offsets (12.4 and 16.6 mm) agree to 0.12 % of the SAXS distance.
+- **Rings on that geometry** (`ring_residuals.py`, 23 Dec): every reflection inside the detectors' coverage (AgBh
+  and AgBeh orders 1–4 on SAXS; LaB6 (100)–(200) to 30 nm⁻¹ and CeO2 (111), (200) on WAXS, the next ones lie
+  beyond the mask) is within 0.07 % of its expected q, without a trend over q. On WAXS, ring radii in opposite
+  azimuthal sectors agree to within 0.07 % (under half a pixel), so the `.poni` beam centre holds; on SAXS the
+  mask leaves no opposite sectors, so the SAXS beam centre is not tested. A joint fit of distance and λ/a gives
+  LaB6 +0.49 ± 0.15 % and CeO2 +0.61 %, consistent with literature (or 18.00 keV) to about 0.5–1 %, since that
+  shifts the rings against each other by only about 0.03 %.
 - **Scales** (frame 0): SRM 3600 1.867 × 10⁻¹² (fit 0.2–2.0 nm⁻¹), GC L 1.970 × 10⁻¹² (0.12–2.0 nm⁻¹);
   **GC L / SRM 3600 = 1.055**, outside the 2.58 % SRM budget. With the first prototype's `.poni` geometry and P1
   background it was 1.064.
@@ -134,3 +160,6 @@ All are written into every output file (`provenance` attributes) and listed in `
 The choice of the production standard; a ring-calibration module with one detector frame and the offset Δz
 (M4–M6); content thickness (M3); frame → electrochemistry matching and chunked production (M1, M7); the
 self-absorption bound for WAXS; augmenting T_d from the detectors' scattered photons.
+
+The ring scripts (`ring_check.py`, `agbeh_waxs_check.py`, `ring_residuals.py`, and the ring part of
+`q_scale_fits.py`) are temporary: they go once MoDaCor fits calibrant rings itself.

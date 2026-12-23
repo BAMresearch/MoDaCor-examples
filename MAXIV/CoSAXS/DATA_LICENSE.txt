@@ -1,0 +1,23 @@
+MAX IV CoSAXS example data
+
+The data files listed in data-manifest.json are licensed under the Creative
+Commons Attribution 4.0 International Public License (CC BY 4.0).
+
+License summary: https://creativecommons.org/licenses/by/4.0/
+Legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Attribution
+
+Please cite the version-specific Zenodo record for the MAX IV CoSAXS example
+data, retain the creator and DOI metadata supplied there, and indicate whether
+changes were made.
+
+Reference curves
+
+SRM3600_table1.dat holds Table 1 of the NIST certificate of Standard Reference
+Material 3600 (absolute intensity calibration standard, glassy carbon), with
+the intensities multiplied by 100. "Glassy Carbon L average.dat" is the same
+file as in the Diamond Light Source I22 example data of this repository.
+
+No endorsement by MAX IV Laboratory, NIST or the contributors is implied. Other
+rights, including privacy and personality rights, may still apply.

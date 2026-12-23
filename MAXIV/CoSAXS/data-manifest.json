@@ -1,0 +1,442 @@
+{
+  "schema_version": 1,
+  "instrument": "MAXIV/CoSAXS",
+  "data_version": "development",
+  "data_license": {
+    "spdx_id": "CC-BY-4.0",
+    "name": "Creative Commons Attribution 4.0 International",
+    "declaration": "DATA_LICENSE.json",
+    "license_file": "DATA_LICENSE.txt",
+    "license_sha256": "2e8366c01fe0cf0de8ae16304967252cd0a343cdae305e67f5220ce5cf8e088a",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+    "attribution": "Please cite the version-specific Zenodo record for the MAX IV CoSAXS example data, retain the creator and DOI metadata supplied there, and indicate whether changes were made."
+  },
+  "zenodo": {
+    "record_id": null,
+    "doi": null,
+    "concept_doi": null
+  },
+  "archive": {
+    "filename": "MAXIV-CoSAXS-data.zip",
+    "url": null,
+    "size_bytes": null,
+    "sha256": null
+  },
+  "files": [
+    {
+      "path": "data/Glassy Carbon L average.dat",
+      "size_bytes": 11555,
+      "sha256": "11681cb967e0b2f4d58b3d28a5df8e7e067b89054f035f2727de172e69590f77"
+    },
+    {
+      "path": "data/SRM3600_table1.dat",
+      "size_bytes": 1711,
+      "sha256": "8a02ad7856cfb66e013a5bf2f350f87fdcb534412d048e1f216f66cd1771a58c"
+    },
+    {
+      "path": "data/process/scan-133760_Pilatus.edf",
+      "size_bytes": 2477037,
+      "sha256": "17abe8a53b764b20ff8f357c4ffa8fec4ab97bd71ee8e809b9c301b53a9a5ba2"
+    },
+    {
+      "path": "data/process/scan-133760_Pilatus.poni",
+      "size_bytes": 581,
+      "sha256": "e46fcd72c6a67da16c87dc3d20099bf831ab78960fd9f98df009839234af4961"
+    },
+    {
+      "path": "data/process/scan-133766_Eiger_3p5m.edf",
+      "size_bytes": 4471528,
+      "sha256": "5ce3b51423fa683431d3c529a97ac0f4b2b1650ae66fa0a9defd8658be438ead"
+    },
+    {
+      "path": "data/process/scan-133766_Eiger_3p5m.poni",
+      "size_bytes": 546,
+      "sha256": "20df13fad7f9041495783c87b53f245862fdfe9a13166edf0e12f1fb032b4a4e"
+    },
+    {
+      "path": "data/raw/day_one/scan-133743.h5",
+      "size_bytes": 65704,
+      "sha256": "d5248e9c895db93bc442c71a92cfac40c1876e6be5ad06041ccd7328b9ce6b9c"
+    },
+    {
+      "path": "data/raw/day_one/scan-133743_pcap.h5",
+      "size_bytes": 101317,
+      "sha256": "4222dae652e0444794bea6761d2395af1787ef20cfd7ddf72be07aa31fb2b0ae"
+    },
+    {
+      "path": "data/raw/day_one/scan-133744.h5",
+      "size_bytes": 65760,
+      "sha256": "61c14e598d31740f552ef15556f30992659cbd3403a9788965518008cbab8979"
+    },
+    {
+      "path": "data/raw/day_one/scan-133744_eiger.h5",
+      "size_bytes": 15048,
+      "sha256": "b3982822419fd7c8e971f179bf6351d1fedcc87ab34d9e0ac18420427dba0a2d"
+    },
+    {
+      "path": "data/raw/day_one/scan-133744_pcap.h5",
+      "size_bytes": 21445,
+      "sha256": "b452f36413fb1faae93f183290fc6e1668803dd03bcf154e91b6a0c541686346"
+    },
+    {
+      "path": "data/raw/day_one/scan-133744_pilatus.h5",
+      "size_bytes": 152157,
+      "sha256": "96a6bf81958c5dc1efcbf2b90cf562276e2f5660a08d8773f6cf69774c817fc3"
+    },
+    {
+      "path": "data/raw/day_one/scan-133746.h5",
+      "size_bytes": 65760,
+      "sha256": "216f29b5158345048ea906558749f7a1f16486b140352d5b4aed68272a582ab0"
+    },
+    {
+      "path": "data/raw/day_one/scan-133746_eiger.h5",
+      "size_bytes": 15048,
+      "sha256": "b3982822419fd7c8e971f179bf6351d1fedcc87ab34d9e0ac18420427dba0a2d"
+    },
+    {
+      "path": "data/raw/day_one/scan-133746_pcap.h5",
+      "size_bytes": 21445,
+      "sha256": "903768596abb1078a47bffbb4d1186eee6ffc6451d84e57b23a52f055fc42c9d"
+    },
+    {
+      "path": "data/raw/day_one/scan-133746_pilatus.h5",
+      "size_bytes": 722912,
+      "sha256": "70639289ccc9515434f9db0b1c7bc3a6fca938ed8d7860f31ac6777666c4298d"
+    },
+    {
+      "path": "data/raw/day_one/scan-133747.h5",
+      "size_bytes": 77640,
+      "sha256": "51965fcb71b3ecd3006f5347a813efb4250e86805262ed7eb341fd3fc21446b7"
+    },
+    {
+      "path": "data/raw/day_one/scan-133747_eiger.h5",
+      "size_bytes": 353721,
+      "sha256": "023ea15c4798ef85e4ecb75eabd1883881a1bc6a8d1723185f59974239a0cf6c"
+    },
+    {
+      "path": "data/raw/day_one/scan-133747_pcap.h5",
+      "size_bytes": 101317,
+      "sha256": "b87d0b2ef14064866199ae78f800f1682aff8b89d4a18d206b7e724baa12f090"
+    },
+    {
+      "path": "data/raw/day_one/scan-133748.h5",
+      "size_bytes": 65760,
+      "sha256": "326c6cbf06eccdec9709b10ea99a6ba10b2e34b7239a170fab1f1347f257041f"
+    },
+    {
+      "path": "data/raw/day_one/scan-133748_eiger.h5",
+      "size_bytes": 15048,
+      "sha256": "b3982822419fd7c8e971f179bf6351d1fedcc87ab34d9e0ac18420427dba0a2d"
+    },
+    {
+      "path": "data/raw/day_one/scan-133748_pcap.h5",
+      "size_bytes": 21445,
+      "sha256": "0d6fc2597dbad44dab0febf485efca9df8f9feaa52e01c6292514a157d5df6d6"
+    },
+    {
+      "path": "data/raw/day_one/scan-133748_pilatus.h5",
+      "size_bytes": 152157,
+      "sha256": "96a6bf81958c5dc1efcbf2b90cf562276e2f5660a08d8773f6cf69774c817fc3"
+    },
+    {
+      "path": "data/raw/day_one/scan-133749.h5",
+      "size_bytes": 77848,
+      "sha256": "762f7edb94d5d703b841140e9e35f96490662b762743a59caff3a02f8a6818fc"
+    },
+    {
+      "path": "data/raw/day_one/scan-133749_eiger.h5",
+      "size_bytes": 352667,
+      "sha256": "131285eb68699eeae5778888c7a723217a74563941999664baff747acfc1cb73"
+    },
+    {
+      "path": "data/raw/day_one/scan-133749_pcap.h5",
+      "size_bytes": 101317,
+      "sha256": "b23ccdaeb0232a7e5358354452e617f6c456a113cc9d774b03b790aa51996f33"
+    },
+    {
+      "path": "data/raw/day_one/scan-133749_pilatus.h5",
+      "size_bytes": 734357,
+      "sha256": "bf191ef8d5a8af49314b8c58be4e74460a2be3942b467615fba71cd403e3a2ee"
+    },
+    {
+      "path": "data/raw/day_one/scan-133760.h5",
+      "size_bytes": 77848,
+      "sha256": "189358f6ac47e871bf981354208122e6f17261047b86d2863332a2fa6c2855d8"
+    },
+    {
+      "path": "data/raw/day_one/scan-133760_eiger.h5",
+      "size_bytes": 1590445,
+      "sha256": "859525704dcb6770b811fc835779c3d24525249ac1593b4de6c4ba8d02111406"
+    },
+    {
+      "path": "data/raw/day_one/scan-133760_pcap.h5",
+      "size_bytes": 101317,
+      "sha256": "10b74c2f5f70bd9fb69c8c6a3cdd16de820e2dedfaed84545b728991f84019da"
+    },
+    {
+      "path": "data/raw/day_one/scan-133760_pilatus.h5",
+      "size_bytes": 2710936,
+      "sha256": "4df1bb945f80ddd0e2582b8616f1f9c935a7c2bdcc230ce909c617b8d058b4cd"
+    },
+    {
+      "path": "data/raw/day_one/scan-133766.h5",
+      "size_bytes": 77848,
+      "sha256": "1fc9ba4d7b34cd1d779d0d05b8ec5dddb82c332774ee9422bc9a7df0a8224f2c"
+    },
+    {
+      "path": "data/raw/day_one/scan-133766_eiger.h5",
+      "size_bytes": 1772433,
+      "sha256": "47c54cd28bd43dbc41cad2307f903ce22807637173a2591012d3849aecf6072d"
+    },
+    {
+      "path": "data/raw/day_one/scan-133766_pcap.h5",
+      "size_bytes": 101317,
+      "sha256": "170e7e82a1aa788ca55b07e396ec2e5d4a2ab3047c5fd2471ce4df74f19dd598"
+    },
+    {
+      "path": "data/raw/day_one/scan-133766_pilatus.h5",
+      "size_bytes": 2534560,
+      "sha256": "f890e5244df7414c3bbf4e574db8089dcfd6b64e2dda2151a7213fd13299af8e"
+    },
+    {
+      "path": "data/raw/day_one/scan-133767.h5",
+      "size_bytes": 77848,
+      "sha256": "e11225c359ce2caee1239ceb22e015f1f25528ab33a3e1b46febfeebf0de4b99"
+    },
+    {
+      "path": "data/raw/day_one/scan-133767_eiger.h5",
+      "size_bytes": 8755202,
+      "sha256": "5ab07c28da8326f113c71fc65770abcc622b84c918002c79379318bb288033ba"
+    },
+    {
+      "path": "data/raw/day_one/scan-133767_pcap.h5",
+      "size_bytes": 101317,
+      "sha256": "7667a9b6301e74d53b9ef9596193a8c1f806e532918fce98e82464755878d9c9"
+    },
+    {
+      "path": "data/raw/day_one/scan-133767_pilatus.h5",
+      "size_bytes": 6412324,
+      "sha256": "f64739a993c0a4d95edce53d45270c0a04111d653c1a8fe22280d068eabaf53b"
+    },
+    {
+      "path": "data/raw/day_one/scan-133768.h5",
+      "size_bytes": 77848,
+      "sha256": "f46c627006043b30a41addcbf52129c5b3f0dc1eb99fd1b3f8ccd28c1a9e5056"
+    },
+    {
+      "path": "data/raw/day_one/scan-133768_eiger.h5",
+      "size_bytes": 8757321,
+      "sha256": "e9c8c8397a344fb0c883a39c4cd9f41bf05addcb7cba7e45f58db71d23d2780b"
+    },
+    {
+      "path": "data/raw/day_one/scan-133768_pcap.h5",
+      "size_bytes": 101317,
+      "sha256": "32b4ddfe9c5c397ae1ec5cc04ec63deab1c8418882ea36fc82399a3671911e36"
+    },
+    {
+      "path": "data/raw/day_one/scan-133768_pilatus.h5",
+      "size_bytes": 6414801,
+      "sha256": "d517aa5695f7d27428d1b27f3ede1308d7ea60da616c9bbd86ed2e54e95d3af2"
+    },
+    {
+      "path": "data/raw/day_one/scan-133769.h5",
+      "size_bytes": 77848,
+      "sha256": "a057899c49d75503047ade9ec31e59048b9f5eed978a3b9c001e00cc6615115c"
+    },
+    {
+      "path": "data/raw/day_one/scan-133769_eiger.h5",
+      "size_bytes": 8762982,
+      "sha256": "60c62c3071fbe9321e290c08fd7e724e3ef9e0ab7d508fe8665ac06ff286297c"
+    },
+    {
+      "path": "data/raw/day_one/scan-133769_pcap.h5",
+      "size_bytes": 101317,
+      "sha256": "eb5e32c68c2a3655e74c3d24c0ac2593b9adfeb9265a2f4f91e1d53c1d0850ce"
+    },
+    {
+      "path": "data/raw/day_one/scan-133769_pilatus.h5",
+      "size_bytes": 6413896,
+      "sha256": "719c1c487596c111abb241f57e57820591b5ca08644e8b88f51450d4b92b1245"
+    },
+    {
+      "path": "data/raw/day_one/scan-133770.h5",
+      "size_bytes": 77848,
+      "sha256": "d21009d25a4d3fb15c6cf836dabe0764fb63d3b244569b25c40c7b977418a48b"
+    },
+    {
+      "path": "data/raw/day_one/scan-133770_eiger.h5",
+      "size_bytes": 38162924,
+      "sha256": "7a4f49b6c38a1d103eb8d5effb4e9c5490a1376b2eb00d6a1758034586c5d090"
+    },
+    {
+      "path": "data/raw/day_one/scan-133770_pcap.h5",
+      "size_bytes": 101317,
+      "sha256": "a544ba04346cddc05e8a001c68eeb85ce3775cd7106b6971f85aeb5ec17a2b67"
+    },
+    {
+      "path": "data/raw/day_one/scan-133770_pilatus.h5",
+      "size_bytes": 39277585,
+      "sha256": "5f08bcb3689db341cd1c23cee26ac7f1b702affb3eb01bdba4b4702be6873928"
+    },
+    {
+      "path": "data/raw/scan-138039.h5",
+      "size_bytes": 89568,
+      "sha256": "9b1b52deb3488e0fb9dd04ba09933ca48617e3154a46357357d8f1caa1c7ad59"
+    },
+    {
+      "path": "data/raw/scan-138039_eiger.h5",
+      "size_bytes": 42361973,
+      "sha256": "d4300512a5a3121daab889c80ffb520bb80ff46e8a8009f70837e729146bbac3"
+    },
+    {
+      "path": "data/raw/scan-138039_pcap.h5",
+      "size_bytes": 101317,
+      "sha256": "7cbf5629f62ee4238e16b45d578fd0a3e2b13b25c69075ab1477fb1113827613"
+    },
+    {
+      "path": "data/raw/scan-138039_pilatus.h5",
+      "size_bytes": 51925512,
+      "sha256": "aa65012ca1d0dd15c28db58a2cf451cff95bbdf206beae5daee7c1ae24b0d61b"
+    },
+    {
+      "path": "data/raw/scan-138040.h5",
+      "size_bytes": 89568,
+      "sha256": "d245bb42eede4631149a38db3e168283bead7d5b038b1f347dd1b5ccec0c4891"
+    },
+    {
+      "path": "data/raw/scan-138040_eiger.h5",
+      "size_bytes": 30683745,
+      "sha256": "a2fee1a996c88a96fb491b1d8f6beb92597d911afab544238f62060e37e5bfe2"
+    },
+    {
+      "path": "data/raw/scan-138040_pcap.h5",
+      "size_bytes": 101317,
+      "sha256": "7e2e32216f990e6b8b8c4361118b5725f2fa405ac1acc27117d5826b3e5cf2cf"
+    },
+    {
+      "path": "data/raw/scan-138040_pilatus.h5",
+      "size_bytes": 17820727,
+      "sha256": "50b39762ea2b0f5d4ca4cb509f59c6ac20adf7c29908ccc7cbec88b465b43a28"
+    },
+    {
+      "path": "data/raw/scan-138044.h5",
+      "size_bytes": 89568,
+      "sha256": "75d8bd38a277ebaf582093d7125764e40e1b37208027357fef4b6e752678a6aa"
+    },
+    {
+      "path": "data/raw/scan-138044_eiger.h5",
+      "size_bytes": 32859513,
+      "sha256": "d4006df22d1f9bc0969f33dd674c5517872d0adcdefe630a6a7d9a5b268a3cf9"
+    },
+    {
+      "path": "data/raw/scan-138044_pcap.h5",
+      "size_bytes": 101317,
+      "sha256": "33edf9945108d8b0694adc43c1d7fb50f32dba4351804b50c9f6d6a44fecf461"
+    },
+    {
+      "path": "data/raw/scan-138044_pilatus.h5",
+      "size_bytes": 49554132,
+      "sha256": "d107c22f66b1136720400e9c8b115210701e123f40fca6105958e274f6572007"
+    },
+    {
+      "path": "data/raw/scan-138045.h5",
+      "size_bytes": 89568,
+      "sha256": "890961e7efb8536ed60bc16565bc9f0ee254b6d745a2e9160cd6af51e16f407b"
+    },
+    {
+      "path": "data/raw/scan-138045_eiger.h5",
+      "size_bytes": 6632521,
+      "sha256": "a3235597a707c14e8f8d56635cc4e91d19eedf502698bb9536220c4c7e33c395"
+    },
+    {
+      "path": "data/raw/scan-138045_pcap.h5",
+      "size_bytes": 101317,
+      "sha256": "b124f9e5ea288aca7654639a7d071d2d6d854440142545d0a8a58a02632ee230"
+    },
+    {
+      "path": "data/raw/scan-138045_pilatus.h5",
+      "size_bytes": 6821610,
+      "sha256": "e2f2b9327534e61a9efbf20e966326ff3665223f3b8336df1be365da100bd818"
+    },
+    {
+      "path": "data/raw/scan-138048.h5",
+      "size_bytes": 77848,
+      "sha256": "c884c6eaf21d1ecd4997e39807df20b7c472c2d02dc85f5e8822cf7114d7cf81"
+    },
+    {
+      "path": "data/raw/scan-138048_eiger.h5",
+      "size_bytes": 39234981,
+      "sha256": "d0f72cb26f561eec7b470a35df81d02b978432af669ce237cb7d1e004b0d29db"
+    },
+    {
+      "path": "data/raw/scan-138048_pcap.h5",
+      "size_bytes": 101317,
+      "sha256": "e67345b1fe610519a7428c5446131e1bd585029b9363a4ea70dcf329fd065493"
+    },
+    {
+      "path": "data/raw/scan-138048_pilatus.h5",
+      "size_bytes": 80046859,
+      "sha256": "847fef5e488ef1dbdb437bc64e538691991624d3f7f29bd900722324b9bb6b1a"
+    },
+    {
+      "path": "data/raw/scan-138261.h5",
+      "size_bytes": 77848,
+      "sha256": "f0a382e2fddb59e405c95de8ea2798cea09a7c89b2b9920cfa036bf5842f0a23"
+    },
+    {
+      "path": "data/raw/scan-138261_eiger.h5",
+      "size_bytes": 105086909,
+      "sha256": "19c85ba3a9a4476d2de0d2a92eb2919b45d147e9b05079f0cdb4e36e4188159d"
+    },
+    {
+      "path": "data/raw/scan-138261_pcap.h5",
+      "size_bytes": 101317,
+      "sha256": "9379ef45fc3cbbe66d55ab64db39cdd2a3e7bcf123b74b908371308431ecfd18"
+    },
+    {
+      "path": "data/raw/scan-138261_pilatus.h5",
+      "size_bytes": 150208067,
+      "sha256": "0474f1986f7bd429c43a83f7b228600f3b5ab845d92c255c862c6a15bf62bd2e"
+    },
+    {
+      "path": "data/raw/scan-140549.h5",
+      "size_bytes": 77848,
+      "sha256": "a5dca06db762cd1d85a074756ca6fe3a8721b042d98db498fa9330c678a466f4"
+    },
+    {
+      "path": "data/raw/scan-140549_eiger.h5",
+      "size_bytes": 40947697,
+      "sha256": "abd00fd4f61e6b58be88a134462759e71c5b14a7aa9bab92d6289a5846349b5a"
+    },
+    {
+      "path": "data/raw/scan-140549_pcap.h5",
+      "size_bytes": 101317,
+      "sha256": "56e76288b6e9006865bbd81512634a06e2e8da3d7cbea23a4144fd81ba71131b"
+    },
+    {
+      "path": "data/raw/scan-140549_pilatus.h5",
+      "size_bytes": 80357949,
+      "sha256": "9319d5e4890a59933688c28b98eb9295f07867ba0f3d700d74ac2b976f3061ed"
+    },
+    {
+      "path": "data/raw/scan-140550.h5",
+      "size_bytes": 77848,
+      "sha256": "f9366f3cd8a95d3b8d1c5abfeac0a14e9f69b12bc3fa5e6ab872132baf1f594b"
+    },
+    {
+      "path": "data/raw/scan-140550_eiger.h5",
+      "size_bytes": 127247372,
+      "sha256": "0acb20c3f0d6628164af345375911a1202d6b1ceaa35e02e21d7f72b8d65f908"
+    },
+    {
+      "path": "data/raw/scan-140550_pcap.h5",
+      "size_bytes": 101317,
+      "sha256": "09f7c5e141d4986e97a8edd0d8b4570558b5748e130ec5c03e24997e909fd2d7"
+    },
+    {
+      "path": "data/raw/scan-140550_pilatus.h5",
+      "size_bytes": 130905271,
+      "sha256": "67ecedc0e7330456991f477bc3ca8bd88f4b8469806523c845e19315a275b9a8"
+    }
+  ]
+}

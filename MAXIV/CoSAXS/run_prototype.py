@@ -44,8 +44,7 @@ COMPARISON_PIPELINE = HERE / "pipelines" / "CoSAXS_calibration_comparison.yaml"
 # lines, Q in 1/angstrom, I and sigma in 1/(cm sr)). SRM 3600: Table 1 of the NIST certificate (tab-separated, no
 # header, Q in 1/angstrom, I in 1/(m sr), i.e. the certified values x 100, and a sigma column; the prototype's file
 # carries a flat 5 %).
-GC_L_REFERENCE = Path(os.environ.get("COSAXS_GCL_REFERENCE",
-                                     HERE.parents[1] / "DLS" / "I22" / "data" / "Glassy Carbon L average.dat"))
+GC_L_REFERENCE = Path(os.environ.get("COSAXS_GCL_REFERENCE", HERE / "data" / "Glassy Carbon L average.dat"))
 SRM_REFERENCE = Path(os.environ.get("COSAXS_SRM3600_REFERENCE", HERE / "data" / "SRM3600_table1.dat"))
 SAMPLE_STEP_PREFIXES = (
     "normalize_frames.saxs_sample.", "normalize_frames.waxs_sample.", "correct_detector.saxs.",
