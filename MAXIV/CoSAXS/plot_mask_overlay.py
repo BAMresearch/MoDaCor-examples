@@ -1,0 +1,154 @@
+"""Does the mask cover every shadowed region? GC L's summed detector frames with the mask laid over them.
+
+GC L (138040, 11 x 1 s, Risse position) scatters isotropically and strongly, so shadows of the beamstop, the flight
+tube and the cell holder show as dark regions. The overlay is the mask the pipeline applies to every WAXS frame:
+the static mask (beamline ``.edf`` plus hot pixels from the dark scan), dilated by one pixel as the ``dilate_mask``
+step does, plus pixels the detector flagged in these frames (negative or at least 2**31 counts). Writes
+``work/mask_check/gcl_<detector>_mask_overlay.png``: the whole detector with and without the mask (top), and the
+same as a ratio to the azimuthal median at each q (bottom). For an isotropic scatterer that ratio is 1 everywhere
+once the solid angle and the polarisation (f = 0.99, provisional) are divided out, so an unmasked shadow shows as a
+region well below 1. The ratio uses the calibrant-plane geometry of the Risse position, where GC L was measured.
+
+``--compare`` also writes ``work/mask_check/<detector>_isotropy_compare.png``: the same ratio for GC L, CeO2, the dry
+empty cell, Cell 6 and the empty beam side by side, to see whether a shadow is the same in every measurement (the
+ratio is only a shadow test for isotropic scatterers: rings and textured peaks of the cells show up in it too, and
+the empty beam's air scattering does not come from the sample plane).
+
+Usage: python plot_mask_overlay.py [--scan 138040] [--detector waxs] [--compare]
+"""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+import h5py
+import matplotlib
+import numpy as np
+from scipy.ndimage import binary_dilation
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.colors import ListedColormap, LogNorm
+
+import cosaxs_helpers as ch
+from ring_check import summed_image
+
+HERE = Path(__file__).resolve().parent
+OUT = HERE / "work" / "mask_check"
+
+
+def effective_mask(prep: ch.Prepared, det: str, flagged: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """The static mask dilated by one pixel (square footprint), and the pixels flagged in the raw frames."""
+    with h5py.File(prep.masks[det], "r") as f:
+        static = f["entry/mask/mask"][()].astype(bool)
+    return binary_dilation(static, structure=np.ones((3, 3), bool)), flagged & ~static
+
+
+def isotropy_ratio(prep: ch.Prepared, det: str, image: np.ndarray, mask: np.ndarray,
+                   polarisation_fraction: float = 0.99, q_step: float | None = None) -> np.ndarray:
+    """Each pixel divided by the median of the unmasked pixels at its q, after solid angle and polarisation."""
+    geo = ch.independent_geometry(prep.frames[f"{det}_risse"], ch.SHAPES[det])
+    corrected = image / (geo["omega"] * geo["polarisation"](polarisation_fraction))
+    q = geo["q"]
+    step = q_step or (0.002 if det == "saxs" else 0.05)
+    index = np.floor(q / step).astype(int)
+    good = ~mask & (image > 0)
+    order = np.argsort(index[good], kind="stable")
+    idx, val = index[good][order], corrected[good][order]
+    starts = np.r_[0, np.flatnonzero(np.diff(idx)) + 1]
+    medians = np.full(index.max() + 1, np.nan)
+    for a, b in zip(starts, np.r_[starts[1:], idx.size]):
+        if b - a >= 20:
+            medians[idx[a]] = np.median(val[a:b])
+    return corrected / medians[index]
+
+
+COMPARE = {"GC L 138040": 138040, "CeO2 138039": 138039, "dry empty cell 140549": 140549, "Cell 6 138261": 138261,
+           "empty beam 138048": 138048}
+
+
+def compare(prep: ch.Prepared, det: str) -> Path:
+    """The isotropy ratio of several Risse-position measurements side by side, with the mask darkened."""
+    fig, axes = plt.subplots(1, len(COMPARE), figsize=(4.6 * len(COMPARE), 4.8), constrained_layout=True)
+    shade = ListedColormap(["#000000"])
+    for ax, (name, scan) in zip(axes, COMPARE.items()):
+        image, flagged = summed_image("", scan, det)
+        static, extra = effective_mask(prep, det, flagged)
+        mask = static | extra
+        rim = ax.imshow(isotropy_ratio(prep, det, image, mask), cmap="RdBu_r", vmin=0.6, vmax=1.4,
+                        interpolation="nearest", origin="upper")
+        ax.imshow(np.where(mask, 1.0, np.nan), cmap=shade, alpha=0.55, interpolation="nearest", origin="upper")
+        ax.set_title(name, loc="left", fontsize=10)
+        ax.set_xticks([])
+        ax.set_yticks([])
+    fig.colorbar(rim, ax=axes, shrink=0.85, label="pixel / azimuthal median at its q")
+    fig.suptitle(f"{det.upper()}: ratio to the azimuthal median at each q (solid angle and polarisation divided out); "
+                 "mask darkened", x=0.01, ha="left", fontsize=11)
+    out = OUT / f"{det}_isotropy_compare.png"
+    fig.savefig(out, dpi=130)
+    plt.close(fig)
+    return out
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--scan", type=int, default=138040)
+    parser.add_argument("--detector", default="waxs", choices=("saxs", "waxs"))
+    parser.add_argument("--compare", action="store_true", help="also compare the ratio across measurements")
+    args = parser.parse_args()
+    prep = ch.prepare(HERE / "work", labels=[])
+    image, flagged = summed_image("", args.scan, args.detector)
+    static, extra = effective_mask(prep, args.detector, flagged)
+    mask = static | extra
+    with h5py.File(ch.scan_path("", args.scan, ch.DETECTORS[args.detector]["file_suffix"]), "r") as f:
+        n = f[ch.DETECTORS[args.detector]["data"]].shape[0]
+
+    shown = np.where(image > 0, image, np.nan)
+    lo, hi = np.nanpercentile(shown[~mask], [1, 99.9])
+    norm = LogNorm(vmin=max(lo, 0.5), vmax=hi)
+    grey = plt.get_cmap("gray").copy()
+    grey.set_bad("#000000")
+    overlay = ListedColormap(["#d62728"])
+
+    ratio = isotropy_ratio(prep, args.detector, image, mask)
+    fig, grid = plt.subplots(2, 2, figsize=(16, 15), constrained_layout=True)
+    axes = grid[0]
+    for ax, with_mask in zip(axes, (True, False)):
+        im = ax.imshow(shown, cmap=grey, norm=norm, interpolation="nearest", origin="upper")
+        if with_mask:
+            ax.imshow(np.where(mask, 1.0, np.nan), cmap=overlay, alpha=0.4, interpolation="nearest", origin="upper")
+            ax.set_title(f"with the mask (red, 40 % opaque): {mask.mean():.1%} of the pixels", loc="left", fontsize=10)
+        else:
+            ax.set_title("without the mask", loc="left", fontsize=10)
+        ax.set_xlabel("column (fast axis)")
+        ax.set_ylabel("row (slow axis)")
+    fig.colorbar(im, ax=axes, shrink=0.8, label=f"counts, sum of {n} frames (log scale)")
+    shade = ListedColormap(["#000000"])
+    for ax, with_mask in zip(grid[1], (True, False)):
+        rim = ax.imshow(ratio, cmap="RdBu_r", vmin=0.8, vmax=1.2, interpolation="nearest", origin="upper")
+        if with_mask:
+            ax.imshow(np.where(mask, 1.0, np.nan), cmap=shade, alpha=0.55, interpolation="nearest", origin="upper")
+            ax.set_title("ratio to the azimuthal median at each q, with the mask (dark, 55 % opaque)", loc="left",
+                         fontsize=10)
+        else:
+            ax.set_title("ratio to the azimuthal median at each q, without the mask", loc="left", fontsize=10)
+        ax.set_xlabel("column (fast axis)")
+        ax.set_ylabel("row (slow axis)")
+    fig.colorbar(rim, ax=grid[1], shrink=0.8, label="pixel / azimuthal median at its q (after solid angle, polarisation)")
+    low = ~mask & (ratio < 0.9)
+    print(f"unmasked pixels below 0.9 of their q's median: {int(low.sum())} ({low.sum() / (~mask).sum():.2%} of unmasked)")
+    fig.suptitle(f"GC L, scan {args.scan}, {args.detector.upper()} ({'Pilatus' if args.detector == 'waxs' else 'Eiger'}): does the mask cover the shadows?\n"
+                 f"mask = static mask (.edf + dark hot pixels) dilated by 1 px, plus {int(extra.sum())} pixels "
+                 f"flagged in these frames", x=0.01, ha="left", fontsize=11)
+    OUT.mkdir(parents=True, exist_ok=True)
+    out = OUT / f"gcl_{args.detector}_mask_overlay.png"
+    fig.savefig(out, dpi=170)
+    plt.close(fig)
+    if args.compare:
+        print(compare(prep, args.detector))
+    print(f"{out}: {n} frames, masked {mask.mean():.2%} (static dilated {static.mean():.2%}, flagged extra {int(extra.sum())})")
+
+
+if __name__ == "__main__":
+    main()

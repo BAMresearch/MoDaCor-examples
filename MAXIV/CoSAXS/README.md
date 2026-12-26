@@ -55,6 +55,8 @@ python identity_check.py         # sample = empty cell must give exactly zero
 python plot_prototype.py         # calibration check (from the comparison run) and Cell 6 curves
 python ring_check.py             # implied distance per calibrant ring (source of RING_DISTANCE_M)
 python ring_residuals.py         # every ring on the adopted geometry, per reflection and azimuthal sector
+python sample_plane.py           # Cell 6's electrode plane from its current collector's Al (111) ring
+python plot_mask_overlay.py --compare   # GC L's WAXS with the mask on top; shadow test across measurements
 python agbeh_waxs_check.py       # silver behenate d-spacings on WAXS
 python q_scale_fits.py           # both glassy-carbon fits: .poni geometry, ring distances, nominal d (about 3 min)
 python srm_shape.py              # the SRM 3600 shape against its table and against GC L
@@ -90,13 +92,15 @@ its certified table (inside the certified 6.25 %).
 
 | File | Content |
 |---|---|
-| `cosaxs_helpers.py` | Manifest of the measurements; detector distances (`RING_DISTANCE_M`); `.poni` → MoDaCor detector frame; masks (beamline `.edf` ∪ hot pixels from the dark 140550); preprocessing: frames copied unchanged, count times, dark-corrected monitors as `(N,1,1)`, transmissions with their uncertainty sources kept apart |
+| `cosaxs_helpers.py` | Manifest of the measurements, with each one's sample plane (`SAMPLE_Z_M`); detector distances (`RING_DISTANCE_M`); `.poni` → MoDaCor detector frame; masks (beamline `.edf` ∪ hot pixels from the dark 140550); preprocessing: frames copied unchanged, count times, dark-corrected monitors as `(N,1,1)`, transmissions with their uncertainty sources kept apart |
 | `make_pipeline.py` | Writes both pipeline YAMLs. Step blocks substitute whole values only, so every lane's paths are spelled out by this script; edit it, not the YAML |
 | `run_prototype.py` | `run(variant, comparison=...)`: runs a pipeline, writes `work/output/` or `work/output_comparison/` (1D curves, calibration fits, a geometry check of MoDaCor's maps against independent formulas, the systematic budget) and the diagrams |
 | `identity_check.py`, `plot_prototype.py` | The empty-cell identity test; the calibration and Cell 6 plots |
 | `plot_cell_saxs_waxs.py` | Cell 6's corrected SAXS and WAXS on one log-log plot, one frame or the mean of several, with the overlap ratio: `work/output/` |
 | `ring_check.py` | The distance each ring of AgBh, LaB6 (day one) and CeO2, AgBeh (day two) implies, independent of the starting distance; `q_scale_fits.py` turns these into `RING_DISTANCE_M`: `work/ring_check/` |
 | `ring_residuals.py` | Every reflection inside each detector's coverage on the adopted geometry, with ring radii in four azimuthal sectors (beam centre, ellipticity) and a joint fit of distance and λ/a: `work/ring_residuals/` |
+| `sample_plane.py` | Cell 6's sample plane from the Al (111) ring of its current collector, on the calibrant-plane geometry, and the check that the adopted plane puts the ring at its nominal q: `work/sample_plane/` |
+| `plot_mask_overlay.py` | GC L's summed WAXS frames with the pipeline's mask on top, and each pixel's ratio to the azimuthal median at its q, which shows unmasked shadows; `--compare` does the ratio for five measurements: `work/mask_check/` |
 | `data-manifest.json` | The data collection's files, sizes and SHA-256 (`tools/data_repository.py update-manifests MAXIV/CoSAXS`) |
 | `agbeh_waxs_check.py` | The silver behenates' d001 measured on WAXS (q scale from LaB6 and CeO2): day one 5.949 nm, day two 5.846 nm: `work/agbeh_waxs_check/` |
 | `q_scale_fits.py` | Both glassy-carbon fits with the `.poni` geometry, the ring distances (`q_rings`, now the default) and nominal d-spacings; checks that `RING_DISTANCE_M` is up to date: `work/q_scale_fits/` |
@@ -110,14 +114,35 @@ its certified table (inside the certified 6.25 %).
 
 | Role | Scans | Period | Position |
 |---|---|---|---|
-| Sample: Cell 6, run "4-sod-800" | 138261, frames 0–4 (0.1 s) | P3 | Risse |
+| Sample: Cell 6, run "4-sod-800" | 138261, frames 0–4 (0.1 s) | P3 | Risse; electrode 5.5 mm downstream of the calibrant plane |
 | Background: dry empty Risse cell | 140549, frames 0–19 | P3 | Risse |
 | Empty beam: transmission reference, background of both standards | 138048 (100 frames for the ratio, 20 for the detector) | P3 | Risse |
 | GC L (1.0 mm assumed) | 138040, 11 × 1 s | P3 | Risse |
 | SRM 3600 (1.055 mm) | 133767–133769, 15 × 0.1 s | P2a | coin cell |
 | Empty beam P1: P2a transmission reference | 133743–133749 (monitors) | P1 | coin cell |
 
-## Results (22 December 2026)
+## Sample planes
+
+The detector distances are calibrated on calibrants, so the lab origin of each position is the plane where its
+calibrants sat. A measurement whose scatterer sits elsewhere along the beam says so in its preprocessed file, as the
+NeXus translation `/entry/sample/transformations/sample_z` (NXtransformations, along the beam, positive downstream,
+in m). Each geometry lane belongs to one measurement and reads that translation (MoDaCor's
+`XSGeometryFromPixelCoordinates` with a NeXus `sample_z_override`), so the measurement gets its own q, solid angle
+and polarisation maps. The cell's SAXS and WAXS lanes read the same value, because the detectors do not move
+relative to each other. The empty cell is subtracted pixel by pixel and so takes the cell's geometry.
+
+Cell 6's electrode sits **5.5 mm downstream** of the day-two calibrant plane (`sample_plane.py`, 26 Dec). The Risse
+cell is, upstream to downstream: PEEK, adhesive, PET, 300 nm Al, then a steel spring, a spacer, sodium and two
+glass-fibre separators (all with a hole, out of the beam), the active material, a carbon-coated Al foil (10 µm Al),
+300 nm Al, PET, adhesive, PEEK. The rolled foil directly behind the active material gives a sharp, textured
+Al (111) ring that the dry empty cell lacks; on the calibrant-plane geometry it sits at 26.572 nm⁻¹, 1.12 % below
+26.874 nm⁻¹ (a = 0.40495 nm, nominal), which puts it 5.47 mm closer to the detectors. With the adopted 5.5 mm, the
+corrected WAXS shows it at 26.87 nm⁻¹. The value is provisional, about ±0.5 mm (WAXS q scale, beam centre on a
+40° arc, the foil's unknown alloy and stress), until the positions are measured in the lab and triangulated at the
+next beamtime. For Cell 6 it changes WAXS q by 1.1 % and the WAXS solid angle by 2.4 %; SAXS by 0.16 % and 0.3 %.
+The standards are assumed to sit in their calibrant planes.
+
+## Results (22 December 2026, updated 26 December)
 
 - **Identity test passes:** with the empty cell as the sample, SAXS and WAXS are exactly zero.
 - **Units:** the cell result is (dΣ/dΩ)·d in 1/sr, the scattering probability per solid angle, because the
@@ -126,7 +151,8 @@ its certified table (inside the certified 6.25 %).
   LaB6-calibrated WAXS, 1.9 % above 5.838 nm; the day-two batch 5.846 nm. Each detector at each position therefore
   takes its distance from its own calibrant: SAXS 3.4932 / 3.5056 m, WAXS 0.4391 / 0.4557 m (coin cell / Risse).
   The two offsets (12.4 and 16.6 mm) agree to 0.12 % of the SAXS distance.
-- **Rings on that geometry** (`ring_residuals.py`, 23 Dec): every reflection inside the detectors' coverage (AgBh
+- **Rings on that geometry** (`ring_residuals.py`, 23 Dec; this is the q scale at the calibrant plane, see
+  [Sample planes](#sample-planes) for the cell): every reflection inside the detectors' coverage (AgBh
   and AgBeh orders 1–4 on SAXS; LaB6 (100)–(200) to 30 nm⁻¹ and CeO2 (111), (200) on WAXS, the next ones lie
   beyond the mask) is within 0.07 % of its expected q, without a trend over q. On WAXS, ring radii in opposite
   azimuthal sectors agree to within 0.07 % (under half a pixel), so the `.poni` beam centre holds; on SAXS the
@@ -143,8 +169,16 @@ its certified table (inside the certified 6.25 %).
   standards sat at different positions on different days).
 - **Diagnostics** (GC L / SRM 3600): without c 1.059; SRM 3600 on the P1 background 1.055 (but it falls to 0.71 of
   its curve below 0.15 nm⁻¹), without background 1.057; coin-cell distance ±1 % 1.066 / 1.044.
-- SAXS and WAXS of Cell 6 join without an adjustable factor near 4 nm⁻¹; the electrolyte's liquid peak is near
-  15 nm⁻¹.
+- SAXS and WAXS of Cell 6 meet without an adjustable factor, but WAXS lies about 5 % low in the overlap
+  (1.7–4.4 nm⁻¹; WAXS / SAXS median 0.95 for frames 0–4, 0.948 before the cell's sample plane was added). The
+  sample plane moves WAXS intensity down by 2.4 % (solid angle) and its q up by 1.1 % on a steep curve, which nearly
+  cancel there. Candidate causes: the Pilatus sensor and threshold, the Eiger's settings. The electrolyte's liquid
+  peak is near 15 nm⁻¹; the sharp peak at 26.87 nm⁻¹ is Al (111) of the current collector.
+- **WAXS shadow not masked** (26 Dec, `plot_mask_overlay.py`): GC L and CeO2 at the Risse position show a sharp,
+  crescent-shaped shadow on the left of the Pilatus, from about 15 nm⁻¹ outward, where they reach only about 16 % of
+  the intensity at the same q elsewhere; Cell 6 shows it too, the dry empty cell much less. The beamline mask does
+  not cover it, so the WAXS of the cell above about 15 nm⁻¹ is biased low there, and cell minus empty cell is wrong
+  in those pixels. This is the likely cause of the negative points at 29.8–31 nm⁻¹. Not yet corrected.
 
 ## Provisional choices
 
@@ -157,7 +191,9 @@ All are written into every output file (`provenance` attributes) and listed in `
   beamstop diode catches no scattered photons; 30 % of c − 1 as uncertainty. Cells: c of the content only; empty
   cell and empty beam c = 1.
 - Geometry: beam centres and pixel pitch from the day-one `.poni` files, untilted; distances from the calibrant
-  rings (above). `.poni` support in MoDaCor itself: BAMresearch/MoDaCor#169.
+  rings (above). `.poni` support in MoDaCor itself: BAMresearch/MoDaCor#169. Cell 6's sample plane 5.5 mm
+  downstream of the calibrant plane **provisional**; the standards and the empty cell assumed in their calibrant
+  planes.
 - Detector basis: fast axis horizontal. Eiger 450 µm Si; Pilatus 450 µm Si **unconfirmed**; absolute efficiency.
   Polarisation fraction 0.99 **unconfirmed**.
 - GC L thickness 1.0 mm **unconfirmed**.
@@ -169,7 +205,8 @@ All are written into every output file (`provenance` attributes) and listed in `
 
 ## Not yet done
 
-The choice of the production standard; a ring-calibration module with one detector frame and the offset Δz
+The choice of the production standard; a mask for the WAXS shadow (per measurement, or one that covers it in all);
+the measured sample positions (lab, January 2027; triangulation at the next beamtime); a ring-calibration module with one detector frame and the offset Δz
 (M4–M6); content thickness (M3); frame → electrochemistry matching and chunked production (M1, M7); the
 self-absorption bound for WAXS; augmenting T_d from the detectors' scattered photons.
 

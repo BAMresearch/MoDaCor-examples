@@ -106,6 +106,39 @@ def test_write_frame_file_keeps_one_frame(tmp_path):
         assert f["entry"].attrs["frame_index"] == 1
 
 
+def test_sample_plane_is_a_nexus_translation_that_survives_the_frame_split(tmp_path):
+    src = tmp_path / "cell.h5"
+    with h5py.File(src, "w") as f:
+        f.create_dataset("entry/saxs/data", data=np.zeros((2, 3, 4)))
+        ch.write_sample_plane(f.create_group("entry/sample"), 0.0055, "test")
+        f["entry"].attrs["provenance"] = "{}"
+    with h5py.File(write_frame_file(src, 1, tmp_path / "frames"), "r") as f:
+        ds = f["entry/sample/transformations/sample_z"]
+        assert ds[()] == pytest.approx(0.0055)
+        assert ds.attrs["transformation_type"] == "translation" and ds.attrs["units"] == "m"
+        assert list(ds.attrs["vector"]) == [0.0, 0.0, 1.0] and ds.attrs["depends_on"] == "."
+        assert f["entry/sample/depends_on"][()].decode() == "/entry/sample/transformations/sample_z"
+
+
+def test_sample_plane_moves_the_detector_closer():
+    frame = ch.poni_to_frame(PONI)
+    assert ch.frame_at_sample(frame, 0.0055)["det_z"] == pytest.approx(3.43 - 0.0055)
+    assert ch.Variant().sample_z("cell6") == ch.SAMPLE_Z_M["cell6"]
+    assert ch.Variant("plane", sample_z_overrides_m=(("cell6", 0.0),)).sample_z("cell6") == 0.0
+    assert ch.preprocess_settings("cell6", ch.Variant(), "empty_cell") != ch.preprocess_settings(
+        "cell6", ch.Variant("plane", sample_z_overrides_m=(("cell6", 0.0),)), "empty_cell")
+
+
+def test_cell_lanes_share_the_cell_sample_plane():
+    import make_pipeline as mp
+
+    lanes = mp.geometry_block(("srm", "gcl"))["for_each"]
+    assert lanes["cell_saxs"]["sample_plane"] == lanes["cell_waxs"]["sample_plane"]
+    assert lanes["cell_saxs"]["sample_plane"]["source"] == "sample"
+    assert lanes["gcl_saxs"]["sample_plane"]["source"] == "gcl"
+    assert lanes["srm_saxs"]["sample_plane"]["source"] == "srm3600"
+
+
 def test_unsupported_detector_orientation_is_refused():
     with pytest.raises(NotImplementedError):
         ch.poni_to_frame(PONI | {"Detector_config": PONI["Detector_config"] | {"orientation": 2}})
@@ -158,18 +191,24 @@ def test_modacor_geometry_modules_match_independent_formulas(tmp_path, monkeypat
     ch.write_geometry(tmp_path / "geo.h5", frame, {})
     with h5py.File(tmp_path / "mask.h5", "w") as f:
         f.create_dataset("entry/mask/mask", data=np.zeros((40, 60), dtype=np.int8))
-    monkeypatch.setattr(mp, "GEOMETRY_LANES", {"t": ("t_static", "test", "geometry_t", 0.1, 30.0, "log", 20)})
+    sample_z = 0.004  # the measurement's sample plane, 4 mm downstream of the calibrant plane
+    with h5py.File(tmp_path / "measurement.h5", "w") as f:
+        ch.write_sample_plane(f.create_group("entry/sample"), sample_z, "test")
+    monkeypatch.setattr(mp, "GEOMETRY_LANES",
+                        {"t": ("t_static", "test", "geometry_t", "measurement", 0.1, 30.0, "log", 20)})
     pipeline_file = tmp_path / "geometry.yaml"
     pipeline_file.write_text(yaml.safe_dump({"name": "geometry test", "step_blocks": {"g": mp.geometry_block(names=["t"])}}))
     sources = build_sources_from_specs([{"ref": "geometry_t", "type": "hdf", "location": str(tmp_path / "geo.h5")},
-                                        {"ref": "mask_test", "type": "hdf", "location": str(tmp_path / "mask.h5")}])
+                                        {"ref": "mask_test", "type": "hdf", "location": str(tmp_path / "mask.h5")},
+                                        {"ref": "measurement", "type": "hdf",
+                                         "location": str(tmp_path / "measurement.h5")}])
     bundle = run_pipeline_job(pipeline_file, sources=sources).processing_data["t_static"]
 
     def values(name: str, units: str) -> np.ndarray:
         b = bundle[name]
         return np.asarray(ureg.Quantity(np.asarray(b.signal, dtype=float), b.units).to(units).magnitude)
 
-    ref = ch.independent_geometry(frame, (40, 60))
+    ref = ch.independent_geometry(ch.frame_at_sample(frame, sample_z), (40, 60))
     assert values("Q", "1/nm") == pytest.approx(ref["q"], rel=1e-12, abs=1e-12)
     assert values("TwoTheta", "radian") == pytest.approx(ref["two_theta"], rel=1e-12, abs=1e-12)
     assert values("Omega", "sr") == pytest.approx(ref["omega"], rel=1e-12)
@@ -202,7 +241,8 @@ def test_pipeline_lanes_follow_the_calibrants(calibrants):
     checks = [k for k in blocks["scale_sample"]["for_each"] if k.endswith("_check")]
     assert checks == [f"{c}_check" for c in calibrants[1:]]
     # Only the lanes a calibrant needs: the coin-cell geometry belongs to the SRM 3600 alone.
-    assert ("saxs_coin" in blocks["detector_geometry"]["for_each"]) == ("srm" in calibrants)
+    assert ("srm_saxs" in blocks["detector_geometry"]["for_each"]) == ("srm" in calibrants)
+    assert ("gcl_saxs" in blocks["detector_geometry"]["for_each"]) == ("gcl" in calibrants)
     assert ("saxs_srm_background" in blocks["normalize_frames"]["for_each"]) == ("srm" in calibrants)
     assert ("saxs_gcl" in blocks["correct_detector"]["for_each"]) == ("gcl" in calibrants)
 

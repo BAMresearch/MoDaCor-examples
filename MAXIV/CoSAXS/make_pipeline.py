@@ -48,7 +48,10 @@ def description(calibrants: tuple[str, ...]) -> str:
         "the background is subtracted: the dry empty Risse cell for the cell, the day-two (P3) empty beam for the "
         "glassy carbons. The detector frames are converted from the beamline .poni files in preprocessing, with each "
         "detector's distance at each sample position taken from its own calibrant rings (silver behenate d-spacings "
-        "measured on WAXS), because the day-one silver behenate behind the SAXS .poni reads 1.9 % large. " + cal +
+        "measured on WAXS), because the day-one silver behenate behind the SAXS .poni reads 1.9 % large. The lab origin of each "
+        "position is its calibrant plane; each geometry lane reads the sample plane of the measurement it serves from "
+        "that measurement's NeXus transformation /entry/sample/transformations/sample_z, so a cell whose electrode sits "
+        "off the calibrant plane gets its own q, solid angle and polarisation maps, the same plane for SAXS and WAXS. " + cal +
         "The cell result is a scattering probability per solid angle, (dSigma/dOmega) d, in 1/sr, because the "
         "thickness of the cell content is not yet measured (plan milestone M3). Provisional settings are listed in the "
         "plan, section 5, and in cosaxs_helpers.py."
@@ -71,20 +74,25 @@ NORMALIZE_LANES = {
 BASE_NORMALIZE = ("saxs_sample", "waxs_sample", "saxs_background", "waxs_background")
 BASE_CORRECT = ("saxs", "waxs")
 # The lanes each calibrant adds: normalize lanes, its correct lane, its geometry lane.
-CALIBRANT_LANES = {"srm": (("saxs_srm", "saxs_srm_background"), "saxs_srm", "saxs_coin"),
-                   "gcl": (("saxs_gcl", "saxs_gcl_background"), "saxs_gcl", "saxs_risse")}
+CALIBRANT_LANES = {"srm": (("saxs_srm", "saxs_srm_background"), "saxs_srm", "srm_saxs"),
+                   "gcl": (("saxs_gcl", "saxs_gcl_background"), "saxs_gcl", "gcl_saxs")}
+# Geometry lanes, one per measurement and detector, because each measurement has its own sample plane:
+# lane: (processing key, detector, detector frame source, measurement source whose sample plane it uses, bin min,
+# bin max, spacing, number of bins). The SAXS and WAXS lanes of the cell read the same sample plane.
 GEOMETRY_LANES = {
-    "saxs_risse": ("saxs_static", "saxs", "geometry_saxs_risse", 0.05, 4.5, "log", 300),
-    "waxs_risse": ("waxs_static", "waxs", "geometry_waxs_risse", 1.6, 32.0, "linear", 1200),
-    "saxs_coin": ("saxs_coin_static", "saxs", "geometry_saxs_coin", 0.05, 4.5, "log", 300),
+    "cell_saxs": ("saxs_static", "saxs", "geometry_saxs_risse", "sample", 0.05, 4.5, "log", 300),
+    "cell_waxs": ("waxs_static", "waxs", "geometry_waxs_risse", "sample", 1.6, 32.0, "linear", 1200),
+    "gcl_saxs": ("gcl_saxs_static", "saxs", "geometry_saxs_risse", "gcl", 0.05, 4.5, "log", 300),
+    "srm_saxs": ("saxs_coin_static", "saxs", "geometry_saxs_coin", "srm3600", 0.05, 4.5, "log", 300),
 }
+SAMPLE_PLANE_PATH = "/entry/sample/transformations/sample_z"
 # lane: (normalize lane of the measurement, normalize lane of its background, geometry lane, sensor thickness in mm)
 CORRECT_LANES = {
-    "saxs": ("saxs_sample", "saxs_background", "saxs_risse", 0.45),
+    "saxs": ("saxs_sample", "saxs_background", "cell_saxs", 0.45),
     # Provisional: the Pilatus sensor thickness is not confirmed (plan section 8, item 21).
-    "waxs": ("waxs_sample", "waxs_background", "waxs_risse", 0.45),
-    "saxs_gcl": ("saxs_gcl", "saxs_gcl_background", "saxs_risse", 0.45),
-    "saxs_srm": ("saxs_srm", "saxs_srm_background", "saxs_coin", 0.45),
+    "waxs": ("waxs_sample", "waxs_background", "cell_waxs", 0.45),
+    "saxs_gcl": ("saxs_gcl", "saxs_gcl_background", "gcl_saxs", 0.45),
+    "saxs_srm": ("saxs_srm", "saxs_srm_background", "srm_saxs", 0.45),
 }
 CALIBRATIONS = {
     # standard: (processing key, source, reference source, reference intensity units, fit range in 1/nm)
@@ -97,7 +105,7 @@ CALIBRATIONS = {
 
 def lanes(calibrants: tuple[str, ...]) -> tuple[list[str], list[str], list[str]]:
     """The normalize, geometry and correct lanes a pipeline with these calibrants needs."""
-    normalize, correct, geometry = list(BASE_NORMALIZE), list(BASE_CORRECT), ["saxs_risse", "waxs_risse"]
+    normalize, correct, geometry = list(BASE_NORMALIZE), list(BASE_CORRECT), ["cell_saxs", "cell_waxs"]
     for cal in calibrants:
         norm, corr, geo = CALIBRANT_LANES[cal]
         normalize += norm
@@ -169,7 +177,7 @@ def geometry_block(calibrants: tuple[str, ...] = ("srm", "gcl"), names: list[str
     """The geometry lanes these calibrants need, or the lanes ``names`` (tests)."""
     items = {}
     for lane in names if names is not None else lanes(calibrants)[1]:
-        key, det, geo, bmin, bmax, spacing, nbins = GEOMETRY_LANES[lane]
+        key, det, geo, plane_source, bmin, bmax, spacing, nbins = GEOMETRY_LANES[lane]
         d = "/entry/instrument/detector"
         items[lane] = {
             "processing_key": key, "mask_location": f"mask_{det}::/entry/mask/mask",
@@ -178,8 +186,7 @@ def geometry_block(calibrants: tuple[str, ...] = ("srm", "gcl"), names: list[str
             "det_y": f"{geo}::{d}/transformations/det_y", "det_y_units": f"{geo}::{d}/transformations/det_y@units",
             "pixel_fast": f"{geo}::{d}/x_pixel_size", "pixel_fast_units": f"{geo}::{d}/x_pixel_size@units",
             "pixel_slow": f"{geo}::{d}/y_pixel_size", "pixel_slow_units": f"{geo}::{d}/y_pixel_size@units",
-            "sample_z": f"{geo}::/entry/sample/transformations/sample_z",
-            "sample_z_units": f"{geo}::/entry/sample/transformations/sample_z@units",
+            "sample_plane": {"type": "nexus", "source": plane_source, "transform_path": SAMPLE_PLANE_PATH},
             "wavelength": f"{geo}::/entry/sample/beam/incident_wavelength",
             "wavelength_units": f"{geo}::/entry/sample/beam/incident_wavelength@units",
             "bin_min": bmin, "bin_max": bmax, "spacing": spacing, "n_bins": nbins,
@@ -210,7 +217,9 @@ def geometry_block(calibrants: tuple[str, ...] = ("srm", "gcl"), names: list[str
         "scattering_geometry": {"module": "XSGeometryFromPixelCoordinates", "short_title": "Scattering geometry",
                                 "requires_steps": [".pixel_coordinates"], "configuration": {
                                     "with_processing_keys": key,
-                                    "sample_z_source": "${sample_z}", "sample_z_units_source": "${sample_z_units}",
+                                    # The measurement's NeXus sample translation (along the beam, from the
+                                    # calibrant plane of its position).
+                                    "sample_z_override": "${sample_plane}",
                                     "photon_source": "${wavelength}", "photon_units_source": "${wavelength_units}",
                                     **pitch, "detector_normal": [0.0, 0.0, 1.0]}},
         "index_pixels": {"module": "IndexByCoordinate", "short_title": "Index detector pixels by Q",

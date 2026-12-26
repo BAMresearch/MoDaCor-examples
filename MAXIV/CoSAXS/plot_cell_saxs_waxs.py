@@ -22,6 +22,8 @@ import numpy as np
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+import cosaxs_helpers as ch
+
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "work" / "output"
 SAXS_COLOUR, WAXS_COLOUR, TEXT, GRID = "#257de0", "#f47230", "#333333", "#e6e6e6"
@@ -63,7 +65,9 @@ def main(frames: list[int] | None = None) -> None:
     frames, curves = load(frames)
 
     fig, ax = plt.subplots(figsize=(7.2, 4.8))
-    labels = {"saxs": "SAXS (Eiger, 3.51 m)", "waxs": "WAXS (Pilatus, 0.456 m)"}
+    # Sample-to-detector distances of the cell: the calibrated distance minus the cell's sample-plane offset.
+    dist = {det: ch.RING_DISTANCE_M[(det, "risse")] - ch.SAMPLE_Z_M["cell6"] for det in ("saxs", "waxs")}
+    labels = {"saxs": f"SAXS (Eiger, {dist['saxs']:.3f} m)", "waxs": f"WAXS (Pilatus, {dist['waxs']:.3f} m)"}
     omitted = {}
     for det, colour in (("saxs", SAXS_COLOUR), ("waxs", WAXS_COLOUR)):
         q, i, u = curves[det]
@@ -84,10 +88,12 @@ def main(frames: list[int] | None = None) -> None:
     ax.text(np.sqrt(lo_q * hi_q), 0.97, f"overlap\nWAXS / SAXS = {np.median(ratio):.2f}",
             transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=8, color=TEXT)
 
-    # A sharp Bragg peak in the WAXS that the empty cell does not cancel (cell hardware; not identified).
+    # Al (111) of the cell's 10 µm current collector, directly behind the active material: the dry empty cell has no
+    # electrode, so it does not cancel. It sits at its nominal 26.87 1/nm because the cell's sample plane (5.5 mm
+    # downstream of the calibrant plane, sample_plane.py) is in the geometry.
     hi = (qw > 20) & (iw > 0)
     k = np.flatnonzero(hi)[np.argmax(iw[hi])]
-    ax.annotate(f"Bragg peak at {qw[k]:.1f} 1/nm,\nnot cancelled by the empty cell", (qw[k], iw[k]), xytext=(-12, 4),
+    ax.annotate(f"Al (111) at {qw[k]:.2f} 1/nm:\ncurrent collector", (qw[k], iw[k]), xytext=(-12, 4),
                 textcoords="offset points", ha="right", va="center", fontsize=8, color=TEXT)
     floor = 1e-5
     ax.set_ylim(bottom=floor)

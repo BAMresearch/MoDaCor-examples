@@ -63,8 +63,10 @@ PROVISIONAL = {
         "content only (T_content = T_d,cell / T_d,empty cell); the windows get c = 1."
     ),
     "geometry": (
-        "Day-one .poni files, zero tilts; Risse position = .poni distance + 13 mm. Day-two rings suggest more "
-        "(plan §4); not yet calibrated."
+        "Day-one .poni beam centres and pixel sizes, zero tilts; each detector's distance at each sample position from "
+        "its own calibrant rings (22 Dec). The lab origin of a position is its calibrant plane; a measurement whose "
+        "scatterer sits elsewhere along the beam carries that offset as /entry/sample/transformations/sample_z "
+        "(positive downstream), the same for SAXS and WAXS."
     ),
     "detector_basis": (
         "Fast axis horizontal (lab -x), slow axis vertical (lab -y). Only magnitudes and the horizontal axis matter "
@@ -91,6 +93,22 @@ class Measurement:
     thickness_source: str | None = None
     material: dict[str, float] | None = None  # mass fractions, for the scattered-photon factor
     note: str = ""
+    # Sample plane along the beam, relative to the calibrant plane of its position (m, positive downstream). It is
+    # written as the NeXus translation /entry/sample/transformations/sample_z, which both detectors' geometry reads.
+    sample_z_m: float = 0.0
+    sample_z_source: str = "assumed: the calibrant plane of its position"
+
+
+# Sample planes measured so far (sample_plane.py, 26 Dec 2026): Cell 6's electrode from the Al (111) ring of its 10 µm
+# current collector, 26.572 1/nm on the calibrant-plane geometry against 26.874 1/nm for a nominal a = 0.40495 nm.
+# Provisional until the cell and calibrant positions are measured in the lab (January 2027) and triangulated at the
+# next beamtime. About +-0.5 mm: the WAXS q scale (0.07 %), the beam centre (half a pixel on a 40 degree arc) and the
+# foil's unknown alloy and stress.
+SAMPLE_Z_M = {"cell6": 0.0055}
+SAMPLE_Z_SOURCE = {
+    "cell6": ("Al (111) of the 10 um current collector, directly behind the active material, on the day-two "
+              "calibrant-plane WAXS geometry (sample_plane.py, 26 Dec 2026); provisional until measured in the lab"),
+}
 
 
 def frames(n: int, start: int = 0) -> tuple[int, ...]:
@@ -100,12 +118,13 @@ def frames(n: int, start: int = 0) -> tuple[int, ...]:
 MANIFEST: dict[str, Measurement] = {
     "cell6": Measurement(
         "cell6", "sample", (("", 138261, frames(5)),), "P3", "risse",
-        material=ELECTROLYTE,
+        material=ELECTROLYTE, sample_z_m=SAMPLE_Z_M["cell6"], sample_z_source=SAMPLE_Z_SOURCE["cell6"],
         note="Cell 6, run '4-sod-800' (sodiation, 800 mA/g), 9 Dec 16:39 UTC; 0.1 s frames.",
     ),
     "empty_cell": Measurement(
         "empty_cell", "empty_cell", (("", 140549, frames(20)),), "P3", "risse",
-        note="Empty Risse cell, dry; valid for all three Risse cells (maintainer).",
+        note=("Empty Risse cell, dry; valid for all three Risse cells (maintainer). Its frames are subtracted pixel by "
+              "pixel from a cell's, so they take that cell's geometry; its own sample plane is not used."),
     ),
     "empty_beam_p3": Measurement("empty_beam_p3", "empty_beam", (("", 138048, frames(20)),), "P3", "risse"),
     "gcl": Measurement(
@@ -146,7 +165,7 @@ CELL5_STEP = 0.0083
 DARK_SCAN = ("", 140550)
 
 # Bump when the preprocessing logic changes: it is part of every file's fingerprint.
-PREPROCESS_VERSION = "m2.2"
+PREPROCESS_VERSION = "m2.3"
 
 # Detector distances. The beamline .poni files (day one) give the distance at the coin-cell position; the SAXS one
 # was calibrated on the day-one silver behenate AgBh 133766, which reads d001 = 5.949 nm on the LaB6-calibrated WAXS
@@ -184,8 +203,14 @@ class Variant:
     # The SRM 3600's background: the day-two empty beam (maintainer, 22 Dec: the P1 frame over-subtracts at low q).
     srm_background: str = "empty_beam_p3"
 
+    # Sample planes replacing the manifest's, per measurement label (diagnostic), e.g. (("cell6", 0.0),).
+    sample_z_overrides_m: tuple[tuple[str, float], ...] = ()
+
     def offset(self, det: str, position: str) -> float:
         return dict(self.risse_offsets_m if position == "risse" else self.coin_offsets_m)[det]
+
+    def sample_z(self, label: str) -> float:
+        return dict(self.sample_z_overrides_m).get(label, MANIFEST[label].sample_z_m)
 
 
 def fingerprint(settings: Any) -> str:
@@ -245,6 +270,22 @@ def poni_to_frame(poni: dict[str, Any], sample_z_offset_m: float = 0.0) -> dict[
     }
 
 
+def frame_at_sample(frame: dict[str, Any], sample_z_m: float) -> dict[str, Any]:
+    """The frame as seen from a sample moved ``sample_z_m`` downstream of the lab origin (the calibrant plane)."""
+    return frame | {"det_z": frame["det_z"] - sample_z_m}
+
+
+def write_sample_plane(sample: h5py.Group, sample_z_m: float, source: str) -> None:
+    """The sample's position along the beam as a NeXus NXtransformations chain of one translation."""
+    tr = sample.create_group("transformations")
+    tr.attrs["NX_class"] = "NXtransformations"
+    ds = tr.create_dataset("sample_z", data=float(sample_z_m))
+    ds.attrs.update({"units": "m", "transformation_type": "translation", "vector": np.array([0.0, 0.0, 1.0]),
+                     "depends_on": ".", "source": source,
+                     "description": "sample plane relative to the calibrant plane of its position, along the beam"})
+    sample.create_dataset("depends_on", data="/entry/sample/transformations/sample_z")
+
+
 def independent_geometry(frame: dict[str, Any], shape: tuple[int, int]) -> dict[str, np.ndarray]:
     """Per-pixel geometry from the frame by the textbook untilted formulas, independent of MoDaCor's modules.
 
@@ -280,7 +321,6 @@ def write_geometry(path: Path, frame: dict[str, Any], provenance: dict[str, Any]
         det.create_dataset("y_pixel_size", data=frame["pixel_slow"]).attrs["units"] = "m"
         beam = f.create_group("entry/sample/beam")
         beam.create_dataset("incident_wavelength", data=frame["wavelength"]).attrs["units"] = "m"
-        f.create_dataset("entry/sample/transformations/sample_z", data=0.0).attrs["units"] = "m"
         f["entry"].attrs["provenance"] = json.dumps(provenance | {"frame": {k: v for k, v in frame.items()}})
     return path
 
@@ -418,7 +458,7 @@ def preprocess_settings(label: str, variant: Variant, content_reference: str | N
         "version": PREPROCESS_VERSION, "measurement": asdict(m), "references": [asdict(r) for r in refs],
         "period_reference": PERIOD_REFERENCE[m.period], "step_event": STEP_EVENTS.get(m.period),
         "dark": [DARK_I0[r.period] for r in [m, *refs]] + [DARK_IT], "energy_keV": ENERGY_KEV,
-        "scattered_photon_factor": variant.scattered_photon_factor,
+        "scattered_photon_factor": variant.scattered_photon_factor, "sample_z_m": variant.sample_z(label),
         "background_scale": dict(variant.background_scale).get(label, 1.0), "content_reference": content_reference,
     }
 
@@ -519,6 +559,8 @@ def preprocess(label: str, out_dir: Path, *, variant: Variant = Variant(), conte
         _write(sample, "transmission_scattered_photons", _frame_column(t_d * c_sigma), "dimensionless")
         _write(sample, "transmission_step_event", _frame_column(t_a * (step[1] if step else 0.0)), "dimensionless",
                source=step[0] if step else "none")
+        z = variant.sample_z(label)
+        write_sample_plane(sample, z, m.sample_z_source if z == m.sample_z_m else f"diagnostic variant {variant.name}")
         if m.thickness_m is not None:
             _write(sample, "thickness", m.thickness_m, "m", source=m.thickness_source)
         prov = {

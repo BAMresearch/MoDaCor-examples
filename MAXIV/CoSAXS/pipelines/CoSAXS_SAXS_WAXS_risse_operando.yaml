@@ -7,10 +7,13 @@ description: 'M2 prototype for the MAX IV CoSAXS operando beamtime (proposal 202
   cell for the cell, the day-two (P3) empty beam for the glassy carbons. The detector frames are converted from the beamline
   .poni files in preprocessing, with each detector''s distance at each sample position taken from its own calibrant rings
   (silver behenate d-spacings measured on WAXS), because the day-one silver behenate behind the SAXS .poni reads 1.9 % large.
-  The absolute scale is fitted on SRM 3600 (coin-cell position, period P2a) and applied to SAXS and WAXS; this is the production
-  pipeline with one calibration (the comparison of both standards is a separate pipeline). The cell result is a scattering
-  probability per solid angle, (dSigma/dOmega) d, in 1/sr, because the thickness of the cell content is not yet measured (plan
-  milestone M3). Provisional settings are listed in the plan, section 5, and in cosaxs_helpers.py.'
+  The lab origin of each position is its calibrant plane; each geometry lane reads the sample plane of the measurement it
+  serves from that measurement''s NeXus transformation /entry/sample/transformations/sample_z, so a cell whose electrode sits
+  off the calibrant plane gets its own q, solid angle and polarisation maps, the same plane for SAXS and WAXS. The absolute
+  scale is fitted on SRM 3600 (coin-cell position, period P2a) and applied to SAXS and WAXS; this is the production pipeline
+  with one calibration (the comparison of both standards is a separate pipeline). The cell result is a scattering probability
+  per solid angle, (dSigma/dOmega) d, in 1/sr, because the thickness of the cell content is not yet measured (plan milestone
+  M3). Provisional settings are listed in the plan, section 5, and in cosaxs_helpers.py.'
 step_blocks:
   normalize_frames:
     for_each:
@@ -196,7 +199,7 @@ step_blocks:
           reduction: any
   detector_geometry:
     for_each:
-      saxs_risse:
+      cell_saxs:
         processing_key: saxs_static
         mask_location: mask_saxs::/entry/mask/mask
         det_z: geometry_saxs_risse::/entry/instrument/detector/transformations/det_z
@@ -209,15 +212,17 @@ step_blocks:
         pixel_fast_units: geometry_saxs_risse::/entry/instrument/detector/x_pixel_size@units
         pixel_slow: geometry_saxs_risse::/entry/instrument/detector/y_pixel_size
         pixel_slow_units: geometry_saxs_risse::/entry/instrument/detector/y_pixel_size@units
-        sample_z: geometry_saxs_risse::/entry/sample/transformations/sample_z
-        sample_z_units: geometry_saxs_risse::/entry/sample/transformations/sample_z@units
+        sample_plane:
+          type: nexus
+          source: sample
+          transform_path: /entry/sample/transformations/sample_z
         wavelength: geometry_saxs_risse::/entry/sample/beam/incident_wavelength
         wavelength_units: geometry_saxs_risse::/entry/sample/beam/incident_wavelength@units
         bin_min: 0.05
         bin_max: 4.5
         spacing: log
         n_bins: 300
-      waxs_risse:
+      cell_waxs:
         processing_key: waxs_static
         mask_location: mask_waxs::/entry/mask/mask
         det_z: geometry_waxs_risse::/entry/instrument/detector/transformations/det_z
@@ -230,15 +235,17 @@ step_blocks:
         pixel_fast_units: geometry_waxs_risse::/entry/instrument/detector/x_pixel_size@units
         pixel_slow: geometry_waxs_risse::/entry/instrument/detector/y_pixel_size
         pixel_slow_units: geometry_waxs_risse::/entry/instrument/detector/y_pixel_size@units
-        sample_z: geometry_waxs_risse::/entry/sample/transformations/sample_z
-        sample_z_units: geometry_waxs_risse::/entry/sample/transformations/sample_z@units
+        sample_plane:
+          type: nexus
+          source: sample
+          transform_path: /entry/sample/transformations/sample_z
         wavelength: geometry_waxs_risse::/entry/sample/beam/incident_wavelength
         wavelength_units: geometry_waxs_risse::/entry/sample/beam/incident_wavelength@units
         bin_min: 1.6
         bin_max: 32.0
         spacing: linear
         n_bins: 1200
-      saxs_coin:
+      srm_saxs:
         processing_key: saxs_coin_static
         mask_location: mask_saxs::/entry/mask/mask
         det_z: geometry_saxs_coin::/entry/instrument/detector/transformations/det_z
@@ -251,8 +258,10 @@ step_blocks:
         pixel_fast_units: geometry_saxs_coin::/entry/instrument/detector/x_pixel_size@units
         pixel_slow: geometry_saxs_coin::/entry/instrument/detector/y_pixel_size
         pixel_slow_units: geometry_saxs_coin::/entry/instrument/detector/y_pixel_size@units
-        sample_z: geometry_saxs_coin::/entry/sample/transformations/sample_z
-        sample_z_units: geometry_saxs_coin::/entry/sample/transformations/sample_z@units
+        sample_plane:
+          type: nexus
+          source: srm3600
+          transform_path: /entry/sample/transformations/sample_z
         wavelength: geometry_saxs_coin::/entry/sample/beam/incident_wavelength
         wavelength_units: geometry_saxs_coin::/entry/sample/beam/incident_wavelength@units
         bin_min: 0.05
@@ -315,8 +324,7 @@ step_blocks:
         - .pixel_coordinates
         configuration:
           with_processing_keys: *id002
-          sample_z_source: ${sample_z}
-          sample_z_units_source: ${sample_z_units}
+          sample_z_override: ${sample_plane}
           photon_source: ${wavelength}
           photon_units_source: ${wavelength_units}
           pixel_pitch_fast_source: ${pixel_fast}
@@ -351,8 +359,8 @@ step_blocks:
         - normalize_frames.saxs_background.reduce_raw_mask
         map_requires:
         - correct_detector.saxs.subtract_background
-        - detector_geometry.saxs_risse.index_pixels
-        - detector_geometry.saxs_risse.load_mask
+        - detector_geometry.cell_saxs.index_pixels
+        - detector_geometry.cell_saxs.load_mask
         wavelength_source: geometry_saxs_risse::/entry/sample/beam/incident_wavelength
         wavelength_units_source: geometry_saxs_risse::/entry/sample/beam/incident_wavelength@units
         sensor_thickness: 0.45
@@ -365,8 +373,8 @@ step_blocks:
         - normalize_frames.waxs_background.reduce_raw_mask
         map_requires:
         - correct_detector.waxs.subtract_background
-        - detector_geometry.waxs_risse.index_pixels
-        - detector_geometry.waxs_risse.load_mask
+        - detector_geometry.cell_waxs.index_pixels
+        - detector_geometry.cell_waxs.load_mask
         wavelength_source: geometry_waxs_risse::/entry/sample/beam/incident_wavelength
         wavelength_units_source: geometry_waxs_risse::/entry/sample/beam/incident_wavelength@units
         sensor_thickness: 0.45
@@ -379,8 +387,8 @@ step_blocks:
         - normalize_frames.saxs_srm_background.reduce_raw_mask
         map_requires:
         - correct_detector.saxs_srm.subtract_background
-        - detector_geometry.saxs_coin.index_pixels
-        - detector_geometry.saxs_coin.load_mask
+        - detector_geometry.srm_saxs.index_pixels
+        - detector_geometry.srm_saxs.load_mask
         wavelength_source: geometry_saxs_coin::/entry/sample/beam/incident_wavelength
         wavelength_units_source: geometry_saxs_coin::/entry/sample/beam/incident_wavelength@units
         sensor_thickness: 0.45

@@ -139,7 +139,9 @@ def calibrants_of(pipeline_file: Path) -> list[str]:
     return [applied, *(c for c in cals if c != applied)]
 
 
-GEOMETRY_CHECKS = {"saxs_static": "saxs_risse", "waxs_static": "waxs_risse", "saxs_coin_static": "saxs_coin"}  # those present
+# Geometry processing key: (detector frame, measurement whose sample plane it uses); those present are checked.
+GEOMETRY_CHECKS = {"saxs_static": ("saxs_risse", "cell6"), "waxs_static": ("waxs_risse", "cell6"),
+                   "gcl_saxs_static": ("saxs_risse", "gcl"), "saxs_coin_static": ("saxs_coin", "srm3600")}
 
 
 def check_geometry(pd, prep: ch.Prepared, polarisation_fraction: float = 0.99) -> dict[str, dict[str, float]]:
@@ -147,12 +149,12 @@ def check_geometry(pd, prep: ch.Prepared, polarisation_fraction: float = 0.99) -
     from modacor.models.scattering import linear_polarization_factor
 
     out = {}
-    for key, frame_name in GEOMETRY_CHECKS.items():
+    for key, (frame_name, label) in GEOMETRY_CHECKS.items():
         if key not in pd:
             continue
         bundle = pd[key]
         shape = np.asarray(bundle["Q"].signal).shape
-        ref = ch.independent_geometry(prep.frames[frame_name], shape)
+        ref = ch.independent_geometry(ch.frame_at_sample(prep.frames[frame_name], prep.variant.sample_z(label)), shape)
 
         def values(name: str, units: str) -> np.ndarray:
             b = bundle[name]
@@ -161,7 +163,8 @@ def check_geometry(pd, prep: ch.Prepared, polarisation_fraction: float = 0.99) -
         q, tth, psi, omega = values("Q", "1/nm"), values("TwoTheta", "radian"), values("Psi", "radian"), values("Omega", "sr")
         valid = ref["q"] > 1e-3 * ref["q"].max()
         pol = linear_polarization_factor(tth, psi, polarisation_fraction, 0.0)
-        out[frame_name] = {
+        out[key] = {
+            "sample_z_m": prep.variant.sample_z(label),
             "q_max_rel": float(np.max(np.abs(q[valid] / ref["q"][valid] - 1))),
             "two_theta_max_rel": float(np.max(np.abs(tth[valid] / ref["two_theta"][valid] - 1))),
             "cos2_psi_max_abs": float(np.max(np.abs(np.cos(psi[valid]) ** 2 - ref["cos2_psi"][valid]))),

@@ -71,29 +71,29 @@ flowchart TB
     end
     subgraph block_1["detector_geometry (for_each)"]
         direction LR
-        subgraph block_1_item_0["saxs_risse"]
+        subgraph block_1_item_0["cell_saxs"]
             direction TB
-            node_43["detector_geometry.saxs_risse.load_shape: AppendProcessingData<br/>Load detector shape (from the mask)"]
-            node_42["detector_geometry.saxs_risse.load_mask: AppendProcessingData<br/>Load static mask (beamline .edf + dark hot pixels)"]
-            node_44["detector_geometry.saxs_risse.pixel_coordinates: PixelCoordinates3D<br/>Pixel coordinates (frame values from preprocessing)"]
-            node_45["detector_geometry.saxs_risse.scattering_geometry: XSGeometryFromPixelCoordinates<br/>Scattering geometry"]
-            node_41["detector_geometry.saxs_risse.index_pixels: IndexByCoordinate<br/>Index detector pixels by Q"]
+            node_38["detector_geometry.cell_saxs.load_shape: AppendProcessingData<br/>Load detector shape (from the mask)"]
+            node_37["detector_geometry.cell_saxs.load_mask: AppendProcessingData<br/>Load static mask (beamline .edf + dark hot pixels)"]
+            node_39["detector_geometry.cell_saxs.pixel_coordinates: PixelCoordinates3D<br/>Pixel coordinates (frame values from preprocessing)"]
+            node_40["detector_geometry.cell_saxs.scattering_geometry: XSGeometryFromPixelCoordinates<br/>Scattering geometry"]
+            node_36["detector_geometry.cell_saxs.index_pixels: IndexByCoordinate<br/>Index detector pixels by Q"]
         end
-        subgraph block_1_item_1["waxs_risse"]
+        subgraph block_1_item_1["cell_waxs"]
             direction TB
-            node_48["detector_geometry.waxs_risse.load_shape: AppendProcessingData<br/>Load detector shape (from the mask)"]
-            node_47["detector_geometry.waxs_risse.load_mask: AppendProcessingData<br/>Load static mask (beamline .edf + dark hot pixels)"]
-            node_49["detector_geometry.waxs_risse.pixel_coordinates: PixelCoordinates3D<br/>Pixel coordinates (frame values from preprocessing)"]
-            node_50["detector_geometry.waxs_risse.scattering_geometry: XSGeometryFromPixelCoordinates<br/>Scattering geometry"]
-            node_46["detector_geometry.waxs_risse.index_pixels: IndexByCoordinate<br/>Index detector pixels by Q"]
+            node_43["detector_geometry.cell_waxs.load_shape: AppendProcessingData<br/>Load detector shape (from the mask)"]
+            node_42["detector_geometry.cell_waxs.load_mask: AppendProcessingData<br/>Load static mask (beamline .edf + dark hot pixels)"]
+            node_44["detector_geometry.cell_waxs.pixel_coordinates: PixelCoordinates3D<br/>Pixel coordinates (frame values from preprocessing)"]
+            node_45["detector_geometry.cell_waxs.scattering_geometry: XSGeometryFromPixelCoordinates<br/>Scattering geometry"]
+            node_41["detector_geometry.cell_waxs.index_pixels: IndexByCoordinate<br/>Index detector pixels by Q"]
         end
-        subgraph block_1_item_2["saxs_coin"]
+        subgraph block_1_item_2["srm_saxs"]
             direction TB
-            node_38["detector_geometry.saxs_coin.load_shape: AppendProcessingData<br/>Load detector shape (from the mask)"]
-            node_37["detector_geometry.saxs_coin.load_mask: AppendProcessingData<br/>Load static mask (beamline .edf + dark hot pixels)"]
-            node_39["detector_geometry.saxs_coin.pixel_coordinates: PixelCoordinates3D<br/>Pixel coordinates (frame values from preprocessing)"]
-            node_40["detector_geometry.saxs_coin.scattering_geometry: XSGeometryFromPixelCoordinates<br/>Scattering geometry"]
-            node_36["detector_geometry.saxs_coin.index_pixels: IndexByCoordinate<br/>Index detector pixels by Q"]
+            node_48["detector_geometry.srm_saxs.load_shape: AppendProcessingData<br/>Load detector shape (from the mask)"]
+            node_47["detector_geometry.srm_saxs.load_mask: AppendProcessingData<br/>Load static mask (beamline .edf + dark hot pixels)"]
+            node_49["detector_geometry.srm_saxs.pixel_coordinates: PixelCoordinates3D<br/>Pixel coordinates (frame values from preprocessing)"]
+            node_50["detector_geometry.srm_saxs.scattering_geometry: XSGeometryFromPixelCoordinates<br/>Scattering geometry"]
+            node_46["detector_geometry.srm_saxs.index_pixels: IndexByCoordinate<br/>Index detector pixels by Q"]
         end
     end
     subgraph block_2["correct_detector (for_each)"]
@@ -160,8 +160,8 @@ flowchart TB
             node_100["scale_sample.waxs.apply_scale: MultiplyDatabundles<br/>Apply the SRM 3600 scale"]
         end
     end
-    node_100 --> node_0
     node_99 --> node_0
+    node_100 --> node_0
     node_60 --> node_65
     node_65 --> node_64
     node_64 --> node_62
@@ -204,24 +204,24 @@ flowchart TB
     node_79 --> node_77
     node_77 --> node_75
     node_75 --> node_82
+    node_38 --> node_39
+    node_39 --> node_40
+    node_40 --> node_36
     node_43 --> node_44
     node_44 --> node_45
     node_45 --> node_41
     node_48 --> node_49
     node_49 --> node_50
     node_50 --> node_46
-    node_38 --> node_39
-    node_39 --> node_40
-    node_40 --> node_36
     node_66 --> node_15
     node_58 --> node_15
-    node_42 --> node_7
+    node_37 --> node_7
     node_15 --> node_7
-    node_41 --> node_7
+    node_36 --> node_7
     node_7 --> node_12
     node_15 --> node_6
-    node_12 --> node_9
     node_6 --> node_9
+    node_12 --> node_9
     node_9 --> node_14
     node_14 --> node_11
     node_11 --> node_13
@@ -229,13 +229,13 @@ flowchart TB
     node_8 --> node_10
     node_98 --> node_35
     node_90 --> node_35
-    node_47 --> node_27
+    node_42 --> node_27
     node_35 --> node_27
-    node_46 --> node_27
+    node_41 --> node_27
     node_27 --> node_32
     node_35 --> node_26
-    node_32 --> node_29
     node_26 --> node_29
+    node_32 --> node_29
     node_29 --> node_34
     node_34 --> node_31
     node_31 --> node_33
@@ -243,13 +243,13 @@ flowchart TB
     node_28 --> node_30
     node_74 --> node_25
     node_82 --> node_25
-    node_36 --> node_17
+    node_46 --> node_17
     node_25 --> node_17
-    node_37 --> node_17
+    node_47 --> node_17
     node_17 --> node_22
     node_25 --> node_16
-    node_22 --> node_19
     node_16 --> node_19
+    node_22 --> node_19
     node_19 --> node_24
     node_24 --> node_21
     node_21 --> node_23
@@ -258,9 +258,9 @@ flowchart TB
     node_2 --> node_3
     node_20 --> node_5
     node_5 --> node_1
-    node_3 --> node_4
     node_1 --> node_4
-    node_10 --> node_99
+    node_3 --> node_4
     node_4 --> node_99
-    node_30 --> node_100
+    node_10 --> node_99
     node_4 --> node_100
+    node_30 --> node_100
