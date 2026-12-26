@@ -57,6 +57,7 @@ python ring_check.py             # implied distance per calibrant ring (source o
 python ring_residuals.py         # every ring on the adopted geometry, per reflection and azimuthal sector
 python sample_plane.py           # Cell 6's electrode plane from its current collector's Al (111) ring
 python plot_mask_overlay.py --compare   # GC L's WAXS with the mask on top; shadow test across measurements
+python prepare_dawn_masks.py            # NeXus files for drawing a mask per position in DAWN
 python agbeh_waxs_check.py       # silver behenate d-spacings on WAXS
 python q_scale_fits.py           # both glassy-carbon fits: .poni geometry, ring distances, nominal d (about 3 min)
 python srm_shape.py              # the SRM 3600 shape against its table and against GC L
@@ -101,6 +102,7 @@ its certified table (inside the certified 6.25 %).
 | `ring_residuals.py` | Every reflection inside each detector's coverage on the adopted geometry, with ring radii in four azimuthal sectors (beam centre, ellipticity) and a joint fit of distance and λ/a: `work/ring_residuals/` |
 | `sample_plane.py` | Cell 6's sample plane from the Al (111) ring of its current collector, on the calibrant-plane geometry, and the check that the adopted plane puts the ring at its nominal q: `work/sample_plane/` |
 | `plot_mask_overlay.py` | GC L's summed WAXS frames with the pipeline's mask on top, and each pixel's ratio to the azimuthal median at its q, which shows unmasked shadows; `--compare` does the ratio for five measurements: `work/mask_check/` |
+| `prepare_dawn_masks.py` | NeXus files for drawing a mask per sample position and detector in DAWN: summed frames of GC L (Risse) and SRM 3600 (coin cell), the isotropy ratio and the current mask: `work/dawn_masks/` |
 | `data-manifest.json` | The data collection's files, sizes and SHA-256 (`tools/data_repository.py update-manifests MAXIV/CoSAXS`) |
 | `agbeh_waxs_check.py` | The silver behenates' d001 measured on WAXS (q scale from LaB6 and CeO2): day one 5.949 nm, day two 5.846 nm: `work/agbeh_waxs_check/` |
 | `q_scale_fits.py` | Both glassy-carbon fits with the `.poni` geometry, the ring distances (`q_rings`, now the default) and nominal d-spacings; checks that `RING_DISTANCE_M` is up to date: `work/q_scale_fits/` |
@@ -178,7 +180,12 @@ The standards are assumed to sit in their calibrant planes.
   crescent-shaped shadow on the left of the Pilatus, from about 15 nm⁻¹ outward, where they reach only about 16 % of
   the intensity at the same q elsewhere; Cell 6 shows it too, the dry empty cell much less. The beamline mask does
   not cover it, so the WAXS of the cell above about 15 nm⁻¹ is biased low there, and cell minus empty cell is wrong
-  in those pixels. This is the likely cause of the negative points at 29.8–31 nm⁻¹. Not yet corrected.
+  in those pixels. This is the likely cause of the negative points at 29.8–31 nm⁻¹.  The shadow depends on the position: at the coin-cell position, closer to the flight-tube entrance window,
+  SRM 3600's WAXS is nearly unshadowed, and neither SAXS position shows a shadow. Not yet corrected: one mask per
+  position and detector is to be drawn in DAWN from the files `prepare_dawn_masks.py` writes.
+- **Direction-dependent effect in the valid WAXS region** (26 Dec): inside the unshadowed region the ratio to the
+  azimuthal median runs from slightly above 1 at the top of the Pilatus to slightly below 1 at the bottom, at both
+  positions. Not yet explained.
 
 ## Provisional choices
 

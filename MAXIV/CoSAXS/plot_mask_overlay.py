@@ -46,9 +46,10 @@ def effective_mask(prep: ch.Prepared, det: str, flagged: np.ndarray) -> tuple[np
 
 
 def isotropy_ratio(prep: ch.Prepared, det: str, image: np.ndarray, mask: np.ndarray,
-                   polarisation_fraction: float = 0.99, q_step: float | None = None) -> np.ndarray:
+                   polarisation_fraction: float = 0.99, q_step: float | None = None,
+                   position: str = "risse") -> np.ndarray:
     """Each pixel divided by the median of the unmasked pixels at its q, after solid angle and polarisation."""
-    geo = ch.independent_geometry(prep.frames[f"{det}_risse"], ch.SHAPES[det])
+    geo = ch.independent_geometry(prep.frames[f"{det}_{position}"], ch.SHAPES[det])
     corrected = image / (geo["omega"] * geo["polarisation"](polarisation_fraction))
     q = geo["q"]
     step = q_step or (0.002 if det == "saxs" else 0.05)
