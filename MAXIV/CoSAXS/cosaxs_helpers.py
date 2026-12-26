@@ -17,6 +17,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import warnings
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
@@ -39,6 +40,11 @@ DETECTORS = {
 }
 PONI_FILES = {"saxs": PROCESS / "scan-133766_Eiger_3p5m.poni", "waxs": PROCESS / "scan-133760_Pilatus.poni"}
 EDF_MASKS = {"saxs": PROCESS / "scan-133766_Eiger_3p5m.edf", "waxs": PROCESS / "scan-133760_Pilatus.edf"}
+# Masks drawn by hand in DAWN per detector and sample position (maintainer, 26 Dec; import_dawn_masks.py): the
+# unshadowed region depends on where the sample sits, and at the Risse position the WAXS shadow reaches far inside
+# the beamline mask. Not yet in the published data release (version 1.0.0); without them the beamline mask is used.
+DRAWN_MASKS = {(det, position): DATA / "masks" / f"{det}_{position}_drawn_mask.h5"
+               for det in ("saxs", "waxs") for position in ("coin", "risse")}
 SHAPES = {"saxs": (2162, 2068), "waxs": (1475, 1679)}
 
 # Monitor dark offsets per beam period (plan §1): i0 from 133770 (day one) and 138045 (day two); i_t about -8e-5.
@@ -165,7 +171,7 @@ CELL5_STEP = 0.0083
 DARK_SCAN = ("", 140550)
 
 # Bump when the preprocessing logic changes: it is part of every file's fingerprint.
-PREPROCESS_VERSION = "m2.3"
+PREPROCESS_VERSION = "m2.4"
 
 # Detector distances. The beamline .poni files (day one) give the distance at the coin-cell position; the SAXS one
 # was calibrated on the day-one silver behenate AgBh 133766, which reads d001 = 5.949 nm on the LaB6-calibrated WAXS
@@ -357,13 +363,36 @@ def hot_pixels(detector: str, n_frames: int = 200, max_counts_per_frame: float =
                  "hot_pixels": int(hot.sum())}
 
 
-def write_mask(path: Path, detector: str) -> tuple[Path, dict]:
+def read_drawn_mask(detector: str, position: str) -> tuple[np.ndarray | None, dict]:
+    """The mask drawn in DAWN for a detector and position (any nonzero value masked), or None if it is missing."""
+    path = DRAWN_MASKS[(detector, position)]
+    if not path.exists():
+        warnings.warn(f"No drawn mask for {detector} at the {position} position ({path}); using the beamline mask "
+                      "only. The drawn masks are not in data release 1.0.0 (import_dawn_masks.py).", stacklevel=2)
+        return None, {"drawn_mask": None}
+    with h5py.File(path, "r") as f:
+        drawn = f["entry/mask/mask"][()] != 0
+        source = json.loads(f["entry"].attrs.get("provenance", "{}"))
+    if drawn.shape != SHAPES[detector]:
+        raise ValueError(f"{path}: shape {drawn.shape}, expected {SHAPES[detector]}")
+    return drawn, {"drawn_mask": str(path), "drawn_mask_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                   "drawn_mask_source": source}
+
+
+def write_mask(path: Path, detector: str, position: str | None = None) -> tuple[Path, dict]:
+    """The static mask: beamline .edf plus hot pixels from the dark scan, plus the drawn mask of ``position``."""
     beamline = read_edf_mask(EDF_MASKS[detector], SHAPES[detector])
     hot, info = hot_pixels(detector)
     mask = beamline | hot
     stats = info | {"beamline_mask": str(EDF_MASKS[detector]), "beamline_masked_fraction": float(beamline.mean()),
-                    "added_hot_pixels_outside_beamline_mask": int((hot & ~beamline).sum()),
-                    "masked_fraction": float(mask.mean())}
+                    "added_hot_pixels_outside_beamline_mask": int((hot & ~beamline).sum())}
+    if position is not None:
+        drawn, drawn_info = read_drawn_mask(detector, position)
+        stats |= drawn_info | {"position": position}
+        if drawn is not None:
+            stats["added_by_drawn_mask_fraction"] = float((drawn & ~mask).mean())
+            mask = mask | drawn
+    stats["masked_fraction"] = float(mask.mean())
     path.parent.mkdir(parents=True, exist_ok=True)
     with h5py.File(path, "w") as f:
         f.create_dataset("entry/mask/mask", data=mask.astype(np.int8), compression="gzip")
@@ -622,12 +651,22 @@ def prepare(work: Path = HERE / "work", *, variant: Variant = Variant(), overwri
                                                          "basis": PROVISIONAL["detector_basis"]})
             prep.geometry[f"{det}_{position}"] = path
             prep.frames[f"{det}_{position}"] = frame
-        mask_path = work / "calibration" / f"mask_{det}_{fingerprint(MASK_SETTINGS | {'det': det, 'edf': str(EDF_MASKS[det])})}.h5"
-        if overwrite or not mask_path.exists():
-            prep.masks[det], prep.mask_stats[det] = write_mask(mask_path, det)
-        else:
-            prep.masks[det] = mask_path
-            prep.mask_stats[det] = read_provenance(mask_path)
+        # masks[det]: beamline .edf + hot pixels (the calibrant ring checks); masks[f"{det}_{position}"]: plus the
+        # mask drawn for that position (the pipeline).
+        for position in (None, "coin", "risse"):
+            settings = MASK_SETTINGS | {"det": det, "edf": str(EDF_MASKS[det])}
+            name = det
+            if position is not None:
+                drawn = DRAWN_MASKS[(det, position)]
+                settings |= {"position": position, "drawn": str(drawn), "version": PREPROCESS_VERSION,
+                             "drawn_sha256": hashlib.sha256(drawn.read_bytes()).hexdigest() if drawn.exists() else None}
+                name = f"{det}_{position}"
+            mask_path = work / "calibration" / f"mask_{name}_{fingerprint(settings)}.h5"
+            if overwrite or not mask_path.exists():
+                prep.masks[name], prep.mask_stats[name] = write_mask(mask_path, det, position)
+            else:
+                prep.masks[name] = mask_path
+                prep.mask_stats[name] = read_provenance(mask_path)
     for label in labels or list(MANIFEST):
         prep.measurements[label] = preprocess(
             label, work / "preprocessed", variant=variant, overwrite=overwrite,

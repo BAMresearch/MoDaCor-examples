@@ -1,10 +1,11 @@
 """Does the mask cover every shadowed region? GC L's summed detector frames with the mask laid over them.
 
 GC L (138040, 11 x 1 s, Risse position) scatters isotropically and strongly, so shadows of the beamstop, the flight
-tube and the cell holder show as dark regions. The overlay is the mask the pipeline applies to every WAXS frame:
-the static mask (beamline ``.edf`` plus hot pixels from the dark scan), dilated by one pixel as the ``dilate_mask``
-step does, plus pixels the detector flagged in these frames (negative or at least 2**31 counts). Writes
-``work/mask_check/gcl_<detector>_mask_overlay.png``: the whole detector with and without the mask (top), and the
+tube and the cell holder show as dark regions. The overlay is the mask the pipeline applies to every frame at the
+Risse position: the static mask (beamline ``.edf``, hot pixels from the dark scan and the mask drawn for the Risse
+position), dilated by one pixel as the ``dilate_mask`` step does, plus pixels the detector flagged in these frames
+(negative or at least 2**31 counts); ``--beamline-mask`` leaves the drawn mask out, as before 26 December
+(``..._beamline_mask.png``). Writes ``work/mask_check/gcl_<detector>_mask_overlay.png``: the whole detector with and without the mask (top), and the
 same as a ratio to the azimuthal median at each q (bottom). For an isotropic scatterer that ratio is 1 everywhere
 once the solid angle and the polarisation (f = 0.99, provisional) are divided out, so an unmasked shadow shows as a
 region well below 1. The ratio uses the calibrant-plane geometry of the Risse position, where GC L was measured.
@@ -14,7 +15,7 @@ empty cell, Cell 6 and the empty beam side by side, to see whether a shadow is t
 ratio is only a shadow test for isotropic scatterers: rings and textured peaks of the cells show up in it too, and
 the empty beam's air scattering does not come from the sample plane).
 
-Usage: python plot_mask_overlay.py [--scan 138040] [--detector waxs] [--compare]
+Usage: python plot_mask_overlay.py [--scan 138040] [--detector waxs] [--compare] [--beamline-mask]
 """
 
 from __future__ import annotations
@@ -38,9 +39,14 @@ HERE = Path(__file__).resolve().parent
 OUT = HERE / "work" / "mask_check"
 
 
-def effective_mask(prep: ch.Prepared, det: str, flagged: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """The static mask dilated by one pixel (square footprint), and the pixels flagged in the raw frames."""
-    with h5py.File(prep.masks[det], "r") as f:
+def effective_mask(prep: ch.Prepared, det: str, flagged: np.ndarray,
+                   position: str | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """The static mask dilated by one pixel (square footprint), and the pixels flagged in the raw frames.
+
+    With ``position`` the static mask includes the mask drawn for that position (what the pipeline applies);
+    without, it is the beamline ``.edf`` mask plus hot pixels only.
+    """
+    with h5py.File(prep.masks[det if position is None else f"{det}_{position}"], "r") as f:
         static = f["entry/mask/mask"][()].astype(bool)
     return binary_dilation(static, structure=np.ones((3, 3), bool)), flagged & ~static
 
@@ -69,13 +75,13 @@ COMPARE = {"GC L 138040": 138040, "CeO2 138039": 138039, "dry empty cell 140549"
            "empty beam 138048": 138048}
 
 
-def compare(prep: ch.Prepared, det: str) -> Path:
+def compare(prep: ch.Prepared, det: str, position: str | None = "risse") -> Path:
     """The isotropy ratio of several Risse-position measurements side by side, with the mask darkened."""
     fig, axes = plt.subplots(1, len(COMPARE), figsize=(4.6 * len(COMPARE), 4.8), constrained_layout=True)
     shade = ListedColormap(["#000000"])
     for ax, (name, scan) in zip(axes, COMPARE.items()):
         image, flagged = summed_image("", scan, det)
-        static, extra = effective_mask(prep, det, flagged)
+        static, extra = effective_mask(prep, det, flagged, position)
         mask = static | extra
         rim = ax.imshow(isotropy_ratio(prep, det, image, mask), cmap="RdBu_r", vmin=0.6, vmax=1.4,
                         interpolation="nearest", origin="upper")
@@ -86,7 +92,7 @@ def compare(prep: ch.Prepared, det: str) -> Path:
     fig.colorbar(rim, ax=axes, shrink=0.85, label="pixel / azimuthal median at its q")
     fig.suptitle(f"{det.upper()}: ratio to the azimuthal median at each q (solid angle and polarisation divided out); "
                  "mask darkened", x=0.01, ha="left", fontsize=11)
-    out = OUT / f"{det}_isotropy_compare.png"
+    out = OUT / f"{det}_isotropy_compare{'_beamline_mask' if position is None else ''}.png"
     fig.savefig(out, dpi=130)
     plt.close(fig)
     return out
@@ -97,10 +103,13 @@ def main() -> None:
     parser.add_argument("--scan", type=int, default=138040)
     parser.add_argument("--detector", default="waxs", choices=("saxs", "waxs"))
     parser.add_argument("--compare", action="store_true", help="also compare the ratio across measurements")
+    parser.add_argument("--beamline-mask", action="store_true",
+                        help="the beamline .edf mask and hot pixels only, without the mask drawn for the position")
     args = parser.parse_args()
     prep = ch.prepare(HERE / "work", labels=[])
     image, flagged = summed_image("", args.scan, args.detector)
-    static, extra = effective_mask(prep, args.detector, flagged)
+    position = None if args.beamline_mask else "risse"
+    static, extra = effective_mask(prep, args.detector, flagged, position)
     mask = static | extra
     with h5py.File(ch.scan_path("", args.scan, ch.DETECTORS[args.detector]["file_suffix"]), "r") as f:
         n = f[ch.DETECTORS[args.detector]["data"]].shape[0]
@@ -140,14 +149,14 @@ def main() -> None:
     low = ~mask & (ratio < 0.9)
     print(f"unmasked pixels below 0.9 of their q's median: {int(low.sum())} ({low.sum() / (~mask).sum():.2%} of unmasked)")
     fig.suptitle(f"GC L, scan {args.scan}, {args.detector.upper()} ({'Pilatus' if args.detector == 'waxs' else 'Eiger'}): does the mask cover the shadows?\n"
-                 f"mask = static mask (.edf + dark hot pixels) dilated by 1 px, plus {int(extra.sum())} pixels "
+                 f"mask = static mask (.edf + dark hot pixels{'' if position is None else ' + drawn for the Risse position'}) dilated by 1 px, plus {int(extra.sum())} pixels "
                  f"flagged in these frames", x=0.01, ha="left", fontsize=11)
     OUT.mkdir(parents=True, exist_ok=True)
-    out = OUT / f"gcl_{args.detector}_mask_overlay.png"
+    out = OUT / f"gcl_{args.detector}_mask_overlay{'_beamline_mask' if position is None else ''}.png"
     fig.savefig(out, dpi=170)
     plt.close(fig)
     if args.compare:
-        print(compare(prep, args.detector))
+        print(compare(prep, args.detector, position))
     print(f"{out}: {n} frames, masked {mask.mean():.2%} (static dilated {static.mean():.2%}, flagged extra {int(extra.sum())})")
 
 

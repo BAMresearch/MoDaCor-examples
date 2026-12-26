@@ -74,7 +74,7 @@ flowchart TB
         subgraph block_1_item_0["cell_saxs"]
             direction TB
             node_38["detector_geometry.cell_saxs.load_shape: AppendProcessingData<br/>Load detector shape (from the mask)"]
-            node_37["detector_geometry.cell_saxs.load_mask: AppendProcessingData<br/>Load static mask (beamline .edf + dark hot pixels)"]
+            node_37["detector_geometry.cell_saxs.load_mask: AppendProcessingData<br/>Load static mask (beamline .edf + dark hot pixels + mask drawn for the position)"]
             node_39["detector_geometry.cell_saxs.pixel_coordinates: PixelCoordinates3D<br/>Pixel coordinates (frame values from preprocessing)"]
             node_40["detector_geometry.cell_saxs.scattering_geometry: XSGeometryFromPixelCoordinates<br/>Scattering geometry"]
             node_36["detector_geometry.cell_saxs.index_pixels: IndexByCoordinate<br/>Index detector pixels by Q"]
@@ -82,7 +82,7 @@ flowchart TB
         subgraph block_1_item_1["cell_waxs"]
             direction TB
             node_43["detector_geometry.cell_waxs.load_shape: AppendProcessingData<br/>Load detector shape (from the mask)"]
-            node_42["detector_geometry.cell_waxs.load_mask: AppendProcessingData<br/>Load static mask (beamline .edf + dark hot pixels)"]
+            node_42["detector_geometry.cell_waxs.load_mask: AppendProcessingData<br/>Load static mask (beamline .edf + dark hot pixels + mask drawn for the position)"]
             node_44["detector_geometry.cell_waxs.pixel_coordinates: PixelCoordinates3D<br/>Pixel coordinates (frame values from preprocessing)"]
             node_45["detector_geometry.cell_waxs.scattering_geometry: XSGeometryFromPixelCoordinates<br/>Scattering geometry"]
             node_41["detector_geometry.cell_waxs.index_pixels: IndexByCoordinate<br/>Index detector pixels by Q"]
@@ -90,7 +90,7 @@ flowchart TB
         subgraph block_1_item_2["srm_saxs"]
             direction TB
             node_48["detector_geometry.srm_saxs.load_shape: AppendProcessingData<br/>Load detector shape (from the mask)"]
-            node_47["detector_geometry.srm_saxs.load_mask: AppendProcessingData<br/>Load static mask (beamline .edf + dark hot pixels)"]
+            node_47["detector_geometry.srm_saxs.load_mask: AppendProcessingData<br/>Load static mask (beamline .edf + dark hot pixels + mask drawn for the position)"]
             node_49["detector_geometry.srm_saxs.pixel_coordinates: PixelCoordinates3D<br/>Pixel coordinates (frame values from preprocessing)"]
             node_50["detector_geometry.srm_saxs.scattering_geometry: XSGeometryFromPixelCoordinates<br/>Scattering geometry"]
             node_46["detector_geometry.srm_saxs.index_pixels: IndexByCoordinate<br/>Index detector pixels by Q"]
@@ -160,8 +160,8 @@ flowchart TB
             node_100["scale_sample.waxs.apply_scale: MultiplyDatabundles<br/>Apply the SRM 3600 scale"]
         end
     end
-    node_99 --> node_0
     node_100 --> node_0
+    node_99 --> node_0
     node_60 --> node_65
     node_65 --> node_64
     node_64 --> node_62
@@ -213,25 +213,25 @@ flowchart TB
     node_48 --> node_49
     node_49 --> node_50
     node_50 --> node_46
-    node_66 --> node_15
     node_58 --> node_15
-    node_37 --> node_7
+    node_66 --> node_15
     node_15 --> node_7
+    node_37 --> node_7
     node_36 --> node_7
     node_7 --> node_12
     node_15 --> node_6
-    node_6 --> node_9
     node_12 --> node_9
+    node_6 --> node_9
     node_9 --> node_14
     node_14 --> node_11
     node_11 --> node_13
     node_13 --> node_8
     node_8 --> node_10
-    node_98 --> node_35
     node_90 --> node_35
+    node_98 --> node_35
     node_42 --> node_27
-    node_35 --> node_27
     node_41 --> node_27
+    node_35 --> node_27
     node_27 --> node_32
     node_35 --> node_26
     node_26 --> node_29
@@ -260,7 +260,7 @@ flowchart TB
     node_5 --> node_1
     node_1 --> node_4
     node_3 --> node_4
-    node_4 --> node_99
     node_10 --> node_99
-    node_4 --> node_100
+    node_4 --> node_99
     node_30 --> node_100
+    node_4 --> node_100

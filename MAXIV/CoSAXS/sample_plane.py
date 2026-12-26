@@ -61,7 +61,7 @@ def main() -> None:
 
     prep = ch.prepare(HERE / "work", labels=[])
     calibrant_plane = prep.frames["waxs_risse"]
-    with h5py.File(prep.masks["waxs"], "r") as f:
+    with h5py.File(prep.masks["waxs_risse"], "r") as f:
         static = f["entry/mask/mask"][()].astype(bool)
     result = {"al_lattice_parameter_nm": AL_A_NM, "waxs_distance_calibrant_plane_m": calibrant_plane["det_z"],
               "cells": {}}

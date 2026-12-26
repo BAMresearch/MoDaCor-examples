@@ -9,11 +9,13 @@ description: 'M2 prototype for the MAX IV CoSAXS operando beamtime (proposal 202
   (silver behenate d-spacings measured on WAXS), because the day-one silver behenate behind the SAXS .poni reads 1.9 % large.
   The lab origin of each position is its calibrant plane; each geometry lane reads the sample plane of the measurement it
   serves from that measurement''s NeXus transformation /entry/sample/transformations/sample_z, so a cell whose electrode sits
-  off the calibrant plane gets its own q, solid angle and polarisation maps, the same plane for SAXS and WAXS. The absolute
-  scale is fitted on SRM 3600 (coin-cell position, period P2a) and applied to SAXS and WAXS; this is the production pipeline
-  with one calibration (the comparison of both standards is a separate pipeline). The cell result is a scattering probability
-  per solid angle, (dSigma/dOmega) d, in 1/sr, because the thickness of the cell content is not yet measured (plan milestone
-  M3). Provisional settings are listed in the plan, section 5, and in cosaxs_helpers.py.'
+  off the calibrant plane gets its own q, solid angle and polarisation maps, the same plane for SAXS and WAXS. Each geometry
+  lane also loads the mask of its detector and position: the beamline .edf mask, hot pixels from the dark scan and a mask
+  drawn by hand for that position, because the shadows depend on where the sample sits. The absolute scale is fitted on SRM
+  3600 (coin-cell position, period P2a) and applied to SAXS and WAXS; this is the production pipeline with one calibration
+  (the comparison of both standards is a separate pipeline). The cell result is a scattering probability per solid angle,
+  (dSigma/dOmega) d, in 1/sr, because the thickness of the cell content is not yet measured (plan milestone M3). Provisional
+  settings are listed in the plan, section 5, and in cosaxs_helpers.py.'
 step_blocks:
   normalize_frames:
     for_each:
@@ -201,7 +203,7 @@ step_blocks:
     for_each:
       cell_saxs:
         processing_key: saxs_static
-        mask_location: mask_saxs::/entry/mask/mask
+        mask_location: mask_saxs_risse::/entry/mask/mask
         det_z: geometry_saxs_risse::/entry/instrument/detector/transformations/det_z
         det_z_units: geometry_saxs_risse::/entry/instrument/detector/transformations/det_z@units
         det_x: geometry_saxs_risse::/entry/instrument/detector/transformations/det_x
@@ -224,7 +226,7 @@ step_blocks:
         n_bins: 300
       cell_waxs:
         processing_key: waxs_static
-        mask_location: mask_waxs::/entry/mask/mask
+        mask_location: mask_waxs_risse::/entry/mask/mask
         det_z: geometry_waxs_risse::/entry/instrument/detector/transformations/det_z
         det_z_units: geometry_waxs_risse::/entry/instrument/detector/transformations/det_z@units
         det_x: geometry_waxs_risse::/entry/instrument/detector/transformations/det_x
@@ -247,7 +249,7 @@ step_blocks:
         n_bins: 1200
       srm_saxs:
         processing_key: saxs_coin_static
-        mask_location: mask_saxs::/entry/mask/mask
+        mask_location: mask_saxs_coin::/entry/mask/mask
         det_z: geometry_saxs_coin::/entry/instrument/detector/transformations/det_z
         det_z_units: geometry_saxs_coin::/entry/instrument/detector/transformations/det_z@units
         det_x: geometry_saxs_coin::/entry/instrument/detector/transformations/det_x
@@ -280,7 +282,7 @@ step_blocks:
           rank_of_data: 2
       load_mask:
         module: AppendProcessingData
-        short_title: Load static mask (beamline .edf + dark hot pixels)
+        short_title: Load static mask (beamline .edf + dark hot pixels + mask drawn for the position)
         configuration:
           processing_key: ${processing_key}
           databundle_output_key: mask

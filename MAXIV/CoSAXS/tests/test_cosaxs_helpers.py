@@ -199,7 +199,7 @@ def test_modacor_geometry_modules_match_independent_formulas(tmp_path, monkeypat
     pipeline_file = tmp_path / "geometry.yaml"
     pipeline_file.write_text(yaml.safe_dump({"name": "geometry test", "step_blocks": {"g": mp.geometry_block(names=["t"])}}))
     sources = build_sources_from_specs([{"ref": "geometry_t", "type": "hdf", "location": str(tmp_path / "geo.h5")},
-                                        {"ref": "mask_test", "type": "hdf", "location": str(tmp_path / "mask.h5")},
+                                        {"ref": "mask_test_t", "type": "hdf", "location": str(tmp_path / "mask.h5")},
                                         {"ref": "measurement", "type": "hdf",
                                          "location": str(tmp_path / "measurement.h5")}])
     bundle = run_pipeline_job(pipeline_file, sources=sources).processing_data["t_static"]
@@ -253,3 +253,54 @@ def test_written_pipelines_match_the_generator():
 
     for path, cals in ((mp.OUT, (mp.CALIBRANT,)), (mp.COMPARISON_OUT, mp.comparison_calibrants())):
         assert yaml.safe_load(path.read_text()) == mp.pipeline(cals), f"rerun make_pipeline.py ({path.name})"
+
+
+def _drawn_mask_setup(tmp_path, monkeypatch, values):
+    shape = (3, 4)
+    monkeypatch.setitem(ch.SHAPES, "waxs", shape)
+    path = tmp_path / "waxs_risse_drawn_mask.h5"
+    monkeypatch.setitem(ch.DRAWN_MASKS, ("waxs", "risse"), path)
+    if values is not None:
+        with h5py.File(path, "w") as f:
+            f.create_dataset("entry/mask/mask", data=np.asarray(values, dtype=np.int8).reshape(shape))
+    return shape
+
+
+def test_drawn_mask_any_nonzero_value_is_masked(tmp_path, monkeypatch):
+    _drawn_mask_setup(tmp_path, monkeypatch, [0, 1, 2, -1, 0, 0, 5, 0, 0, 0, 0, 127])
+    drawn, info = ch.read_drawn_mask("waxs", "risse")
+    assert drawn.tolist() == [[False, True, True, True], [False, False, True, False], [False, False, False, True]]
+    assert info["drawn_mask_sha256"]
+
+
+def test_missing_drawn_mask_warns_and_falls_back(tmp_path, monkeypatch):
+    _drawn_mask_setup(tmp_path, monkeypatch, None)
+    with pytest.warns(UserWarning, match="beamline mask only"):
+        drawn, info = ch.read_drawn_mask("waxs", "risse")
+    assert drawn is None and info == {"drawn_mask": None}
+
+
+def test_position_mask_combines_beamline_hot_pixels_and_drawn_mask(tmp_path, monkeypatch):
+    shape = _drawn_mask_setup(tmp_path, monkeypatch, [0, 0, 0, 0, 0, 0, 0, 0, 3, 3, 0, 0])
+    beamline = np.zeros(shape, bool)
+    beamline[0, 0] = True
+    hot = np.zeros(shape, bool)
+    hot[1, 1] = True
+    monkeypatch.setattr(ch, "read_edf_mask", lambda path, s: beamline)
+    monkeypatch.setattr(ch, "hot_pixels", lambda det: (hot, {"hot_pixels": 1}))
+    _, plain = ch.write_mask(tmp_path / "plain.h5", "waxs")
+    path, stats = ch.write_mask(tmp_path / "risse.h5", "waxs", "risse")
+    with h5py.File(path, "r") as f:
+        mask = f["entry/mask/mask"][()] != 0
+    assert mask.sum() == 4 and mask[0, 0] and mask[1, 1] and mask[2, 0] and mask[2, 1]
+    assert plain["masked_fraction"] == pytest.approx(2 / 12)
+    assert stats["added_by_drawn_mask_fraction"] == pytest.approx(2 / 12) and stats["position"] == "risse"
+
+
+def test_geometry_lanes_load_the_mask_of_their_position():
+    import make_pipeline as mp
+
+    lanes = mp.geometry_block(names=list(mp.GEOMETRY_LANES))["for_each"]
+    locations = {lane: params["mask_location"] for lane, params in lanes.items()}
+    assert locations == {"cell_saxs": "mask_saxs_risse::/entry/mask/mask", "cell_waxs": "mask_waxs_risse::/entry/mask/mask",
+                         "gcl_saxs": "mask_saxs_risse::/entry/mask/mask", "srm_saxs": "mask_saxs_coin::/entry/mask/mask"}

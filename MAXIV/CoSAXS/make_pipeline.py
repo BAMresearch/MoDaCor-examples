@@ -51,7 +51,9 @@ def description(calibrants: tuple[str, ...]) -> str:
         "measured on WAXS), because the day-one silver behenate behind the SAXS .poni reads 1.9 % large. The lab origin of each "
         "position is its calibrant plane; each geometry lane reads the sample plane of the measurement it serves from "
         "that measurement's NeXus transformation /entry/sample/transformations/sample_z, so a cell whose electrode sits "
-        "off the calibrant plane gets its own q, solid angle and polarisation maps, the same plane for SAXS and WAXS. " + cal +
+        "off the calibrant plane gets its own q, solid angle and polarisation maps, the same plane for SAXS and WAXS. "
+        "Each geometry lane also loads the mask of its detector and position: the beamline .edf mask, hot pixels from "
+        "the dark scan and a mask drawn by hand for that position, because the shadows depend on where the sample sits. " + cal +
         "The cell result is a scattering probability per solid angle, (dSigma/dOmega) d, in 1/sr, because the "
         "thickness of the cell content is not yet measured (plan milestone M3). Provisional settings are listed in the "
         "plan, section 5, and in cosaxs_helpers.py."
@@ -179,8 +181,9 @@ def geometry_block(calibrants: tuple[str, ...] = ("srm", "gcl"), names: list[str
     for lane in names if names is not None else lanes(calibrants)[1]:
         key, det, geo, plane_source, bmin, bmax, spacing, nbins = GEOMETRY_LANES[lane]
         d = "/entry/instrument/detector"
+        position = geo.rsplit("_", 1)[1]  # the mask follows the position: its shadows depend on where the sample sits
         items[lane] = {
-            "processing_key": key, "mask_location": f"mask_{det}::/entry/mask/mask",
+            "processing_key": key, "mask_location": f"mask_{det}_{position}::/entry/mask/mask",
             "det_z": f"{geo}::{d}/transformations/det_z", "det_z_units": f"{geo}::{d}/transformations/det_z@units",
             "det_x": f"{geo}::{d}/transformations/det_x", "det_x_units": f"{geo}::{d}/transformations/det_x@units",
             "det_y": f"{geo}::{d}/transformations/det_y", "det_y_units": f"{geo}::{d}/transformations/det_y@units",
@@ -200,7 +203,7 @@ def geometry_block(calibrants: tuple[str, ...] = ("srm", "gcl"), names: list[str
                                          "signal_location": "${mask_location}", "units_override": "count",
                                          "rank_of_data": 2}},
         "load_mask": {"module": "AppendProcessingData",
-                      "short_title": "Load static mask (beamline .edf + dark hot pixels)",
+                      "short_title": "Load static mask (beamline .edf + dark hot pixels + mask drawn for the position)",
                       "configuration": {"processing_key": "${processing_key}", "databundle_output_key": "mask",
                                         "signal_location": "${mask_location}", "units_override": "dimensionless",
                                         "rank_of_data": 2}},

@@ -12,8 +12,8 @@ Each file ``work/dawn_masks/<position>_<detector>_<specimen>.nxs`` holds:
 - ``/entry/isotropy_ratio``: each pixel divided by the median of the unmasked pixels at its q, after solid angle and
   polarisation (f = 0.99), on the calibrant-plane geometry of the position. For an isotropic scatterer it is 1
   everywhere, so a shadow shows as a region well below 1. NaN where masked or empty;
-- ``/entry/pipeline_mask``: the mask the pipeline applies now (beamline ``.edf`` plus hot pixels from the dark scan,
-  dilated by one pixel, plus the flagged pixels), 1 = masked, as a starting point;
+- ``/entry/beamline_mask``: the beamline ``.edf`` mask plus hot pixels from the dark scan, dilated by one pixel,
+  plus the flagged pixels, 1 = masked, as a starting point (the files of 26 December call it ``pipeline_mask``);
 - ``/entry/instrument/detector`` and ``/entry/instrument/beam``: distance, pixel sizes, beam centre and wavelength
   of the position's calibrant plane (provisional; untilted).
 
@@ -90,8 +90,8 @@ def write(prep: ch.Prepared, position: str, det: str) -> Path:
         nxdata(entry, "isotropy_ratio", ratio.astype(np.float32),
                long_name="pixel / median of the unmasked pixels at its q (solid angle, polarisation f = 0.99 divided "
                          "out); 1 for an isotropic scatterer, < 1 in a shadow")
-        nxdata(entry, "pipeline_mask", mask.astype(np.uint8),
-               long_name="current pipeline mask: 1 = masked (beamline .edf + dark hot pixels, dilated 1 px, + flagged)")
+        nxdata(entry, "beamline_mask", mask.astype(np.uint8),
+               long_name="beamline mask: 1 = masked (beamline .edf + dark hot pixels, dilated 1 px, + flagged)")
         instrument = entry.create_group("instrument")
         instrument.attrs["NX_class"] = "NXinstrument"
         detector = instrument.create_group("detector")

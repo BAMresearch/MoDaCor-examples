@@ -21,6 +21,9 @@ The collection holds exactly what the scripts here read, about 1.1 GB in 83 file
   beamline's `_scientific_metadata.h5` files are left out: nothing here reads them, and their free-text scan
   descriptions name a person.
 - `process/`: the beamline's `.poni` files and `.edf` masks (day-one LaB6 on WAXS, AgBh on SAXS).
+- `masks/`: the masks drawn by hand in DAWN per detector and sample position (`<detector>_<position>_drawn_mask.h5`,
+  `entry/mask/mask`, any nonzero value masked; `import_dawn_masks.py`). **Not in data release 1.0.0** yet; they
+  belong in the next version. Without them the example uses the beamline masks and warns.
 - `SRM3600_table1.dat`: NIST SRM 3600, Table 1 of the certificate (tab-separated, no header, Q in 1/Å, I in
   1/(m sr), i.e. the certified values × 100, and a σ column; here a flat 5 %).
 - `Glassy Carbon L average.dat`: the GC L reference curve, the APS USAXS average the I22 example uses (tab-separated,
@@ -58,6 +61,7 @@ python ring_residuals.py         # every ring on the adopted geometry, per refle
 python sample_plane.py           # Cell 6's electrode plane from its current collector's Al (111) ring
 python plot_mask_overlay.py --compare   # GC L's WAXS with the mask on top; shadow test across measurements
 python prepare_dawn_masks.py            # NeXus files for drawing a mask per position in DAWN
+python import_dawn_masks.py             # the drawn masks into data/masks/ (mask only, gzip)
 python agbeh_waxs_check.py       # silver behenate d-spacings on WAXS
 python q_scale_fits.py           # both glassy-carbon fits: .poni geometry, ring distances, nominal d (about 3 min)
 python srm_shape.py              # the SRM 3600 shape against its table and against GC L
@@ -103,6 +107,7 @@ its certified table (inside the certified 6.25 %).
 | `sample_plane.py` | Cell 6's sample plane from the Al (111) ring of its current collector, on the calibrant-plane geometry, and the check that the adopted plane puts the ring at its nominal q: `work/sample_plane/` |
 | `plot_mask_overlay.py` | GC L's summed WAXS frames with the pipeline's mask on top, and each pixel's ratio to the azimuthal median at its q, which shows unmasked shadows; `--compare` does the ratio for five measurements: `work/mask_check/` |
 | `prepare_dawn_masks.py` | NeXus files for drawing a mask per sample position and detector in DAWN: summed frames of GC L (Risse) and SRM 3600 (coin cell), the isotropy ratio and the current mask: `work/dawn_masks/` |
+| `import_dawn_masks.py` | Copies the masks drawn in DAWN (`work/dawn_masks/*_mask.nxs`, 12–22 MB with the image) into `data/masks/` as the mask alone, gzip-compressed (about 31 KiB), with where each came from |
 | `data-manifest.json` | The data collection's files, sizes and SHA-256 (`tools/data_repository.py update-manifests MAXIV/CoSAXS`) |
 | `agbeh_waxs_check.py` | The silver behenates' d001 measured on WAXS (q scale from LaB6 and CeO2): day one 5.949 nm, day two 5.846 nm: `work/agbeh_waxs_check/` |
 | `q_scale_fits.py` | Both glassy-carbon fits with the `.poni` geometry, the ring distances (`q_rings`, now the default) and nominal d-spacings; checks that `RING_DISTANCE_M` is up to date: `work/q_scale_fits/` |
@@ -137,9 +142,10 @@ Cell 6's electrode sits **5.5 mm downstream** of the day-two calibrant plane (`s
 cell is, upstream to downstream: PEEK, adhesive, PET, 300 nm Al, then a steel spring, a spacer, sodium and two
 glass-fibre separators (all with a hole, out of the beam), the active material, a carbon-coated Al foil (10 µm Al),
 300 nm Al, PET, adhesive, PEEK. The rolled foil directly behind the active material gives a sharp, textured
-Al (111) ring that the dry empty cell lacks; on the calibrant-plane geometry it sits at 26.572 nm⁻¹, 1.12 % below
-26.874 nm⁻¹ (a = 0.40495 nm, nominal), which puts it 5.47 mm closer to the detectors. With the adopted 5.5 mm, the
-corrected WAXS shows it at 26.87 nm⁻¹. The value is provisional, about ±0.5 mm (WAXS q scale, beam centre on a
+Al (111) ring that the dry empty cell lacks; on the calibrant-plane geometry it sits at 26.572 nm⁻¹ with the
+beamline mask, 1.12 % below 26.874 nm⁻¹ (a = 0.40495 nm, nominal), which puts it 5.47 mm closer to the detectors;
+with the mask drawn for the Risse position, which cuts part of the textured arc, at 26.587 nm⁻¹ (5.20 mm). With the
+adopted 5.5 mm, the corrected WAXS shows it at 26.90 nm⁻¹ (+0.1 %). The value is provisional, about ±0.5 mm (WAXS q scale, beam centre on a
 40° arc, the foil's unknown alloy and stress), until the positions are measured in the lab and triangulated at the
 next beamtime. For Cell 6 it changes WAXS q by 1.1 % and the WAXS solid angle by 2.4 %; SAXS by 0.16 % and 0.3 %.
 The standards are assumed to sit in their calibrant planes.
@@ -176,13 +182,18 @@ The standards are assumed to sit in their calibrant planes.
   sample plane moves WAXS intensity down by 2.4 % (solid angle) and its q up by 1.1 % on a steep curve, which nearly
   cancel there. Candidate causes: the Pilatus sensor and threshold, the Eiger's settings. The electrolyte's liquid
   peak is near 15 nm⁻¹; the sharp peak at 26.87 nm⁻¹ is Al (111) of the current collector.
-- **WAXS shadow not masked** (26 Dec, `plot_mask_overlay.py`): GC L and CeO2 at the Risse position show a sharp,
-  crescent-shaped shadow on the left of the Pilatus, from about 15 nm⁻¹ outward, where they reach only about 16 % of
-  the intensity at the same q elsewhere; Cell 6 shows it too, the dry empty cell much less. The beamline mask does
-  not cover it, so the WAXS of the cell above about 15 nm⁻¹ is biased low there, and cell minus empty cell is wrong
-  in those pixels. This is the likely cause of the negative points at 29.8–31 nm⁻¹.  The shadow depends on the position: at the coin-cell position, closer to the flight-tube entrance window,
-  SRM 3600's WAXS is nearly unshadowed, and neither SAXS position shows a shadow. Not yet corrected: one mask per
-  position and detector is to be drawn in DAWN from the files `prepare_dawn_masks.py` writes.
+- **Masks per sample position** (26 Dec): GC L and CeO2 at the Risse position showed a sharp shadow on the left of
+  the Pilatus that the beamline mask did not cover, from about 15 nm⁻¹ outward, where they reach only about 16 % of
+  the intensity at the same q elsewhere (`plot_mask_overlay.py --beamline-mask`). The shadow depends on the
+  position: at the coin-cell position, closer to the flight-tube entrance window, SRM 3600's WAXS is nearly
+  unshadowed, and neither SAXS position shows a shadow. So each detector and position has its own mask, drawn by
+  hand in DAWN (`prepare_dawn_masks.py`, `import_dawn_masks.py`) and combined with the beamline mask and the hot
+  pixels; each measurement takes the mask of its position. At the Risse position the WAXS mask adds 18.8 % of the
+  detector (66.8 % masked in all); inside it 1.9 % of GC L's pixels fall below 0.9 of their q's median, against
+  20 % before. The other three masks add almost nothing. Effect on Cell 6 (mean of frames 0–4): the WAXS is
+  unchanged below 20 nm⁻¹ and 18 % higher at 20–22.5 nm⁻¹, 50–60 % higher at 22.5–27 nm⁻¹; it now ends at
+  27.3 nm⁻¹, where the valid region at the Risse position ends, so the 38 negative points at 30.2–31.4 nm⁻¹ (all in
+  the shadow) are gone. The SRM 3600 scale and the SAXS–WAXS overlap (0.953) do not change.
 - **Direction-dependent effect in the valid WAXS region** (26 Dec): inside the unshadowed region the ratio to the
   azimuthal median runs from slightly above 1 at the top of the Pilatus to slightly below 1 at the bottom, at both
   positions. Not yet explained.
@@ -212,7 +223,7 @@ All are written into every output file (`provenance` attributes) and listed in `
 
 ## Not yet done
 
-The choice of the production standard; a mask for the WAXS shadow (per measurement, or one that covers it in all);
+The choice of the production standard; the drawn masks in a new version of the data release;
 the measured sample positions (lab, January 2027; triangulation at the next beamtime); a ring-calibration module with one detector frame and the offset Δz
 (M4–M6); content thickness (M3); frame → electrochemistry matching and chunked production (M1, M7); the
 self-absorption bound for WAXS; augmenting T_d from the detectors' scattered photons.
