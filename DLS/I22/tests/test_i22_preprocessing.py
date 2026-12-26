@@ -5,6 +5,7 @@ from pathlib import Path
 
 import h5py
 import numpy as np
+import pytest
 import yaml
 from modacor.runner.pipeline import Pipeline
 
@@ -13,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from i22_helpers import (
     COMBINED_PIPELINES,
     WAXS_PIPELINES,
+    calibrated_mean_transmission,
     preprocess_measurement,
     sample_aligned_paths,
     sample_static_paths,
@@ -88,6 +90,7 @@ def test_preprocessing_calibrates_transmission_and_propagates_sem(tmp_path: Path
         + (i0_sem / i0_mean) ** 2
         + (reference_ratio_sem / reference_ratio) ** 2
     )
+    transmission_mean, transmission_mean_sem = calibrated_mean_transmission(measurement, reference)
 
     with h5py.File(output, "r") as h5:
         np.testing.assert_allclose(h5["/entry1/sample/transmission"][..., 0, 0], expected)
@@ -104,6 +107,8 @@ def test_preprocessing_calibrates_transmission_and_propagates_sem(tmp_path: Path
         assert h5["/modacor/calibration/reference_bsdiodes_mean"].attrs["units"] == "count/s"
         assert h5["/modacor/normalization"].attrs["readout_units"] == "count/s"
         assert isinstance(h5.get("/entry1/sample/thickness", getlink=True), h5py.ExternalLink)
+        assert transmission_mean == pytest.approx(float(np.mean(expected)))
+        assert transmission_mean_sem > 0.0
 
     with h5py.File(measurement, "r") as source:
         assert "/entry1/sample/transmission" not in source
@@ -161,6 +166,49 @@ def test_preprocessing_can_record_known_calibration_sample_thickness(tmp_path: P
         assert thickness[()] == 1.0
         assert thickness.attrs["units"] == "mm"
         assert thickness.attrs["source"] == "Known glassy-carbon calibration-sample thickness"
+
+
+def test_preprocessing_can_link_thickness_to_absorption_derived_value(tmp_path: Path) -> None:
+    values = np.zeros((1, 2, 3, 2))
+    values[..., 1] = 2.0
+    measurement = tmp_path / "measurement.nxs"
+    reference = tmp_path / "open_beam.nxs"
+    expected_thickness_m = 50.0e-6
+    coefficient_m_inv = 10_000.0
+    transmission = np.exp(-coefficient_m_inv * expected_thickness_m)
+    _write_measurement(
+        measurement,
+        bsdiodes=values * (2.0 * transmission),
+        i0=values,
+    )
+    _write_measurement(reference, bsdiodes=values * 2.0, i0=values)
+
+    output = preprocess_measurement(
+        measurement,
+        tmp_path / "preprocessed",
+        transmission_reference_file=reference,
+        sample_thickness=50.0,
+        sample_thickness_units="um",
+        sample_thickness_source="Nominal test thickness",
+        sample_linear_attenuation_coefficient=coefficient_m_inv,
+        sample_linear_attenuation_coefficient_units="1/m",
+        sample_linear_attenuation_coefficient_source="Test coefficient",
+    )
+
+    with h5py.File(output, "r") as h5:
+        sample = h5["/entry1/sample"]
+        assert isinstance(sample.get("thickness", getlink=True), h5py.SoftLink)
+        assert sample.get("thickness", getlink=True).path == "/entry1/sample/thickness_by_absorption"
+        assert sample["thickness_nominal"][()] == 50.0
+        assert sample["thickness_nominal"].attrs["units"] == "um"
+        assert sample["thickness_nominal"].attrs["source"] == "Nominal test thickness"
+        assert sample["thickness"][()] == pytest.approx(expected_thickness_m)
+        assert sample["thickness_by_absorption"].attrs["units"] == "m"
+        assert sample["thickness_by_absorption_sem"][()] >= 0.0
+        coefficient = h5["/modacor/calibration/sample_linear_attenuation_coefficient"]
+        assert coefficient[()] == coefficient_m_inv
+        assert coefficient.attrs["units"] == "1/m"
+        assert coefficient.attrs["source"] == "Test coefficient"
 
 
 def test_operational_pipelines_normalize_time_before_transmission_and_flux() -> None:

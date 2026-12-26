@@ -13,6 +13,7 @@ import h5py
 import numpy as np
 import yaml
 
+from modacor import ureg
 from modacor.client import SourceBufferClient
 from modacor.io.chunking import (
     AxisSelector,
@@ -36,7 +37,7 @@ WAXS_PIPELINES = {
 COMBINED_PIPELINES = {
     "usaxs_saxs_waxs": "I22_SAXS_WAXS_solids_operando.yaml",
 }
-PREPROCESSING_VERSION = "2026-10-06-i22-flux-units-v9"
+PREPROCESSING_VERSION = "2026-10-11-i22-absorption-thickness-v10"
 BSDIODES_CHANNEL = 1
 I0_CHANNEL = 1
 FLUX_UNITS = "count/s"
@@ -154,6 +155,62 @@ def _reference_readout_statistics(
     return mean, sem, int(samples.size)
 
 
+def calibrated_mean_transmission(
+    master_file: str | Path,
+    transmission_reference_file: str | Path,
+) -> tuple[float, float]:
+    """Return scan-mean calibrated transmission and its propagated SEM.
+
+    Per-frame diode/I0 measurement errors are treated as independent, while
+    the open-beam reference error is retained as one shared calibration term.
+    """
+
+    master_file = Path(master_file).resolve()
+    transmission_reference_file = Path(transmission_reference_file).resolve()
+    with h5py.File(transmission_reference_file, "r") as reference:
+        reference_diode_mean, reference_diode_sem, _ = _reference_readout_statistics(
+            reference, "/entry1/bsdiodes/data", channel=BSDIODES_CHANNEL
+        )
+        reference_i0_mean, reference_i0_sem, _ = _reference_readout_statistics(
+            reference, "/entry1/I0/data", channel=I0_CHANNEL
+        )
+    if reference_diode_mean == 0.0 or reference_i0_mean == 0.0:
+        raise ValueError("The transmission-reference readout means must be non-zero.")
+    reference_ratio = reference_diode_mean / reference_i0_mean
+    reference_ratio_sem = abs(reference_ratio) * np.hypot(
+        reference_diode_sem / reference_diode_mean,
+        reference_i0_sem / reference_i0_mean,
+    )
+
+    with h5py.File(master_file, "r") as source:
+        leading_shape = tuple(source[DETECTOR_DATASETS["SAXS"]].shape[:-2])
+        diode_mean, _, diode_sem, _ = _readout_statistics(
+            source, "/entry1/bsdiodes/data", channel=BSDIODES_CHANNEL, leading_shape=leading_shape
+        )
+        i0_mean, _, i0_sem, _ = _readout_statistics(
+            source, "/entry1/I0/data", channel=I0_CHANNEL, leading_shape=leading_shape
+        )
+    if np.any(diode_mean == 0.0) or np.any(i0_mean == 0.0):
+        raise ValueError("Measurement readout means must be non-zero when calculating transmission.")
+
+    transmission = (diode_mean / i0_mean) / reference_ratio
+    transmission_measurement_sem = np.abs(transmission) * np.hypot(
+        diode_sem / diode_mean,
+        i0_sem / i0_mean,
+    )
+    transmission_mean = float(np.mean(transmission))
+    transmission_mean_measurement_sem = float(
+        np.sqrt(np.sum(transmission_measurement_sem**2)) / transmission_measurement_sem.size
+    )
+    transmission_mean_reference_sem = abs(transmission_mean) * (
+        reference_ratio_sem / abs(reference_ratio)
+    )
+    transmission_mean_sem = float(
+        np.hypot(transmission_mean_measurement_sem, transmission_mean_reference_sem)
+    )
+    return transmission_mean, transmission_mean_sem
+
+
 def _preprocessing_config(
     *,
     absolute_intensity_factor: float,
@@ -161,6 +218,9 @@ def _preprocessing_config(
     sample_thickness: float | None,
     sample_thickness_units: str | None,
     sample_thickness_source: str | None,
+    sample_linear_attenuation_coefficient: float | None,
+    sample_linear_attenuation_coefficient_units: str | None,
+    sample_linear_attenuation_coefficient_source: str | None,
 ) -> dict[str, Any]:
     if not np.isfinite(absolute_intensity_factor) or absolute_intensity_factor <= 0:
         raise ValueError("absolute_intensity_factor must be a positive finite number.")
@@ -173,6 +233,9 @@ def _preprocessing_config(
         "sample_thickness": sample_thickness,
         "sample_thickness_units": sample_thickness_units,
         "sample_thickness_source": sample_thickness_source,
+        "sample_linear_attenuation_coefficient": sample_linear_attenuation_coefficient,
+        "sample_linear_attenuation_coefficient_units": sample_linear_attenuation_coefficient_units,
+        "sample_linear_attenuation_coefficient_source": sample_linear_attenuation_coefficient_source,
     }
 
 
@@ -200,9 +263,18 @@ def preprocess_measurement(
     sample_thickness: float | None = None,
     sample_thickness_units: str | None = None,
     sample_thickness_source: str | None = None,
+    sample_linear_attenuation_coefficient: float | None = None,
+    sample_linear_attenuation_coefficient_units: str | None = None,
+    sample_linear_attenuation_coefficient_source: str | None = None,
     overwrite: bool = False,
 ) -> Path:
-    """Reshape frame metadata while leaving detector images in their original files."""
+    """Reshape frame metadata while leaving detector images in their original files.
+
+    When a sample linear attenuation coefficient is supplied, ``sample_thickness``
+    is retained as ``thickness_nominal`` and a scalar apparent thickness is
+    derived from the scan-mean transmission using Beer--Lambert's law.
+    ``thickness`` is then a soft link to ``thickness_by_absorption``.
+    """
 
     master_file = Path(master_file).resolve()
     output_file = Path(output_dir) / f"{master_file.stem}_modacor.nxs"
@@ -214,11 +286,33 @@ def preprocess_measurement(
         sample_thickness=sample_thickness,
         sample_thickness_units=sample_thickness_units,
         sample_thickness_source=sample_thickness_source,
+        sample_linear_attenuation_coefficient=sample_linear_attenuation_coefficient,
+        sample_linear_attenuation_coefficient_units=sample_linear_attenuation_coefficient_units,
+        sample_linear_attenuation_coefficient_source=sample_linear_attenuation_coefficient_source,
     )
     if (sample_thickness is None) != (sample_thickness_units is None):
         raise ValueError("sample_thickness and sample_thickness_units must be provided together.")
     if sample_thickness is not None and (not np.isfinite(sample_thickness) or sample_thickness <= 0):
         raise ValueError("sample_thickness must be a positive finite number.")
+    coefficient_requested = sample_linear_attenuation_coefficient is not None
+    if coefficient_requested != (sample_linear_attenuation_coefficient_units is not None):
+        raise ValueError(
+            "sample_linear_attenuation_coefficient and its units must be provided together."
+        )
+    if coefficient_requested and sample_thickness is None:
+        raise ValueError(
+            "sample_thickness must provide the nominal thickness when deriving thickness from absorption."
+        )
+    linear_attenuation_m_inv = None
+    if coefficient_requested:
+        linear_attenuation_m_inv = float(
+            ureg.Quantity(
+                sample_linear_attenuation_coefficient,
+                str(sample_linear_attenuation_coefficient_units),
+            ).to("1/m").magnitude
+        )
+        if not np.isfinite(linear_attenuation_m_inv) or linear_attenuation_m_inv <= 0:
+            raise ValueError("sample_linear_attenuation_coefficient must be positive and finite.")
     signature = _preprocessing_signature(config)
     if not _needs_rewrite(output_file, overwrite=overwrite, expected_signature=signature):
         return output_file
@@ -252,11 +346,41 @@ def preprocess_measurement(
         if np.any(diode_mean == 0.0) or np.any(i0_mean == 0.0):
             raise ValueError("Measurement readout means must be non-zero when calculating transmission.")
         transmission = (diode_mean / i0_mean) / reference_ratio
-        transmission_sem = np.abs(transmission) * np.sqrt(
-            (diode_sem / diode_mean) ** 2
-            + (i0_sem / i0_mean) ** 2
-            + (reference_ratio_sem / reference_ratio) ** 2
+        transmission_measurement_sem = np.abs(transmission) * np.hypot(
+            diode_sem / diode_mean,
+            i0_sem / i0_mean,
         )
+        transmission_reference_sem = np.abs(transmission) * (
+            reference_ratio_sem / abs(reference_ratio)
+        )
+        transmission_sem = np.hypot(transmission_measurement_sem, transmission_reference_sem)
+        transmission_mean = float(np.mean(transmission))
+        transmission_mean_measurement_sem = float(
+            np.sqrt(np.sum(transmission_measurement_sem**2)) / transmission_measurement_sem.size
+        )
+        # The open-beam calibration is common to every frame, so its uncertainty
+        # does not average down with the number of frames in this measurement.
+        transmission_mean_reference_sem = abs(transmission_mean) * (
+            reference_ratio_sem / abs(reference_ratio)
+        )
+        transmission_mean_sem = float(
+            np.hypot(transmission_mean_measurement_sem, transmission_mean_reference_sem)
+        )
+        thickness_by_absorption = None
+        thickness_by_absorption_sem = None
+        if linear_attenuation_m_inv is not None:
+            if 0.0 < transmission_mean < 1.0:
+                thickness_by_absorption = -np.log(transmission_mean) / linear_attenuation_m_inv
+                thickness_by_absorption_sem = (
+                    transmission_mean_sem / (linear_attenuation_m_inv * transmission_mean)
+                )
+            else:
+                # A calibrated transmission outside the Beer--Lambert domain is
+                # diagnostic of drift or the sample leaving the beam. Preserve
+                # that information as NaN instead of inventing a negative or
+                # clipped thickness for absolute-intensity normalization.
+                thickness_by_absorption = np.nan
+                thickness_by_absorption_sem = np.nan
         count_times = {}
         for detector, path in {
             "SAXS": "/entry1/instrument/detector/count_time",
@@ -286,7 +410,13 @@ def preprocess_measurement(
         sample.attrs.setdefault("NX_class", "NXsample")
         for child in sample_children:
             if child not in {"transmission", "transmission_sem"} and not (
-                child == "thickness" and sample_thickness is not None
+                child in {
+                    "thickness",
+                    "thickness_nominal",
+                    "thickness_by_absorption",
+                    "thickness_by_absorption_sem",
+                }
+                and sample_thickness is not None
             ):
                 sample[child] = h5py.ExternalLink(relative_master, f"/entry1/sample/{child}")
         target.attrs.update(
@@ -345,6 +475,31 @@ def preprocess_measurement(
         _write_dataset(calibration, "reference_i0_mean", reference_i0_mean, units=FLUX_UNITS)
         _write_dataset(calibration, "reference_i0_sem", reference_i0_sem, units=FLUX_UNITS)
         _write_dataset(calibration, "reference_i0_n_valid", reference_i0_count)
+        if linear_attenuation_m_inv is not None:
+            _write_dataset(
+                calibration,
+                "sample_linear_attenuation_coefficient",
+                linear_attenuation_m_inv,
+                units="1/m",
+                source=(
+                    sample_linear_attenuation_coefficient_source
+                    or "Configured sample linear attenuation coefficient"
+                ),
+            )
+            _write_dataset(
+                calibration,
+                "transmission_mean_for_thickness",
+                transmission_mean,
+                units="dimensionless",
+                source="Mean of frame-wise calibrated sample transmission",
+            )
+            _write_dataset(
+                calibration,
+                "transmission_mean_for_thickness_sem",
+                transmission_mean_sem,
+                units="dimensionless",
+                source="Propagated SEM of the mean calibrated sample transmission",
+            )
         _write_dataset(
             sample,
             "transmission",
@@ -353,7 +508,7 @@ def preprocess_measurement(
             long_name="Sample transmission derived from calibrated bsdiodes/I0 readouts",
         )
         _write_dataset(sample, "transmission_sem", _detector_divisor(transmission_sem), units="dimensionless")
-        if sample_thickness is not None:
+        if sample_thickness is not None and linear_attenuation_m_inv is None:
             _write_dataset(
                 sample,
                 "thickness",
@@ -361,6 +516,31 @@ def preprocess_measurement(
                 units=str(sample_thickness_units),
                 source=sample_thickness_source or "Known glassy-carbon calibration-sample thickness",
             )
+        elif sample_thickness is not None:
+            _write_dataset(
+                sample,
+                "thickness_nominal",
+                np.asarray(sample_thickness, dtype=float),
+                units=str(sample_thickness_units),
+                source=sample_thickness_source or "Nominal sample thickness",
+            )
+            _write_dataset(
+                sample,
+                "thickness_by_absorption",
+                np.asarray(thickness_by_absorption, dtype=float),
+                units="m",
+                long_name="Apparent sample thickness derived from X-ray absorption",
+                formula="-ln(mean(transmission)) / linear_attenuation_coefficient",
+                invalid_when="mean transmission is outside the open interval (0, 1)",
+            )
+            _write_dataset(
+                sample,
+                "thickness_by_absorption_sem",
+                np.asarray(thickness_by_absorption_sem, dtype=float),
+                units="m",
+                long_name="Propagated SEM of absorption-derived sample thickness",
+            )
+            sample["thickness"] = h5py.SoftLink("/entry1/sample/thickness_by_absorption")
         for detector, (values, units) in count_times.items():
             _write_dataset(normalization, f"{detector.lower()}_count_time", _detector_divisor(values), units=units)
     temporary.replace(output_file)

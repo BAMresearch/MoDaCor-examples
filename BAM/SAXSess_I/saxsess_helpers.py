@@ -151,8 +151,17 @@ def required_tiff_ids(metadata: pd.DataFrame) -> set[str]:
     }
 
 
-def validate_source_files(metadata: pd.DataFrame, raw_dir: str | Path) -> None:
-    """Require exactly the TIFF dependency closure named by the workbook."""
+def validate_source_files(
+    metadata: pd.DataFrame,
+    raw_dir: str | Path,
+    *,
+    allow_unreferenced_tiffs: bool = False,
+) -> None:
+    """Require the workbook's TIFF inputs; optionally allow other acquisitions.
+
+    Reference packages remain strict by default. Working acquisition folders can
+    contain additional TIFFs without changing the workbook's dependency closure.
+    """
 
     raw_dir = Path(raw_dir)
     expected = required_tiff_ids(metadata)
@@ -161,7 +170,7 @@ def validate_source_files(metadata: pd.DataFrame, raw_dir: str | Path) -> None:
     unexpected = sorted(available.difference(expected))
     if missing:
         raise FileNotFoundError(f"Missing TIFF inputs: {', '.join(missing)}")
-    if unexpected:
+    if unexpected and not allow_unreferenced_tiffs:
         raise ValueError(
             f"Unreferenced TIFF inputs should not be packaged: {', '.join(unexpected)}"
         )
@@ -270,13 +279,21 @@ def preprocess_measurements(
     raw_dir: str | Path,
     static_config: str | Path,
     output_dir: str | Path,
+    allow_unreferenced_tiffs: bool = False,
+    filename_template: str = "{measurement_id}.h5",
 ) -> dict[str, Path]:
-    """Convert the TIFF acquisition set into MoDaCor-readable HDF5 sources."""
+    """Convert the TIFF acquisition set into MoDaCor-readable HDF5 sources.
+
+    The optional filename template supports existing acquisition naming schemes
+    such as ``{measurement_id}_raw.hdf5``. It must produce a single filename.
+    """
 
     raw_dir = Path(raw_dir)
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
-    validate_source_files(metadata, raw_dir)
+    validate_source_files(
+        metadata, raw_dir, allow_unreferenced_tiffs=allow_unreferenced_tiffs
+    )
     config = yaml.safe_load(Path(static_config).read_text(encoding="utf-8"))
 
     wavelength = _base_data(config, "wavelength")
@@ -328,20 +345,35 @@ def preprocess_measurements(
             units="dimensionless",
         )
 
-    def overall_transmission(
-        measurement_id: str, active: set[str] | None = None
-    ) -> BaseData:
+    def overall_transmission(measurement_id: str) -> BaseData:
+        """Return the direct foil ratio to the empty-chamber root.
+
+        Computing this from the two primitive count totals retains the physical
+        background-chain traceability without treating adjacent ratios as
+        independent. Intermediate foil counts cancel algebraically.
+        """
+
         if measurement_id in transmission_cache:
             return transmission_cache[measurement_id]
-        active = set() if active is None else active
-        if measurement_id in active:
-            raise ValueError(f"Cycle in background chain at {measurement_id}")
-        active.add(measurement_id)
         row = indexed.loc[measurement_id]
-        value = local_transmission(measurement_id)
-        if row["background_id"]:
-            value = value * overall_transmission(row["background_id"], active)
-        active.remove(measurement_id)
+        root_id = root_measurement(measurement_id)
+        if measurement_id == root_id:
+            value = BaseData(
+                signal=1.0,
+                uncertainties={UNCERTAINTY_KEY: 0.0},
+                units="dimensionless",
+            )
+            transmission_cache[measurement_id] = value
+            return value
+        child_counts = integral(row["transmission_id"])
+        root_counts = integral(indexed.loc[root_id, "transmission_id"])
+        signal = child_counts / root_counts
+        uncertainty = signal * np.sqrt(1.0 / child_counts + 1.0 / root_counts)
+        value = BaseData(
+            signal=signal,
+            uncertainties={UNCERTAINTY_KEY: uncertainty},
+            units="dimensionless",
+        )
         transmission_cache[measurement_id] = value
         return value
 
@@ -371,13 +403,25 @@ def preprocess_measurements(
         root_id = root_measurement(measurement_id)
         root_transmission_id = indexed.loc[root_id, "transmission_id"]
         root_counts = integral(root_transmission_id)
+        transmission_id = row["transmission_id"]
+        transmitted_counts = integral(transmission_id)
+        transmission_frame_count = stack(transmission_id).shape[0]
+        transmission_exposure = exposure_time * transmission_frame_count
         relative_flux = (
             BaseData(
                 signal=root_counts,
                 uncertainties={UNCERTAINTY_KEY: np.sqrt(root_counts)},
-                units="AFU",
+                units="count",
             )
-            / exposure_time
+            / transmission_exposure
+        )
+        transmitted_flux = (
+            BaseData(
+                signal=transmitted_counts,
+                uncertainties={UNCERTAINTY_KEY: np.sqrt(transmitted_counts)},
+                units="count",
+            )
+            / transmission_exposure
         )
 
         thickness_value = row.get("thickness_m", np.nan)
@@ -394,7 +438,10 @@ def preprocess_measurements(
             units="m",
         )
 
-        output = (output_dir / f"{measurement_id}.h5").resolve()
+        output_name = filename_template.format(measurement_id=measurement_id)
+        if not output_name or Path(output_name).name != output_name:
+            raise ValueError("filename_template must produce a single non-empty filename.")
+        output = (output_dir / output_name).resolve()
         with h5py.File(output, "w") as h5_file:
             entry = h5_file.create_group("entry")
             entry.attrs.update(
@@ -512,7 +559,11 @@ def preprocess_measurements(
                 "transmission",
                 overall_transmission(measurement_id),
                 attrs={
-                    "description": "Product of foil ratios along the background chain"
+                    "description": (
+                        "Direct foil ratio to the empty-chamber root; equivalent "
+                        "to the chained transmission with correlated intermediate "
+                        "measurements cancelled"
+                    )
                 },
             )
             _write_base_data(
@@ -528,7 +579,22 @@ def preprocess_measurements(
                 "relative_flux",
                 relative_flux,
                 attrs={
-                    "description": f"Foil fluorescence of root measurement {root_id}"
+                    "description": (
+                        f"Foil fluorescence rate of root measurement {root_id}, "
+                        f"integrated over {transmission_frame_count} frames"
+                    )
+                },
+            )
+            _write_base_data(
+                beam,
+                "transmitted_flux",
+                transmitted_flux,
+                attrs={
+                    "description": (
+                        f"Direct foil fluorescence rate for transmission measurement "
+                        f"{transmission_id}, integrated over "
+                        f"{transmission_frame_count} frames"
+                    )
                 },
             )
             _write_base_data(beam, "incident_wavelength", wavelength)
