@@ -151,8 +151,17 @@ def required_tiff_ids(metadata: pd.DataFrame) -> set[str]:
     }
 
 
-def validate_source_files(metadata: pd.DataFrame, raw_dir: str | Path) -> None:
-    """Require exactly the TIFF dependency closure named by the workbook."""
+def validate_source_files(
+    metadata: pd.DataFrame,
+    raw_dir: str | Path,
+    *,
+    allow_unreferenced_tiffs: bool = False,
+) -> None:
+    """Require the workbook's TIFF inputs; optionally allow other acquisitions.
+
+    Reference packages remain strict by default. Working acquisition folders can
+    contain additional TIFFs without changing the workbook's dependency closure.
+    """
 
     raw_dir = Path(raw_dir)
     expected = required_tiff_ids(metadata)
@@ -161,7 +170,7 @@ def validate_source_files(metadata: pd.DataFrame, raw_dir: str | Path) -> None:
     unexpected = sorted(available.difference(expected))
     if missing:
         raise FileNotFoundError(f"Missing TIFF inputs: {', '.join(missing)}")
-    if unexpected:
+    if unexpected and not allow_unreferenced_tiffs:
         raise ValueError(
             f"Unreferenced TIFF inputs should not be packaged: {', '.join(unexpected)}"
         )
@@ -270,13 +279,21 @@ def preprocess_measurements(
     raw_dir: str | Path,
     static_config: str | Path,
     output_dir: str | Path,
+    allow_unreferenced_tiffs: bool = False,
+    filename_template: str = "{measurement_id}.h5",
 ) -> dict[str, Path]:
-    """Convert the TIFF acquisition set into MoDaCor-readable HDF5 sources."""
+    """Convert the TIFF acquisition set into MoDaCor-readable HDF5 sources.
+
+    The optional filename template supports existing acquisition naming schemes
+    such as ``{measurement_id}_raw.hdf5``. It must produce a single filename.
+    """
 
     raw_dir = Path(raw_dir)
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
-    validate_source_files(metadata, raw_dir)
+    validate_source_files(
+        metadata, raw_dir, allow_unreferenced_tiffs=allow_unreferenced_tiffs
+    )
     config = yaml.safe_load(Path(static_config).read_text(encoding="utf-8"))
 
     wavelength = _base_data(config, "wavelength")
@@ -421,7 +438,10 @@ def preprocess_measurements(
             units="m",
         )
 
-        output = (output_dir / f"{measurement_id}.h5").resolve()
+        output_name = filename_template.format(measurement_id=measurement_id)
+        if not output_name or Path(output_name).name != output_name:
+            raise ValueError("filename_template must produce a single non-empty filename.")
+        output = (output_dir / output_name).resolve()
         with h5py.File(output, "w") as h5_file:
             entry = h5_file.create_group("entry")
             entry.attrs.update(
