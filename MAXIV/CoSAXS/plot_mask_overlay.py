@@ -8,7 +8,10 @@ position), dilated by one pixel as the ``dilate_mask`` step does, plus pixels th
 (``..._beamline_mask.png``). Writes ``work/mask_check/gcl_<detector>_mask_overlay.png``: the whole detector with and without the mask (top), and the
 same as a ratio to the azimuthal median at each q (bottom). For an isotropic scatterer that ratio is 1 everywhere
 once the solid angle and the polarisation (f = 0.99, provisional) are divided out, so an unmasked shadow shows as a
-region well below 1. The ratio uses the calibrant-plane geometry of the Risse position, where GC L was measured.
+region well below 1. The ratio uses the calibrant-plane geometry of the Risse position, where GC L was measured. In the
+ratio panels masked pixels are dark grey rather than coloured (the beam is off-centre, so a shadowed pixel often shares
+its q with unshadowed ones and would otherwise show as a ratio near 0), and pixels whose q no unmasked pixel reaches have
+no reference and are light grey rather than white, which on this colour scale would read as a ratio of 1.
 
 ``--compare`` also writes ``work/mask_check/<detector>_isotropy_compare.png``: the same ratio for GC L, CeO2, the dry
 empty cell, Cell 6 and the empty beam side by side, to see whether a shadow is the same in every measurement (the
@@ -30,6 +33,7 @@ from scipy.ndimage import binary_dilation
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap, LogNorm
+from matplotlib.patches import Patch
 
 import cosaxs_helpers as ch
 from ring_check import summed_image
@@ -70,27 +74,52 @@ def isotropy_ratio(prep: ch.Prepared, det: str, image: np.ndarray, mask: np.ndar
     return corrected / medians[index]
 
 
+MASKED_GREY = "#4d4d4d"
+NO_REFERENCE_GREY = "#d0d0d0"
+
+
+def ratio_colormap() -> matplotlib.colors.Colormap:
+    """Diverging blue-white-red around 1, with pixels that have no reference median (NaN) in light grey."""
+    cmap = plt.get_cmap("RdBu_r").copy()
+    cmap.set_bad(NO_REFERENCE_GREY)
+    return cmap
+
+
+def show_ratio(ax: plt.Axes, ratio: np.ndarray, mask: np.ndarray | None, vmin: float, vmax: float):
+    """The ratio image; with ``mask``, masked pixels are drawn opaque dark grey instead of their ratio."""
+    shown = ratio if mask is None else np.where(mask, np.nan, ratio)
+    im = ax.imshow(shown, cmap=ratio_colormap(), vmin=vmin, vmax=vmax, interpolation="nearest", origin="upper")
+    if mask is not None:
+        ax.imshow(np.where(mask, 1.0, np.nan), cmap=ListedColormap([MASKED_GREY]), interpolation="nearest",
+                  origin="upper")
+    return im
+
+
+def ratio_legend(ax: plt.Axes, with_mask: bool) -> None:
+    handles = [Patch(color=MASKED_GREY, label="masked")] if with_mask else []
+    handles.append(Patch(color=NO_REFERENCE_GREY, label="no unmasked pixel at this q"))
+    ax.legend(handles=handles, loc="lower left", fontsize=8, framealpha=0.9)
+
+
 COMPARE = {"GC L 138040": 138040, "CeO2 138039": 138039, "dry empty cell 140549": 140549, "Cell 6 138261": 138261,
            "empty beam 138048": 138048}
 
 
 def compare(prep: ch.Prepared, det: str, position: str | None = "risse") -> Path:
-    """The isotropy ratio of several Risse-position measurements side by side, with the mask darkened."""
+    """The isotropy ratio of several Risse-position measurements side by side, masked pixels in dark grey."""
     fig, axes = plt.subplots(1, len(COMPARE), figsize=(4.6 * len(COMPARE), 4.8), constrained_layout=True)
-    shade = ListedColormap(["#000000"])
     for ax, (name, scan) in zip(axes, COMPARE.items()):
         image, flagged = summed_image("", scan, det)
         static, extra = effective_mask(prep, det, flagged, position)
         mask = static | extra
-        rim = ax.imshow(isotropy_ratio(prep, det, image, mask), cmap="RdBu_r", vmin=0.6, vmax=1.4,
-                        interpolation="nearest", origin="upper")
-        ax.imshow(np.where(mask, 1.0, np.nan), cmap=shade, alpha=0.55, interpolation="nearest", origin="upper")
+        rim = show_ratio(ax, isotropy_ratio(prep, det, image, mask), mask, 0.6, 1.4)
         ax.set_title(name, loc="left", fontsize=10)
         ax.set_xticks([])
         ax.set_yticks([])
+    ratio_legend(axes[0], with_mask=True)
     fig.colorbar(rim, ax=axes, shrink=0.85, label="pixel / azimuthal median at its q")
     fig.suptitle(f"{det.upper()}: ratio to the azimuthal median at each q (solid angle and polarisation divided out); "
-                 "mask darkened", x=0.01, ha="left", fontsize=11)
+                 "masked pixels dark grey", x=0.01, ha="left", fontsize=11)
     out = OUT / f"{det}_isotropy_compare{'_beamline_mask' if position is None else ''}.png"
     fig.savefig(out, dpi=130)
     plt.close(fig)
@@ -134,15 +163,14 @@ def main() -> None:
         ax.set_xlabel("column (fast axis)")
         ax.set_ylabel("row (slow axis)")
     fig.colorbar(im, ax=axes, shrink=0.8, label=f"counts, sum of {n} frames (log scale)")
-    shade = ListedColormap(["#000000"])
     for ax, with_mask in zip(grid[1], (True, False)):
-        rim = ax.imshow(ratio, cmap="RdBu_r", vmin=0.8, vmax=1.2, interpolation="nearest", origin="upper")
+        rim = show_ratio(ax, ratio, mask if with_mask else None, 0.8, 1.2)
         if with_mask:
-            ax.imshow(np.where(mask, 1.0, np.nan), cmap=shade, alpha=0.55, interpolation="nearest", origin="upper")
-            ax.set_title("ratio to the azimuthal median at each q, with the mask (dark, 55 % opaque)", loc="left",
-                         fontsize=10)
+            ax.set_title("ratio to the azimuthal median at each q, unmasked pixels only", loc="left", fontsize=10)
         else:
-            ax.set_title("ratio to the azimuthal median at each q, without the mask", loc="left", fontsize=10)
+            ax.set_title("ratio to the azimuthal median at each q, every pixel (shadows show blue)", loc="left",
+                         fontsize=10)
+        ratio_legend(ax, with_mask)
         ax.set_xlabel("column (fast axis)")
         ax.set_ylabel("row (slow axis)")
     fig.colorbar(rim, ax=grid[1], shrink=0.8, label="pixel / azimuthal median at its q (after solid angle, polarisation)")
