@@ -12,6 +12,7 @@ import numpy as np
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+import cosaxs_helpers as ch
 from run_prototype import GC_L_REFERENCE, SRM_REFERENCE
 
 HERE = Path(__file__).resolve().parent
@@ -23,6 +24,7 @@ plt.rcParams.update({"font.size": 8.5, "axes.grid": True, "grid.color": GRID, "a
 
 
 def main() -> None:
+    ch.argument_parser(__doc__).parse_args()
     d = np.load(OUT / "summary.npy", allow_pickle=True).item()
     summary = json.loads((COMPARISON / "summary.json").read_text())
     cal = np.load(COMPARISON / "summary.npy", allow_pickle=True).item()["calibration"]

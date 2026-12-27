@@ -17,6 +17,7 @@ from run_prototype import HERE, PIPELINE, source_specs
 
 
 def main() -> int:
+    ch.argument_parser(__doc__).parse_args()
     prep = ch.prepare(HERE / "work")
     sources = build_sources_from_specs(source_specs(prep, prep.measurements["empty_cell"]))
     pd = run_pipeline_job(PIPELINE, sources=sources).processing_data

@@ -26,6 +26,7 @@ import numpy as np
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
+import cosaxs_helpers as ch
 from diagnostics import references
 from run_prototype import HERE
 
@@ -130,4 +131,7 @@ def main(run_dir: Path = HERE / "work" / "output_q_rings") -> None:
 
 
 if __name__ == "__main__":
-    main()
+    parser = ch.argument_parser(__doc__)
+    parser.add_argument("--run-dir", type=Path, default=HERE / "work" / "output_q_rings",
+                        help="the run folder whose summary.npy is read (written by q_scale_fits.py)")
+    main(parser.parse_args().run_dir)

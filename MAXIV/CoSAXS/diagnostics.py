@@ -107,6 +107,7 @@ def flat_background_fit(output: Path = HERE / "work" / "output_comparison") -> d
 
 
 def main() -> None:
+    ch.argument_parser(__doc__).parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     refs = references()
     table, curves = {}, {}

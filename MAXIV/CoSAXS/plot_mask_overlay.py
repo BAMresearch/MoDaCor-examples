@@ -20,7 +20,6 @@ Usage: python plot_mask_overlay.py [--scan 138040] [--detector waxs] [--compare]
 
 from __future__ import annotations
 
-import argparse
 from pathlib import Path
 
 import h5py
@@ -99,9 +98,10 @@ def compare(prep: ch.Prepared, det: str, position: str | None = "risse") -> Path
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--scan", type=int, default=138040)
-    parser.add_argument("--detector", default="waxs", choices=("saxs", "waxs"))
+    parser = ch.argument_parser(__doc__)
+    parser.add_argument("--scan", type=int, default=138040,
+                        help="scan number of the isotropic scatterer whose summed frames are shown; 138040 is GC L")
+    parser.add_argument("--detector", default="waxs", choices=("saxs", "waxs"), help="the detector to show")
     parser.add_argument("--compare", action="store_true", help="also compare the ratio across measurements")
     parser.add_argument("--beamline-mask", action="store_true",
                         help="the beamline .edf mask and hot pixels only, without the mask drawn for the position")

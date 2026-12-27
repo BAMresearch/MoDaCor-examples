@@ -18,7 +18,6 @@ Diagnostic variants (``diagnostics.py``) call ``run`` with a ``cosaxs_helpers.Va
 
 from __future__ import annotations
 
-import argparse
 import json
 import os
 import subprocess
@@ -287,7 +286,7 @@ def run(variant: ch.Variant = ch.Variant(), *, frames: int = 3, out_dir: Path | 
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser = ch.argument_parser(__doc__)
     parser.add_argument("--frames", type=int, default=3, help="number of Cell 6 frames to correct")
     parser.add_argument("--comparison", action="store_true",
                         help="run the comparison pipeline (both glassy carbons) instead of the production pipeline")

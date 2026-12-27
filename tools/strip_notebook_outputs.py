@@ -49,7 +49,12 @@ def strip_notebook(path: Path) -> bool:
 
 def parser() -> argparse.ArgumentParser:
     result = argparse.ArgumentParser(description=__doc__)
-    result.add_argument("notebooks", nargs="*", type=Path)
+    result.add_argument(
+        "notebooks",
+        nargs="*",
+        type=Path,
+        help="notebooks to strip; default: every FACILITY/INSTRUMENT/*.ipynb",
+    )
     return result
 
 

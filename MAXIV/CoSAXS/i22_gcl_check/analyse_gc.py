@@ -13,6 +13,9 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 from modacor import ureg  # noqa: E402
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import cosaxs_helpers as ch  # noqa: E402
+
 HERE = Path(__file__).resolve().parent.parent / "work" / "i22_gcl_check"
 BANDS = [(0.12, 0.2), (0.2, 0.4), (0.4, 1.0), (1.0, 2.0), (2.0, 3.0), (3.0, 5.0)]
 
@@ -86,7 +89,10 @@ def plot(results: list[dict], out: Path) -> None:
 
 
 if __name__ == "__main__":
-    tags = sys.argv[1:] or ["baseline"]
+    parser = ch.argument_parser(__doc__)
+    parser.add_argument("tags", nargs="*", default=["baseline"],
+                        help="the runs of run_gc.py to analyse, by tag (reads work/i22_gcl_check/gc_<tag>.npz and .json)")
+    tags = parser.parse_args().tags
     res = [analyse(t) for t in tags]
     for r in res:
         print(json.dumps({k: v for k, v in r.items() if k != "_plot"}, indent=1))

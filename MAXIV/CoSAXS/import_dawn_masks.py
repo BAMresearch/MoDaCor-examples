@@ -15,7 +15,6 @@ Usage: python import_dawn_masks.py [--source work/dawn_masks]
 
 from __future__ import annotations
 
-import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -30,8 +29,9 @@ HERE = Path(__file__).resolve().parent
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    parser.add_argument("--source", type=Path, default=HERE / "work" / "dawn_masks")
+    parser = ch.argument_parser(__doc__)
+    parser.add_argument("--source", type=Path, default=HERE / "work" / "dawn_masks",
+                        help="folder with the masks saved from DAWN, <position>_<detector>_<specimen>_mask.nxs")
     args = parser.parse_args()
     for position, (specimen, tag, scans) in POSITIONS.items():
         for det in ("saxs", "waxs"):

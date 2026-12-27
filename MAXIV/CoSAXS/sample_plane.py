@@ -57,6 +57,7 @@ def al111_fit(image: np.ndarray, mask: np.ndarray, frame: dict) -> dict:
 
 
 def main() -> None:
+    ch.argument_parser(__doc__).parse_args()
     import h5py
 
     prep = ch.prepare(HERE / "work", labels=[])

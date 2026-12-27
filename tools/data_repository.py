@@ -432,17 +432,47 @@ def parser() -> argparse.ArgumentParser:
     result = argparse.ArgumentParser(description=__doc__)
     commands = result.add_subparsers(dest="command", required=True)
 
-    update = commands.add_parser("update-manifests", help="hash local data trees")
-    update.add_argument("instruments", nargs="*", metavar="FACILITY/INSTRUMENT")
+    update = commands.add_parser(
+        "update-manifests",
+        help="hash local data trees",
+        description="Hash local data trees.",
+    )
+    update.add_argument(
+        "instruments",
+        nargs="*",
+        metavar="FACILITY/INSTRUMENT",
+        help="instruments to hash, such as MAXIV/CoSAXS; default: every instrument with a data/ folder",
+    )
 
-    verify_command = commands.add_parser("verify", help="verify local data against manifests")
-    verify_command.add_argument("instruments", nargs="*", metavar="FACILITY/INSTRUMENT")
+    verify_command = commands.add_parser(
+        "verify",
+        help="verify local data against manifests",
+        description="Verify local data against manifests.",
+    )
+    verify_command.add_argument(
+        "instruments",
+        nargs="*",
+        metavar="FACILITY/INSTRUMENT",
+        help="instruments to verify; default: every instrument with a data manifest",
+    )
 
-    package_command = commands.add_parser("package", help="build per-instrument ZIP archives")
-    package_command.add_argument("instruments", nargs="*", metavar="FACILITY/INSTRUMENT")
+    package_command = commands.add_parser(
+        "package",
+        help="build per-instrument ZIP archives",
+        description="Build per-instrument ZIP archives.",
+    )
+    package_command.add_argument(
+        "instruments",
+        nargs="*",
+        metavar="FACILITY/INSTRUMENT",
+        help="instruments to package (or --all)",
+    )
     package_command.add_argument("--all", action="store_true", help="package all manifests")
     package_command.add_argument(
-        "--output-dir", type=Path, default=ROOT / "dist" / "data"
+        "--output-dir",
+        type=Path,
+        default=ROOT / "dist" / "data",
+        help="folder for the ZIP archives (default: dist/data)",
     )
     package_command.add_argument(
         "--record-archive",
@@ -450,8 +480,17 @@ def parser() -> argparse.ArgumentParser:
         help="record archive size/checksum and clear its unpublished Zenodo binding",
     )
 
-    download_command = commands.add_parser("download", help="download and install data")
-    download_command.add_argument("instruments", nargs="*", metavar="FACILITY/INSTRUMENT")
+    download_command = commands.add_parser(
+        "download",
+        help="download and install data",
+        description="Download and install data.",
+    )
+    download_command.add_argument(
+        "instruments",
+        nargs="*",
+        metavar="FACILITY/INSTRUMENT",
+        help="instruments whose data to download (or --all)",
+    )
     download_command.add_argument("--all", action="store_true", help="download all manifests")
     download_command.add_argument(
         "--force",

@@ -265,6 +265,7 @@ def report(results: dict) -> None:
 
 
 def main() -> None:
+    ch.argument_parser(__doc__).parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     prep = ch.prepare(HERE / "work", labels=[])
     results, profiles = {}, {}

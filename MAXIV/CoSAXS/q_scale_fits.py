@@ -80,6 +80,7 @@ def ratios(q, intensity, ref, lo, hi) -> dict:
 
 
 def main() -> None:
+    ch.argument_parser(__doc__).parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     refs = references()
     table = {}

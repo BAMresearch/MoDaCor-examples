@@ -14,6 +14,7 @@ can always be traced back to them. See the project plan (revision 4, not in this
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
@@ -27,6 +28,23 @@ import hdf5plugin  # noqa: F401  (registers the bitshuffle filter the Eiger file
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
+
+
+class _HelpFormatter(argparse.RawDescriptionHelpFormatter, argparse.ArgumentDefaultsHelpFormatter):
+    """Keeps the docstring's layout and shows each option's default, unless it is None or False (a switch)."""
+
+    def _get_help_string(self, action: argparse.Action) -> str | None:
+        if action.default is None or action.default is False:
+            return action.help
+        return super()._get_help_string(action)
+
+
+def argument_parser(doc: str | None) -> argparse.ArgumentParser:
+    """The command-line parser of a script in this example: ``--help`` shows the script's docstring (what the
+    script is for, what it reads and writes, how long it takes) and every option with its help and default."""
+    return argparse.ArgumentParser(description=doc, formatter_class=_HelpFormatter)
+
+
 # The data folder, laid out as the beamline wrote it (raw/, raw/day_one/, process/). By default the example's own
 # collection in data/ (the scans this example reads; see data-manifest.json); set COSAXS_DATA to use the full
 # beamtime folder instead.

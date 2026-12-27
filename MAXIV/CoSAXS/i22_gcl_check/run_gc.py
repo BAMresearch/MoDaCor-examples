@@ -28,19 +28,27 @@ import subprocess
 SCRIPT_DIR = Path(__file__).resolve().parent
 I22 = SCRIPT_DIR.parents[2] / "DLS" / "I22"
 HERE = SCRIPT_DIR.parent / "work" / "i22_gcl_check"
-HERE.mkdir(parents=True, exist_ok=True)
-(HERE / "proj").mkdir(exist_ok=True)
-for name in ("data", "pipelines"):
-    if not (HERE / "proj" / name).is_symlink():
-        (HERE / "proj" / name).symlink_to(I22 / name)
-(HERE / "i22_helpers.py").write_text(subprocess.run(
-    ["git", "show", "HEAD:DLS/I22/i22_helpers.py"], cwd=I22, check=True, capture_output=True, text=True).stdout)
-sys.path.insert(0, str(HERE))
-import i22_helpers as ih  # noqa: E402
+sys.path.insert(0, str(SCRIPT_DIR.parent))
+import cosaxs_helpers as ch  # noqa: E402
 from modacor import ureg  # noqa: E402
 from modacor.io import RuntimeBufferStore  # noqa: E402
 from modacor.io.runtime_support import build_sinks_from_specs, build_sources_from_specs  # noqa: E402
 from modacor.runner import run_pipeline_job  # noqa: E402
+
+
+def work_folder():
+    """Set up the work folder (links to the I22 data and pipelines) and import the committed I22 helpers."""
+    HERE.mkdir(parents=True, exist_ok=True)
+    (HERE / "proj").mkdir(exist_ok=True)
+    for name in ("data", "pipelines"):
+        if not (HERE / "proj" / name).is_symlink():
+            (HERE / "proj" / name).symlink_to(I22 / name)
+    (HERE / "i22_helpers.py").write_text(subprocess.run(
+        ["git", "show", "HEAD:DLS/I22/i22_helpers.py"], cwd=I22, check=True, capture_output=True, text=True).stdout)
+    sys.path.insert(0, str(HERE))
+    import i22_helpers
+
+    return i22_helpers
 
 
 def q_per_nm(bd) -> np.ndarray:
@@ -48,6 +56,7 @@ def q_per_nm(bd) -> np.ndarray:
 
 
 def run(background_override: str | None, tag: str) -> dict:
+    ih = work_folder()
     inputs = ih.prepare_inputs(HERE / "proj")
     regs = ih.source_registrations(inputs, sample=inputs.preprocessed_samples[0])
     if background_override is not None:
@@ -112,11 +121,17 @@ def make_scaled_backgrounds(ks=((1e-6, "k0"), (0.5, "k0p5"), (1.5, "k1p5"))) -> 
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["make_backgrounds"]:
+    parser = ch.argument_parser(__doc__)
+    parser.add_argument("tag", nargs="?", default="baseline",
+                        help="name of this run, used in the output file names (work/i22_gcl_check/gc_<tag>.npz, "
+                             ".json); the value make_backgrounds instead writes the scaled backgrounds and stops")
+    parser.add_argument("background", nargs="?", default=None,
+                        help="a preprocessed background file to use instead of the I22 example's own")
+    args = parser.parse_args()
+    if args.tag == "make_backgrounds":
+        work_folder()
         make_scaled_backgrounds()
         sys.exit()
-    tag = sys.argv[1] if len(sys.argv) > 1 else "baseline"
-    bg = sys.argv[2] if len(sys.argv) > 2 else None
-    o = run(bg, tag)
+    o = run(args.background, args.tag)
     print(json.dumps({"scale": o["scale"], "scale_units": o["scale_units"], "gc_units": o["gc_units"],
                       "ref_units": o["ref_units"], "n_gc": int(o["gc_I"].size), "diag": o["diag"]}, indent=1))

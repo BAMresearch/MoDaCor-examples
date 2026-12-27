@@ -15,6 +15,7 @@ import numpy as np  # noqa: E402
 COSAXS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(COSAXS))
 sys.path.insert(0, str(COSAXS / "i22_gcl_check"))
+import cosaxs_helpers as ch  # noqa: E402
 from analyse_gc import BANDS, HERE, analyse  # noqa: E402
 from diagnostics import references  # noqa: E402
 
@@ -30,6 +31,7 @@ def own_scale_ratio(q, intensity, ref_q, ref_i, lo=0.12, hi=2.0):
 
 
 def main() -> None:
+    ch.argument_parser(__doc__).parse_args()
     rq, ri = references()["gcl"]
     fig, ax = plt.subplots(figsize=(8, 4.6))
     ax.axvspan(0.12, 2.0, color="0.92", zorder=0)

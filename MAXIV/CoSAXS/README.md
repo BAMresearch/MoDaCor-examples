@@ -48,7 +48,8 @@ To use other copies, set these environment variables:
 
 ## Running
 
-From the MoDaCor development environment (Python 3.12 or later, with `hdf5plugin` and `xraylib`):
+Every script explains itself with `--help`: what it is for, what it reads and writes, and its options. Run them from
+the MoDaCor development environment (Python 3.12 or later, with `hdf5plugin` and `xraylib`):
 
 ```bash
 python make_pipeline.py          # writes both pipeline YAMLs (production and comparison)

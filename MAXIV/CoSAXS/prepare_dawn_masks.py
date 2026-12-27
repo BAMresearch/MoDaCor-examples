@@ -118,6 +118,7 @@ def write(prep: ch.Prepared, position: str, det: str) -> Path:
 
 
 def main() -> None:
+    ch.argument_parser(__doc__).parse_args()
     prep = ch.prepare(HERE / "work", labels=[])
     for position in POSITIONS:
         for det in ("waxs", "saxs"):

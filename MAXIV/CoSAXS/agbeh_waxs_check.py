@@ -45,6 +45,7 @@ MEASUREMENTS = {
 
 
 def main() -> None:
+    ch.argument_parser(__doc__).parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     prep = ch.prepare(HERE / "work", variant=WAXS_RINGS, labels=[])
     with h5py.File(prep.masks["waxs"], "r") as f:

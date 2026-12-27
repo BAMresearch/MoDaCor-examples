@@ -90,6 +90,7 @@ def fit_ring(q: np.ndarray, image: np.ndarray, q0: float, half_width: float, n_b
 
 
 def main() -> None:
+    ch.argument_parser(__doc__).parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     prep = ch.prepare(HERE / "work", labels=[])
     results = {}

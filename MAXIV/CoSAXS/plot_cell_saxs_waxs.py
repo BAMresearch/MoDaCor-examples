@@ -12,7 +12,6 @@ Usage: python plot_cell_saxs_waxs.py [frame ...]   (default: every frame in the 
 
 from __future__ import annotations
 
-import sys
 from pathlib import Path
 
 import h5py
@@ -128,4 +127,7 @@ def main(frames: list[int] | None = None) -> None:
 
 
 if __name__ == "__main__":
-    main([int(a) for a in sys.argv[1:]] or None)
+    parser = ch.argument_parser(__doc__)
+    parser.add_argument("frames", type=int, nargs="*",
+                        help="the Cell 6 frame numbers to average (0, 1, ...); default: every frame in the curves file")
+    main(parser.parse_args().frames or None)
