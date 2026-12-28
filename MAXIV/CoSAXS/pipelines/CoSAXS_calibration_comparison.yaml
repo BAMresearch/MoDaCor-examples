@@ -344,14 +344,25 @@ step_blocks:
           signal_location: ${mask_location}
           units_override: dimensionless
           rank_of_data: 2
+      dilate_mask:
+        module: DilateMask
+        short_title: Dilate the static mask
+        requires_steps:
+        - .load_mask
+        configuration:
+          with_processing_keys: &id002
+          - ${processing_key}
+          source_mask_key: mask
+          target_mask_key: mask
+          radius: 1
+          footprint_shape: square
       pixel_coordinates:
         module: PixelCoordinates3D
         short_title: Pixel coordinates (frame values from preprocessing)
         requires_steps:
         - .load_shape
         configuration:
-          with_processing_keys: &id002
-          - ${processing_key}
+          with_processing_keys: *id002
           det_coord_z_source: ${det_z}
           det_coord_z_units_source: ${det_z_units}
           det_coord_x_source: ${det_x}
@@ -417,7 +428,7 @@ step_blocks:
         map_requires:
         - correct_detector.saxs.subtract_background
         - detector_geometry.cell_saxs.index_pixels
-        - detector_geometry.cell_saxs.load_mask
+        - detector_geometry.cell_saxs.dilate_mask
         wavelength_source: geometry_saxs_risse::/entry/sample/beam/incident_wavelength
         wavelength_units_source: geometry_saxs_risse::/entry/sample/beam/incident_wavelength@units
         sensor_thickness: 0.45
@@ -431,7 +442,7 @@ step_blocks:
         map_requires:
         - correct_detector.waxs.subtract_background
         - detector_geometry.cell_waxs.index_pixels
-        - detector_geometry.cell_waxs.load_mask
+        - detector_geometry.cell_waxs.dilate_mask
         wavelength_source: geometry_waxs_risse::/entry/sample/beam/incident_wavelength
         wavelength_units_source: geometry_waxs_risse::/entry/sample/beam/incident_wavelength@units
         sensor_thickness: 0.45
@@ -445,7 +456,7 @@ step_blocks:
         map_requires:
         - correct_detector.saxs_srm.subtract_background
         - detector_geometry.srm_saxs.index_pixels
-        - detector_geometry.srm_saxs.load_mask
+        - detector_geometry.srm_saxs.dilate_mask
         wavelength_source: geometry_saxs_coin::/entry/sample/beam/incident_wavelength
         wavelength_units_source: geometry_saxs_coin::/entry/sample/beam/incident_wavelength@units
         sensor_thickness: 0.45
@@ -459,7 +470,7 @@ step_blocks:
         map_requires:
         - correct_detector.saxs_gcl.subtract_background
         - detector_geometry.gcl_saxs.index_pixels
-        - detector_geometry.gcl_saxs.load_mask
+        - detector_geometry.gcl_saxs.dilate_mask
         wavelength_source: geometry_saxs_risse::/entry/sample/beam/incident_wavelength
         wavelength_units_source: geometry_saxs_risse::/entry/sample/beam/incident_wavelength@units
         sensor_thickness: 0.45
@@ -481,7 +492,6 @@ step_blocks:
           - ${processing_key}
           - ${static_key}
           data_keys:
-          - mask
           - Q
           - Psi
           - TwoTheta
@@ -489,18 +499,17 @@ step_blocks:
           - Omega
           - bin_index
           copy: false
-      dilate_mask:
-        module: DilateMask
-        short_title: Dilate the static mask
-        requires_steps:
-        - .attach_maps
+      attach_mask:
+        module: CopyDataBundleKeys
+        short_title: Attach a copy of the dilated static mask
+        requires_steps: ${map_requires}
         configuration:
-          with_processing_keys: &id003
+          with_processing_keys:
           - ${processing_key}
-          source_mask_key: mask
-          target_mask_key: mask
-          radius: 1
-          footprint_shape: square
+          - ${static_key}
+          data_keys:
+          - mask
+          copy: true
       attach_background_mask:
         module: CopyDataBundleKeys
         short_title: Attach background raw mask
@@ -517,10 +526,12 @@ step_blocks:
         module: BitwiseOrMasks
         short_title: Combine masks
         requires_steps:
-        - .dilate_mask
+        - .attach_maps
+        - .attach_mask
         - .attach_background_mask
         configuration:
-          with_processing_keys: *id003
+          with_processing_keys: &id003
+          - ${processing_key}
           target_mask_key: mask
           source_mask_keys:
           - raw_count_mask

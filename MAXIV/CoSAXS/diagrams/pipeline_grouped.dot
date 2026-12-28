@@ -85,6 +85,7 @@ digraph "CoSAXS combined SAXS/WAXS, Risse cells (M2 prototype, SRM 3600 calibrat
       label="cell_saxs";
       "detector_geometry.cell_saxs.load_shape" [label="detector_geometry.cell_saxs.load_shape: AppendProcessingData\nLoad detector shape (from the mask)"];
       "detector_geometry.cell_saxs.load_mask" [label="detector_geometry.cell_saxs.load_mask: AppendProcessingData\nLoad static mask (beamline .edf + dark hot pixels + mask drawn for the position)"];
+      "detector_geometry.cell_saxs.dilate_mask" [label="detector_geometry.cell_saxs.dilate_mask: DilateMask\nDilate the static mask"];
       "detector_geometry.cell_saxs.pixel_coordinates" [label="detector_geometry.cell_saxs.pixel_coordinates: PixelCoordinates3D\nPixel coordinates (frame values from preprocessing)"];
       "detector_geometry.cell_saxs.scattering_geometry" [label="detector_geometry.cell_saxs.scattering_geometry: XSGeometryFromPixelCoordinates\nScattering geometry"];
       "detector_geometry.cell_saxs.index_pixels" [label="detector_geometry.cell_saxs.index_pixels: IndexByCoordinate\nIndex detector pixels by Q"];
@@ -93,6 +94,7 @@ digraph "CoSAXS combined SAXS/WAXS, Risse cells (M2 prototype, SRM 3600 calibrat
       label="cell_waxs";
       "detector_geometry.cell_waxs.load_shape" [label="detector_geometry.cell_waxs.load_shape: AppendProcessingData\nLoad detector shape (from the mask)"];
       "detector_geometry.cell_waxs.load_mask" [label="detector_geometry.cell_waxs.load_mask: AppendProcessingData\nLoad static mask (beamline .edf + dark hot pixels + mask drawn for the position)"];
+      "detector_geometry.cell_waxs.dilate_mask" [label="detector_geometry.cell_waxs.dilate_mask: DilateMask\nDilate the static mask"];
       "detector_geometry.cell_waxs.pixel_coordinates" [label="detector_geometry.cell_waxs.pixel_coordinates: PixelCoordinates3D\nPixel coordinates (frame values from preprocessing)"];
       "detector_geometry.cell_waxs.scattering_geometry" [label="detector_geometry.cell_waxs.scattering_geometry: XSGeometryFromPixelCoordinates\nScattering geometry"];
       "detector_geometry.cell_waxs.index_pixels" [label="detector_geometry.cell_waxs.index_pixels: IndexByCoordinate\nIndex detector pixels by Q"];
@@ -101,12 +103,14 @@ digraph "CoSAXS combined SAXS/WAXS, Risse cells (M2 prototype, SRM 3600 calibrat
       label="srm_saxs";
       "detector_geometry.srm_saxs.load_shape" [label="detector_geometry.srm_saxs.load_shape: AppendProcessingData\nLoad detector shape (from the mask)"];
       "detector_geometry.srm_saxs.load_mask" [label="detector_geometry.srm_saxs.load_mask: AppendProcessingData\nLoad static mask (beamline .edf + dark hot pixels + mask drawn for the position)"];
+      "detector_geometry.srm_saxs.dilate_mask" [label="detector_geometry.srm_saxs.dilate_mask: DilateMask\nDilate the static mask"];
       "detector_geometry.srm_saxs.pixel_coordinates" [label="detector_geometry.srm_saxs.pixel_coordinates: PixelCoordinates3D\nPixel coordinates (frame values from preprocessing)"];
       "detector_geometry.srm_saxs.scattering_geometry" [label="detector_geometry.srm_saxs.scattering_geometry: XSGeometryFromPixelCoordinates\nScattering geometry"];
       "detector_geometry.srm_saxs.index_pixels" [label="detector_geometry.srm_saxs.index_pixels: IndexByCoordinate\nIndex detector pixels by Q"];
     }
     { rank=same; "detector_geometry.cell_saxs.load_shape"; "detector_geometry.cell_waxs.load_shape"; "detector_geometry.srm_saxs.load_shape"; }
     { rank=same; "detector_geometry.cell_saxs.load_mask"; "detector_geometry.cell_waxs.load_mask"; "detector_geometry.srm_saxs.load_mask"; }
+    { rank=same; "detector_geometry.cell_saxs.dilate_mask"; "detector_geometry.cell_waxs.dilate_mask"; "detector_geometry.srm_saxs.dilate_mask"; }
     { rank=same; "detector_geometry.cell_saxs.pixel_coordinates"; "detector_geometry.cell_waxs.pixel_coordinates"; "detector_geometry.srm_saxs.pixel_coordinates"; }
     { rank=same; "detector_geometry.cell_saxs.scattering_geometry"; "detector_geometry.cell_waxs.scattering_geometry"; "detector_geometry.srm_saxs.scattering_geometry"; }
     { rank=same; "detector_geometry.cell_saxs.index_pixels"; "detector_geometry.cell_waxs.index_pixels"; "detector_geometry.srm_saxs.index_pixels"; }
@@ -117,7 +121,7 @@ digraph "CoSAXS combined SAXS/WAXS, Risse cells (M2 prototype, SRM 3600 calibrat
       label="saxs";
       "correct_detector.saxs.subtract_background" [label="correct_detector.saxs.subtract_background: SubtractDatabundles\nSubtract the normalized background"];
       "correct_detector.saxs.attach_maps" [label="correct_detector.saxs.attach_maps: CopyDataBundleKeys\nAttach detector maps"];
-      "correct_detector.saxs.dilate_mask" [label="correct_detector.saxs.dilate_mask: DilateMask\nDilate the static mask"];
+      "correct_detector.saxs.attach_mask" [label="correct_detector.saxs.attach_mask: CopyDataBundleKeys\nAttach a copy of the dilated static mask"];
       "correct_detector.saxs.attach_background_mask" [label="correct_detector.saxs.attach_background_mask: CopyDataBundleKeys\nAttach background raw mask"];
       "correct_detector.saxs.combine_masks" [label="correct_detector.saxs.combine_masks: BitwiseOrMasks\nCombine masks"];
       "correct_detector.saxs.solid_angle" [label="correct_detector.saxs.solid_angle: SolidAngleCorrection\nSolid-angle correction"];
@@ -130,7 +134,7 @@ digraph "CoSAXS combined SAXS/WAXS, Risse cells (M2 prototype, SRM 3600 calibrat
       label="waxs";
       "correct_detector.waxs.subtract_background" [label="correct_detector.waxs.subtract_background: SubtractDatabundles\nSubtract the normalized background"];
       "correct_detector.waxs.attach_maps" [label="correct_detector.waxs.attach_maps: CopyDataBundleKeys\nAttach detector maps"];
-      "correct_detector.waxs.dilate_mask" [label="correct_detector.waxs.dilate_mask: DilateMask\nDilate the static mask"];
+      "correct_detector.waxs.attach_mask" [label="correct_detector.waxs.attach_mask: CopyDataBundleKeys\nAttach a copy of the dilated static mask"];
       "correct_detector.waxs.attach_background_mask" [label="correct_detector.waxs.attach_background_mask: CopyDataBundleKeys\nAttach background raw mask"];
       "correct_detector.waxs.combine_masks" [label="correct_detector.waxs.combine_masks: BitwiseOrMasks\nCombine masks"];
       "correct_detector.waxs.solid_angle" [label="correct_detector.waxs.solid_angle: SolidAngleCorrection\nSolid-angle correction"];
@@ -143,7 +147,7 @@ digraph "CoSAXS combined SAXS/WAXS, Risse cells (M2 prototype, SRM 3600 calibrat
       label="saxs_srm";
       "correct_detector.saxs_srm.subtract_background" [label="correct_detector.saxs_srm.subtract_background: SubtractDatabundles\nSubtract the normalized background"];
       "correct_detector.saxs_srm.attach_maps" [label="correct_detector.saxs_srm.attach_maps: CopyDataBundleKeys\nAttach detector maps"];
-      "correct_detector.saxs_srm.dilate_mask" [label="correct_detector.saxs_srm.dilate_mask: DilateMask\nDilate the static mask"];
+      "correct_detector.saxs_srm.attach_mask" [label="correct_detector.saxs_srm.attach_mask: CopyDataBundleKeys\nAttach a copy of the dilated static mask"];
       "correct_detector.saxs_srm.attach_background_mask" [label="correct_detector.saxs_srm.attach_background_mask: CopyDataBundleKeys\nAttach background raw mask"];
       "correct_detector.saxs_srm.combine_masks" [label="correct_detector.saxs_srm.combine_masks: BitwiseOrMasks\nCombine masks"];
       "correct_detector.saxs_srm.solid_angle" [label="correct_detector.saxs_srm.solid_angle: SolidAngleCorrection\nSolid-angle correction"];
@@ -154,7 +158,7 @@ digraph "CoSAXS combined SAXS/WAXS, Risse cells (M2 prototype, SRM 3600 calibrat
     }
     { rank=same; "correct_detector.saxs.subtract_background"; "correct_detector.waxs.subtract_background"; "correct_detector.saxs_srm.subtract_background"; }
     { rank=same; "correct_detector.saxs.attach_maps"; "correct_detector.waxs.attach_maps"; "correct_detector.saxs_srm.attach_maps"; }
-    { rank=same; "correct_detector.saxs.dilate_mask"; "correct_detector.waxs.dilate_mask"; "correct_detector.saxs_srm.dilate_mask"; }
+    { rank=same; "correct_detector.saxs.attach_mask"; "correct_detector.waxs.attach_mask"; "correct_detector.saxs_srm.attach_mask"; }
     { rank=same; "correct_detector.saxs.attach_background_mask"; "correct_detector.waxs.attach_background_mask"; "correct_detector.saxs_srm.attach_background_mask"; }
     { rank=same; "correct_detector.saxs.combine_masks"; "correct_detector.waxs.combine_masks"; "correct_detector.saxs_srm.combine_masks"; }
     { rank=same; "correct_detector.saxs.solid_angle"; "correct_detector.waxs.solid_angle"; "correct_detector.saxs_srm.solid_angle"; }
@@ -230,52 +234,64 @@ digraph "CoSAXS combined SAXS/WAXS, Risse cells (M2 prototype, SRM 3600 calibrat
   "normalize_frames.saxs_srm_background.normalize_transmission" -> "normalize_frames.saxs_srm_background.normalize_flux";
   "normalize_frames.saxs_srm_background.normalize_flux" -> "normalize_frames.saxs_srm_background.average_frames";
   "normalize_frames.saxs_srm_background.average_frames" -> "normalize_frames.saxs_srm_background.reduce_raw_mask";
+  "detector_geometry.cell_saxs.load_mask" -> "detector_geometry.cell_saxs.dilate_mask";
   "detector_geometry.cell_saxs.load_shape" -> "detector_geometry.cell_saxs.pixel_coordinates";
   "detector_geometry.cell_saxs.pixel_coordinates" -> "detector_geometry.cell_saxs.scattering_geometry";
   "detector_geometry.cell_saxs.scattering_geometry" -> "detector_geometry.cell_saxs.index_pixels";
+  "detector_geometry.cell_waxs.load_mask" -> "detector_geometry.cell_waxs.dilate_mask";
   "detector_geometry.cell_waxs.load_shape" -> "detector_geometry.cell_waxs.pixel_coordinates";
   "detector_geometry.cell_waxs.pixel_coordinates" -> "detector_geometry.cell_waxs.scattering_geometry";
   "detector_geometry.cell_waxs.scattering_geometry" -> "detector_geometry.cell_waxs.index_pixels";
+  "detector_geometry.srm_saxs.load_mask" -> "detector_geometry.srm_saxs.dilate_mask";
   "detector_geometry.srm_saxs.load_shape" -> "detector_geometry.srm_saxs.pixel_coordinates";
   "detector_geometry.srm_saxs.pixel_coordinates" -> "detector_geometry.srm_saxs.scattering_geometry";
   "detector_geometry.srm_saxs.scattering_geometry" -> "detector_geometry.srm_saxs.index_pixels";
   "normalize_frames.saxs_background.reduce_raw_mask" -> "correct_detector.saxs.subtract_background";
   "normalize_frames.saxs_sample.reduce_raw_mask" -> "correct_detector.saxs.subtract_background";
-  "correct_detector.saxs.subtract_background" -> "correct_detector.saxs.attach_maps";
-  "detector_geometry.cell_saxs.load_mask" -> "correct_detector.saxs.attach_maps";
   "detector_geometry.cell_saxs.index_pixels" -> "correct_detector.saxs.attach_maps";
-  "correct_detector.saxs.attach_maps" -> "correct_detector.saxs.dilate_mask";
+  "detector_geometry.cell_saxs.dilate_mask" -> "correct_detector.saxs.attach_maps";
+  "correct_detector.saxs.subtract_background" -> "correct_detector.saxs.attach_maps";
+  "detector_geometry.cell_saxs.index_pixels" -> "correct_detector.saxs.attach_mask";
+  "detector_geometry.cell_saxs.dilate_mask" -> "correct_detector.saxs.attach_mask";
+  "correct_detector.saxs.subtract_background" -> "correct_detector.saxs.attach_mask";
   "correct_detector.saxs.subtract_background" -> "correct_detector.saxs.attach_background_mask";
-  "correct_detector.saxs.dilate_mask" -> "correct_detector.saxs.combine_masks";
+  "correct_detector.saxs.attach_maps" -> "correct_detector.saxs.combine_masks";
   "correct_detector.saxs.attach_background_mask" -> "correct_detector.saxs.combine_masks";
+  "correct_detector.saxs.attach_mask" -> "correct_detector.saxs.combine_masks";
   "correct_detector.saxs.combine_masks" -> "correct_detector.saxs.solid_angle";
   "correct_detector.saxs.solid_angle" -> "correct_detector.saxs.detector_efficiency";
   "correct_detector.saxs.detector_efficiency" -> "correct_detector.saxs.polarization";
   "correct_detector.saxs.polarization" -> "correct_detector.saxs.azimuthal_average";
   "correct_detector.saxs.azimuthal_average" -> "correct_detector.saxs.combine_uncertainties";
-  "normalize_frames.waxs_background.reduce_raw_mask" -> "correct_detector.waxs.subtract_background";
   "normalize_frames.waxs_sample.reduce_raw_mask" -> "correct_detector.waxs.subtract_background";
-  "detector_geometry.cell_waxs.load_mask" -> "correct_detector.waxs.attach_maps";
+  "normalize_frames.waxs_background.reduce_raw_mask" -> "correct_detector.waxs.subtract_background";
   "detector_geometry.cell_waxs.index_pixels" -> "correct_detector.waxs.attach_maps";
   "correct_detector.waxs.subtract_background" -> "correct_detector.waxs.attach_maps";
-  "correct_detector.waxs.attach_maps" -> "correct_detector.waxs.dilate_mask";
+  "detector_geometry.cell_waxs.dilate_mask" -> "correct_detector.waxs.attach_maps";
+  "detector_geometry.cell_waxs.index_pixels" -> "correct_detector.waxs.attach_mask";
+  "correct_detector.waxs.subtract_background" -> "correct_detector.waxs.attach_mask";
+  "detector_geometry.cell_waxs.dilate_mask" -> "correct_detector.waxs.attach_mask";
   "correct_detector.waxs.subtract_background" -> "correct_detector.waxs.attach_background_mask";
+  "correct_detector.waxs.attach_maps" -> "correct_detector.waxs.combine_masks";
+  "correct_detector.waxs.attach_mask" -> "correct_detector.waxs.combine_masks";
   "correct_detector.waxs.attach_background_mask" -> "correct_detector.waxs.combine_masks";
-  "correct_detector.waxs.dilate_mask" -> "correct_detector.waxs.combine_masks";
   "correct_detector.waxs.combine_masks" -> "correct_detector.waxs.solid_angle";
   "correct_detector.waxs.solid_angle" -> "correct_detector.waxs.detector_efficiency";
   "correct_detector.waxs.detector_efficiency" -> "correct_detector.waxs.polarization";
   "correct_detector.waxs.polarization" -> "correct_detector.waxs.azimuthal_average";
   "correct_detector.waxs.azimuthal_average" -> "correct_detector.waxs.combine_uncertainties";
-  "normalize_frames.saxs_srm.reduce_raw_mask" -> "correct_detector.saxs_srm.subtract_background";
   "normalize_frames.saxs_srm_background.reduce_raw_mask" -> "correct_detector.saxs_srm.subtract_background";
-  "detector_geometry.srm_saxs.index_pixels" -> "correct_detector.saxs_srm.attach_maps";
+  "normalize_frames.saxs_srm.reduce_raw_mask" -> "correct_detector.saxs_srm.subtract_background";
   "correct_detector.saxs_srm.subtract_background" -> "correct_detector.saxs_srm.attach_maps";
-  "detector_geometry.srm_saxs.load_mask" -> "correct_detector.saxs_srm.attach_maps";
-  "correct_detector.saxs_srm.attach_maps" -> "correct_detector.saxs_srm.dilate_mask";
+  "detector_geometry.srm_saxs.index_pixels" -> "correct_detector.saxs_srm.attach_maps";
+  "detector_geometry.srm_saxs.dilate_mask" -> "correct_detector.saxs_srm.attach_maps";
+  "correct_detector.saxs_srm.subtract_background" -> "correct_detector.saxs_srm.attach_mask";
+  "detector_geometry.srm_saxs.index_pixels" -> "correct_detector.saxs_srm.attach_mask";
+  "detector_geometry.srm_saxs.dilate_mask" -> "correct_detector.saxs_srm.attach_mask";
   "correct_detector.saxs_srm.subtract_background" -> "correct_detector.saxs_srm.attach_background_mask";
+  "correct_detector.saxs_srm.attach_maps" -> "correct_detector.saxs_srm.combine_masks";
+  "correct_detector.saxs_srm.attach_mask" -> "correct_detector.saxs_srm.combine_masks";
   "correct_detector.saxs_srm.attach_background_mask" -> "correct_detector.saxs_srm.combine_masks";
-  "correct_detector.saxs_srm.dilate_mask" -> "correct_detector.saxs_srm.combine_masks";
   "correct_detector.saxs_srm.combine_masks" -> "correct_detector.saxs_srm.solid_angle";
   "correct_detector.saxs_srm.solid_angle" -> "correct_detector.saxs_srm.detector_efficiency";
   "correct_detector.saxs_srm.detector_efficiency" -> "correct_detector.saxs_srm.polarization";
@@ -286,8 +302,8 @@ digraph "CoSAXS combined SAXS/WAXS, Risse cells (M2 prototype, SRM 3600 calibrat
   "calibrate.srm.thickness" -> "calibrate.srm.copy_for_fit";
   "calibrate.srm.copy_for_fit" -> "calibrate.srm.scale_factor";
   "calibrate.srm.reference_q" -> "calibrate.srm.scale_factor";
-  "correct_detector.saxs.combine_uncertainties" -> "scale_sample.saxs.apply_scale";
   "calibrate.srm.scale_factor" -> "scale_sample.saxs.apply_scale";
-  "correct_detector.waxs.combine_uncertainties" -> "scale_sample.waxs.apply_scale";
+  "correct_detector.saxs.combine_uncertainties" -> "scale_sample.saxs.apply_scale";
   "calibrate.srm.scale_factor" -> "scale_sample.waxs.apply_scale";
+  "correct_detector.waxs.combine_uncertainties" -> "scale_sample.waxs.apply_scale";
 }

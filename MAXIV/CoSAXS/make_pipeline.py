@@ -209,6 +209,12 @@ def geometry_block(calibrants: tuple[str, ...] = ("srm", "gcl"), names: list[str
                       "configuration": {"processing_key": "${processing_key}", "databundle_output_key": "mask",
                                         "signal_location": "${mask_location}", "units_override": "dimensionless",
                                         "rank_of_data": 2}},
+        # The static mask does not change from frame to frame, so it is dilated once here, not in every frame's
+        # correction lane; the raw-count masks of each frame are added to it undilated (combine_masks).
+        "dilate_mask": {"module": "DilateMask", "short_title": "Dilate the static mask",
+                        "requires_steps": [".load_mask"], "configuration": {
+                            "with_processing_keys": key, "source_mask_key": "mask", "target_mask_key": "mask",
+                            "radius": 1, "footprint_shape": "square"}},
         "pixel_coordinates": {"module": "PixelCoordinates3D", "short_title": "Pixel coordinates (frame values from preprocessing)",
                               "requires_steps": [".load_shape"], "configuration": {
                                   "with_processing_keys": key,
@@ -246,7 +252,7 @@ def correct_block(calibrants: tuple[str, ...] = ("srm", "gcl")) -> dict:
             "static_key": GEOMETRY_LANES[geo_lane][0],
             "normalized_requires": [f"normalize_frames.{meas}.reduce_raw_mask", f"normalize_frames.{bg}.reduce_raw_mask"],
             "map_requires": [f"correct_detector.{lane}.subtract_background",
-                             f"detector_geometry.{geo_lane}.index_pixels", f"detector_geometry.{geo_lane}.load_mask"],
+                             f"detector_geometry.{geo_lane}.index_pixels", f"detector_geometry.{geo_lane}.dilate_mask"],
             "wavelength_source": f"{geo}::/entry/sample/beam/incident_wavelength",
             "wavelength_units_source": f"{geo}::/entry/sample/beam/incident_wavelength@units",
             "sensor_thickness": sensor,
@@ -259,18 +265,20 @@ def correct_block(calibrants: tuple[str, ...] = ("srm", "gcl")) -> dict:
         "attach_maps": {"module": "CopyDataBundleKeys", "short_title": "Attach detector maps",
                         "requires_steps": "${map_requires}", "configuration": {
                             "with_processing_keys": ["${processing_key}", "${static_key}"],
-                            "data_keys": ["mask", "Q", "Psi", "TwoTheta", "CosAlpha", "Omega", "bin_index"],
+                            "data_keys": ["Q", "Psi", "TwoTheta", "CosAlpha", "Omega", "bin_index"],
                             "copy": False}},
-        "dilate_mask": {"module": "DilateMask", "short_title": "Dilate the static mask",
-                        "requires_steps": [".attach_maps"], "configuration": {
-                            "with_processing_keys": key, "source_mask_key": "mask", "target_mask_key": "mask",
-                            "radius": 1, "footprint_shape": "square"}},
+        # The static mask is attached as a copy: combine_masks ORs each frame's raw-count masks into it in place,
+        # which must not reach the geometry lane's mask (later frames and lanes reuse it).
+        "attach_mask": {"module": "CopyDataBundleKeys", "short_title": "Attach a copy of the dilated static mask",
+                        "requires_steps": "${map_requires}", "configuration": {
+                            "with_processing_keys": ["${processing_key}", "${static_key}"],
+                            "data_keys": ["mask"], "copy": True}},
         "attach_background_mask": {"module": "CopyDataBundleKeys", "short_title": "Attach background raw mask",
                                    "requires_steps": [".subtract_background"], "configuration": {
                                        "with_processing_keys": ["${processing_key}", "${background_key}"],
                                        "key_map": {"raw_count_mask": "background_raw_count_mask"}, "copy": False}},
         "combine_masks": {"module": "BitwiseOrMasks", "short_title": "Combine masks",
-                          "requires_steps": [".dilate_mask", ".attach_background_mask"], "configuration": {
+                          "requires_steps": [".attach_maps", ".attach_mask", ".attach_background_mask"], "configuration": {
                               "with_processing_keys": key, "target_mask_key": "mask",
                               "source_mask_keys": ["raw_count_mask", "background_raw_count_mask"]}},
         "solid_angle": {"module": "SolidAngleCorrection", "short_title": "Solid-angle correction",
